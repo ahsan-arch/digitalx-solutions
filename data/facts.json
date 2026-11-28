@@ -139,24 +139,24 @@
     "audExchangeRateNote": "AUD pricing approximated at 1 USD ≈ 1.54 AUD (illustrative rate; invoiced in USD or AUD at current bank rate)",
     "audRateMultiplier": 1.54,
     "hourlyRate": "$75 - $125 / hr",
-    "minimumProjectEngagement": "$295",
+    "minimumProjectEngagement": "$450",
     "missedCallTextBackTier": {
       "name": "Missed-Call Recovery",
-      "monthlyRetainer": "$295 / month",
-      "setupFeeRange": "$495 - $995 one-time",
+      "monthlyRetainer": "$450 / month",
+      "setupFeeRange": "$1,500 one-time",
       "features": [
         "Instant missed-call text-back (under 60 seconds)",
-        "10DLC A2P brand registration",
+        "10DLC A2P / ACMA brand registration",
         "Two-way SMS conversational triage",
         "Lead notification routing to staff",
         "Monthly recovery performance report"
       ]
     },
     "aiVoiceReceptionistLaunchTier": {
-      "name": "Operator Launch",
-      "monthlyRetainer": "$750 / month",
+      "name": "Launch",
+      "monthlyRetainer": "$1,200 / month",
       "includedMinutes": "300 minutes included",
-      "setupFeeRange": "$995 - $1,995 one-time",
+      "setupFeeRange": "$1,500 - $2,500 one-time",
       "features": [
         "Up to 300 minutes voice intake included",
         "Tuned industry conversation prompt",
@@ -166,16 +166,16 @@
       ]
     },
     "aiVoiceReceptionistOperateTier": {
-      "name": "Multi-Van Scale",
-      "monthlyRetainer": "$1,500 / month",
+      "name": "Operate",
+      "monthlyRetainer": "$2,800 / month",
       "includedMinutes": "1,000 minutes included",
-      "setupFeeRange": "$1,500 - $3,000 one-time",
+      "setupFeeRange": "$2,500 - $4,500 one-time",
       "features": [
         "Up to 1,000 minutes voice intake included",
         "Multi-technician emergency routing & escalation",
         "After-hours on-call dispatch automation",
         "Bi-directional CRM & webhook integration",
-        "Dedicated solutions engineer & quarterly tuning"
+        "Dedicated solutions engineer & bi-weekly optimization"
       ]
     },
     "fullGhlCrmBuildout": {

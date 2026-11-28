@@ -148,7 +148,7 @@ export function SiteHeader() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-7 xl:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary navigation">
             {primaryNavigation.map((item) => {
               if (item.label === "Services") {
                 const isServicesActive =

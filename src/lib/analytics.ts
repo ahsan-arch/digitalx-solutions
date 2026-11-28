@@ -1,6 +1,6 @@
 /**
  * Google Tag Manager & GA4 Event Tracking Helper
- * Safely dispatches standard analytics events to window.dataLayer
+ * Dispatches standard conversion events to window.dataLayer.
  */
 
 export function trackEvent(eventName: string, params?: Record<string, unknown>) {
@@ -36,11 +36,15 @@ export function trackWhatsAppClick(source?: string) {
   });
 }
 
-export function trackPhoneTap(phoneNumber?: string) {
-  trackEvent("phone_tap", {
+export function trackClickToCall(sourceOrPhone?: string) {
+  trackEvent("click_to_call", {
     category: "conversion",
-    phone: phoneNumber || "+61 451 413 786",
+    source: sourceOrPhone || "+61 451 413 786",
   });
+}
+
+export function trackPhoneTap(phoneNumber?: string) {
+  trackClickToCall(phoneNumber || "+61 451 413 786");
 }
 
 export function trackPricingView(tierName?: string) {
@@ -50,11 +54,10 @@ export function trackPricingView(tierName?: string) {
   });
 }
 
-export function trackFormSubmit(formName: string, success: boolean = true) {
+export function trackFormSubmit(formName: string, success = true) {
   trackEvent("form_submit", {
     category: "conversion",
     form_name: formName,
     success,
   });
 }
-

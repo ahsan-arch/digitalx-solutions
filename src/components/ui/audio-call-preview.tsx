@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { m } from "framer-motion";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { Play, Pause } from "lucide-react";
+import { trackDemoStart } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 interface AudioCallPreviewProps {
@@ -58,7 +59,10 @@ export function AudioCallPreview({
     } else {
       audio
         .play()
-        .then(() => setIsPlaying(true))
+        .then(() => {
+          setIsPlaying(true);
+          trackDemoStart(scenario);
+        })
         .catch(() => setIsPlaying(false));
     }
   };
@@ -85,7 +89,7 @@ export function AudioCallPreview({
     <MotionProvider>
     <div
       className={cn(
-        "rounded-2xl border border-border/80 bg-white p-4 sm:p-5 shadow-xs backdrop-blur-md transition-colors hover:border-brand/30",
+        "rounded-2xl border border-border/80 bg-white p-4 sm:p-5 shadow-xs transition-colors hover:border-brand/30",
         className
       )}
     >

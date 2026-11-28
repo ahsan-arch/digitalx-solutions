@@ -14,7 +14,7 @@ import {
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
-import { getIndustryBySlug, industries } from "@/data/industries";
+import { activeIndustries, getIndustryBySlug } from "@/data/industries";
 import { getSolutionBySlug, results } from "@/data/redesign";
 import { getDemoScript } from "@/data/voice-demos";
 import { VoiceAgentDemo } from "@/components/ui/voice-agent-demo";
@@ -30,7 +30,7 @@ import {
 type PageParams = { slug: string };
 
 export function generateStaticParams() {
-  return industries.map((industry) => ({ slug: industry.slug }));
+  return activeIndustries.map((industry) => ({ slug: industry.slug }));
 }
 
 function buildIndustryMetaDescription(name: string, existing?: string): string {

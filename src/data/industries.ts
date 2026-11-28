@@ -5557,10 +5557,54 @@ export const industryCategories: IndustryCategory[] = [
   "Family, Pet & Specialty Care",
 ];
 
+export const ACTIVE_INDUSTRY_SLUGS = new Set([
+  "plumbers-hvac-trades",
+  "hvac-companies",
+  "plumbing-companies",
+  "medical-dental-clinics",
+  "dental-clinics",
+  "med-spas",
+  "automotive-workshops",
+  "beauty-wellness",
+  "professional-services",
+  "law-firms",
+  "accounting-firms",
+  "real-estate-agencies",
+  "events-hospitality",
+  "veterinary-clinics",
+]);
+
+export const activeIndustries: Industry[] = industries.filter((i) =>
+  ACTIVE_INDUSTRY_SLUGS.has(i.slug)
+);
+
+const CATEGORY_HUB_FALLBACK: Record<IndustryCategory, string> = {
+  "Home Services & Contractors": "plumbers-hvac-trades",
+  "Healthcare & Medical": "medical-dental-clinics",
+  "Professional & Financial Services": "professional-services",
+  "Beauty, Fitness & Wellness": "beauty-wellness",
+  "Events & Hospitality": "events-hospitality",
+  Automotive: "automotive-workshops",
+  "Family, Pet & Specialty Care": "professional-services",
+};
+
+export const INDUSTRY_REDIRECT_MAP: { source: string; destination: string; permanent: true }[] =
+  industries
+    .filter((i) => !ACTIVE_INDUSTRY_SLUGS.has(i.slug))
+    .map((i) => ({
+      source: `/industries/${i.slug}`,
+      destination: `/industries/${CATEGORY_HUB_FALLBACK[i.category]}`,
+      permanent: true as const,
+    }));
+
 export function getIndustryBySlug(slug: string): Industry | undefined {
   return industries.find((i) => i.slug === slug);
 }
 
 export function getIndustriesByCategory(category: IndustryCategory): Industry[] {
   return industries.filter((i) => i.category === category);
+}
+
+export function getActiveIndustriesByCategory(category: IndustryCategory): Industry[] {
+  return activeIndustries.filter((i) => i.category === category);
 }

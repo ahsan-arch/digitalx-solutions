@@ -40,7 +40,7 @@ const auFaqs = [
   {
     question: "How much does an AI voice agent or automation setup cost in Australia?",
     answer:
-      "Standalone missed-call text-back automation starts from 295 US dollars per month. Full-stack AI voice receptionists and GoHighLevel CRM implementations start at 750 US dollars for solo operators and 1,500 US dollars for multi-location teams, plus a one-time onboarding setup fee based on scope. Australian clients can be invoiced in AUD at current exchange rates.",
+      "Managed plans start at $450/mo USD for Missed-Call Recovery, $1,200/mo USD for Launch (full 24/7 AI voice receptionist, up to 300 minutes), and $2,800/mo USD for Operate (multi-location and advanced CRM workflows, up to 1,000 minutes), with Scale priced custom. One-time implementation ranges from $1,500 to $4,500 USD, and Australian clients can be invoiced in AUD with GST tax documentation upon request.",
   },
   {
     question: "What makes DigitalX Solutions different from other Australian automation agencies?",

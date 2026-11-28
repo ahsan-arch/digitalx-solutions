@@ -5,12 +5,12 @@ import { results, solutions } from "@/data/redesign";
 import { developmentServices } from "@/data/development-services";
 import { integrations } from "@/data/integrations";
 import { clientProjects } from "@/data/facts";
-import { industries } from "@/data/industries";
+import { activeIndustries } from "@/data/industries";
 
 export default function sitemap(): MetadataRoute.Sitemap {
     // Stable release timestamp so Googlebot respects <lastmod> instead of
     // treating it as dynamic spam on every crawl request.
-    const releaseDate = new Date("2026-11-11T00:00:00.000Z");
+    const releaseDate = new Date("2026-11-29T00:00:00.000Z");
 
     const geoAlternates = { languages: geoHreflangLanguages };
 
@@ -50,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.85,
     }));
 
-    const industryEntries: MetadataRoute.Sitemap = industries.map((i) => ({
+    const industryEntries: MetadataRoute.Sitemap = activeIndustries.map((i) => ({
         url: `${siteConfig.domain}/industries/${i.slug}`,
         lastModified: releaseDate,
         changeFrequency: "monthly",

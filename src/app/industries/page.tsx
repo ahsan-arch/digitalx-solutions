@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { industries, industryCategories, getIndustriesByCategory } from "@/data/industries";
+import { activeIndustries, industryCategories, getActiveIndustriesByCategory } from "@/data/industries";
 import { SectionIllustration } from "@/components/ui";
 import {
   generateBreadcrumbSchema,
@@ -24,7 +24,7 @@ export default function IndustriesHubPage() {
 
   const itemListSchema = generateItemListSchema(
     "DigitalX Industry Playbooks",
-    industries.map((i) => ({
+    activeIndustries.map((i) => ({
       name: i.name,
       url: `${siteConfig.domain}/industries/${i.slug}`,
       description: i.summary,
@@ -71,7 +71,8 @@ export default function IndustriesHubPage() {
       </section>
 
       {industryCategories.map((category) => {
-        const categoryIndustries = getIndustriesByCategory(category);
+        const categoryIndustries = getActiveIndustriesByCategory(category);
+        if (categoryIndustries.length === 0) return null;
         const anchorId = category.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
         return (

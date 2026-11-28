@@ -48,7 +48,7 @@ const usaFaqs = [
   {
     question: "How much does an AI voice agent or automation setup cost in the US?",
     answer:
-      "Standalone missed-call text-back automation starts from 295 US dollars per month. Complete end-to-end AI voice receptionists and GoHighLevel CRM implementations start at 750 US dollars for solo operators and 1,500 US dollars for multi-location teams, plus a one-time onboarding setup fee based on scope. All prices are in US dollars.",
+      "Managed plans start at $450/mo for Missed-Call Recovery, $1,200/mo for Launch (full 24/7 AI voice receptionist, up to 300 minutes), and $2,800/mo for Operate (multi-location teams and CRM automation, up to 1,000 minutes), plus custom enterprise Scale tiers. One-time setup & CRM integration ranges from $1,500 to $4,500 based on scope.",
   },
   {
     question: "What makes DigitalX Solutions different from other US automation agencies?",

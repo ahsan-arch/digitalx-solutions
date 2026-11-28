@@ -6,6 +6,7 @@ import { m } from "framer-motion";
 import { Check, ArrowRight, ShieldCheck, Database, Layers, ChevronDown } from "lucide-react";
 import { MotionProvider, SpotlightCard, StaggerGroup, StaggerItem, AnimatedCounter } from "@/components/motion";
 import factsData from "@/data/facts";
+import { AUD_RATE_MULTIPLIER, CRM_BUILD_TIERS, formatCurrencyPrice, RETAINER_SETUP_RANGE_USD } from "@/data/pricing";
 import { cn } from "@/lib/utils";
 
 interface RetainerTier {
@@ -23,79 +24,9 @@ interface PricingTabsProps {
   calculatorNode: React.ReactNode;
 }
 
-const AUD_MULTIPLIER = factsData.servicePricingRanges.audRateMultiplier || 1.54;
+const AUD_MULTIPLIER = factsData.servicePricingRanges.audRateMultiplier || AUD_RATE_MULTIPLIER;
 
-function formatCurrencyPrice(usdNumber: number, currency: "USD" | "AUD", suffix = "") {
-  if (currency === "USD") {
-    return `$${usdNumber.toLocaleString("en-US")}${suffix}`;
-  }
-  const audApprox = Math.round((usdNumber * AUD_MULTIPLIER) / 10) * 10;
-  return `A$${audApprox.toLocaleString("en-US")}${suffix}`;
-}
-
-const crmTiers = [
-  {
-    name: "CRM Setup & Integration",
-    usdPrice: 2200,
-    priceSuffix: "",
-    cadence: "One-Time Build",
-    timeline: "2–3 Weeks Delivery",
-    summary: "For growing operators needing turnkey GoHighLevel or HubSpot setup paired with custom n8n webhook pipelines.",
-    highlight: false,
-    badge: "100% Client-Owned Account",
-    features: [
-      "Pipeline & custom field architecture setup",
-      "Bi-directional calendar & dispatch software sync",
-      "Automated lead stage & task triggers",
-      "Comprehensive staff SOP & admin handover",
-      "100% client-owned account from day one",
-    ],
-    cta: "Scope Your Integration",
-    href: "/contact",
-  },
-  {
-    name: "Hybrid Custom CRM Build",
-    usdPrice: 8500,
-    priceSuffix: "",
-    cadence: "One-Time Build",
-    timeline: "3–6 Weeks Delivery",
-    summary: "Our flagship hybrid model: bespoke Next.js and PostgreSQL portals built on top of enterprise GHL/HubSpot APIs.",
-    highlight: true,
-    badge: "Recommended",
-    ownershipBadge: "100% Source Code & IP Ownership",
-    features: [
-      "Everything in Setup & Integration",
-      "Bespoke client self-service & staff web portals",
-      "Role-Based Access Control (RBAC) security",
-      "Legacy data migration & E.164 deduplication",
-      "Live telephony & call recording sync",
-      "Zero recurring per-seat software licensing fees",
-    ],
-    cta: "Book an Architecture Call",
-    href: "/contact",
-  },
-  {
-    name: "Proprietary / White-Label CRM",
-    usdPrice: 15000,
-    priceSuffix: "+",
-    cadence: "Custom Scope",
-    timeline: "6–10 Weeks Delivery",
-    summary: "Multi-tenant SaaS architecture with custom billing, multi-agency sub-accounts, and dedicated cloud hosting.",
-    highlight: false,
-    badge: "Enterprise & Multi-Tenant",
-    ownershipBadge: "100% Source Code & IP Ownership",
-    features: [
-      "Everything in Hybrid Custom CRM",
-      "Multi-tenant workspaces & agency sub-accounts",
-      "Full white-label custom domain & client branding",
-      "Stripe billing & automated subscription engine",
-      "Executive revenue & pipeline analytics dashboard",
-      "Dedicated CI/CD pipelines & post-launch SLA",
-    ],
-    cta: "Request Custom Proposal",
-    href: "/contact",
-  },
-];
+const crmTiers = CRM_BUILD_TIERS;
 
 const aeoBlocks = [
   {
@@ -595,7 +526,7 @@ export function PricingTabs({ retainerTiers, carrierTable, calculatorNode }: Pri
               Predictable AI Voice &amp; Automation Retainers
             </h2>
             <p className="mt-3 text-sm md:text-base leading-relaxed text-ink-secondary">
-              AI voice and automation retainers range from {currency === "USD" ? "$295/mo" : "A$450/mo"} for missed-call SMS recovery to {currency === "USD" ? "$1,500/mo" : "A$2,310/mo"} for multi-location AI receptionists and pipelines. All carrier Twilio telephony usage passes through transparently at 0% markup directly in USD or AUD.
+              AI voice and automation retainers range from {currency === "USD" ? "$450/mo" : "A$690/mo"} for missed-call SMS recovery and {currency === "USD" ? "$1,200/mo" : "A$1,850/mo"} for full 24/7 AI receptionists up to {currency === "USD" ? "$2,800/mo" : "A$4,310/mo"} for multi-location operations (+ {RETAINER_SETUP_RANGE_USD} one-time setup). All carrier Twilio telephony usage passes through transparently at 0% markup directly in USD or AUD.
             </p>
           </div>
 

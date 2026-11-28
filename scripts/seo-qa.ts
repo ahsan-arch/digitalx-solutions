@@ -1,6 +1,6 @@
 import { siteConfig, seoCopy } from "../src/lib/seo";
 import { solutions, primaryNavigation, footerColumns } from "../src/data/redesign";
-import { industries } from "../src/data/industries";
+import { activeIndustries } from "../src/data/industries";
 import { developmentServices } from "../src/data/development-services";
 import { integrations } from "../src/data/integrations";
 import { clientProjects } from "../src/data/facts";
@@ -83,8 +83,8 @@ for (const s of solutions) {
 // Standalone enterprise page (not in the solutions array but has its own route and sitemap entry)
 checkMetadata("/solutions/enterprise-ai-automation", "B2B AI Voice Agents & Custom Automation | DigitalX", "DigitalX Solutions engineers self-hosted n8n pipelines, low-latency AI voice agents, and CRM systems to eliminate SaaS bloat for high-ticket B2B firms.");
 
-// ── 3. Industries (56 routes) ──
-for (const ind of industries) {
+// ── 3. Industries (consolidated active vertical hubs) ──
+for (const ind of activeIndustries) {
   const rawDesc = ind.metaDescription || `Automate ${ind.name.toLowerCase()} with 24/7 AI voice receptionists, instant missed-call text-back, and CRM booking workflows in the US & AU.`;
   const description = rawDesc.length > 155 ? `${rawDesc.slice(0, 151).trim()}...` : rawDesc;
   const title = ind.metaTitle || `${ind.name} AI Playbook`;

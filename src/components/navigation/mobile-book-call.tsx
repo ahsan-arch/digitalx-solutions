@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { PhoneCall, MessageSquare, Calendar } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { trackStrategyCallClick, trackWhatsAppClick } from "@/lib/analytics";
+import { trackStrategyCallClick, trackDemoStart, trackWhatsAppClick } from "@/lib/analytics";
 import factsData from "@/data/facts";
 
 /**
@@ -33,7 +33,7 @@ export function MobileBookCall() {
 
         <Link
           href="/try-voice-agent"
-          onClick={() => trackStrategyCallClick("mobile_sticky_demo")}
+          onClick={() => trackDemoStart("mobile_sticky_bar")}
           className="flex h-11 items-center justify-center gap-1.5 rounded-md border border-border bg-surface-page px-3 text-xs font-semibold text-foreground transition-colors hover:bg-surface-sunken"
         >
           <PhoneCall className="h-3.5 w-3.5 text-brand shrink-0" />

@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Mail } from "lucide-react";
 
 interface ObfuscatedEmailProps {
@@ -9,27 +8,16 @@ interface ObfuscatedEmailProps {
   className?: string;
 }
 
+/**
+ * Renders a direct mailto link consistently during SSR and client hydration
+ * so search crawlers and visitors always receive a real clickable email link.
+ */
 export function ObfuscatedEmail({
   user = "info",
   domain = "digitalx-solutions.com",
   className = "",
 }: ObfuscatedEmailProps) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   const fullEmail = `${user}@${domain}`;
-
-  if (!mounted) {
-    return (
-      <span className={`inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-brand ${className}`}>
-        <Mail className="h-4 w-4 shrink-0" />
-        <span>{user} [at] {domain}</span>
-      </span>
-    );
-  }
 
   return (
     <a

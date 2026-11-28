@@ -27,10 +27,10 @@ DigitalX Solutions is a custom CRM engineering, AI voice telephony, and workflow
 - **Proprietary / White-Label CRM** ($15,000+ custom scope, 6–10 weeks): Multi-tenant SaaS architecture, Stripe usage and subscription billing, dedicated cloud infrastructure, executive analytics, and CI/CD pipelines.
 
 ### 2. AI Voice & Workflow Automation Retainers
-- **Missed-Call Recovery** ($295/mo): Local operators & solo trades. Instant missed-call text-back (<60s), 10DLC A2P brand registration, two-way SMS triage, and staff lead routing.
-- **Launch** ($750/mo): Solo operators & boutique practices. Inbound AI voice agent, missed-call text-back, GoHighLevel CRM setup, calendar sync, up to 300 included call minutes.
-- **Operate** ($1,500/mo): Multi-location & high-volume service businesses. Inbound + outbound AI voice, Web + WhatsApp + SMS chatbot, multi-step nurture, ROI dashboard, up to 1,000 call minutes.
-- **Scale** (Custom): Growth teams running Meta + Google Ads ops, server-side CAPI tracking, custom n8n workflows, and a dedicated growth engineer.
+- **Missed-Call Recovery** ($450/mo): Local operators & solo trades. Instant missed-call text-back (<60s), 10DLC A2P / ACMA brand registration, two-way SMS triage, and staff lead routing.
+- **Launch** ($1,200/mo): Solo operators & boutique practices. Inbound AI voice agent (up to 300 included call minutes), missed-call text-back, GoHighLevel CRM setup, calendar sync.
+- **Operate** ($2,800/mo): Multi-location & high-volume service businesses. Inbound + outbound AI voice (up to 1,000 call minutes), Web + WhatsApp + SMS chatbot, multi-step nurture, live ROI dashboard.
+- **Scale** (Custom): Growth teams running Meta + Google Ads ops, server-side CAPI tracking, custom n8n workflows, and a dedicated growth engineer. One-time implementation setup spans $1,500–$4,500.
 
 ### 3. Workflow Automation & Integration
 - **Self-Hosted & Cloud n8n**: Complex, multi-step business process orchestration with zero per-task execution fees.

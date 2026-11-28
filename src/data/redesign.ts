@@ -1,3 +1,5 @@
+import { UNIFIED_PRICING_FAQ_ANSWER, VOICE_SOLUTION_TIERS } from "./pricing";
+
 export type NavItem = {
   label: string;
   href: string;
@@ -9,6 +11,7 @@ export const primaryNavigation: NavItem[] = [
   { label: "Industries", href: "/industries" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Insights", href: "/insights" },
   { label: "About", href: "/about" },
 ];
 
@@ -244,10 +247,10 @@ export const solutions: Solution[] = [
   {
     slug: "ai-voice-agents",
     name: "24/7 AI Voice Receptionists",
-    metaTitle: "24/7 AI Voice Receptionist & Answering Service",
+    metaTitle: "24/7 AI Receptionist Australia & US",
     tagline: "24/7 answering + qualification + booking",
     summary:
-      "Human-sounding AI voice receptionists and real-time automation answer calls, qualify prospects, and book appointments 24/7 across the US & Australia.",
+      "Done-for-you AI receptionists for AU & US service businesses. Answers 24/7 & books straight to CRM. Plans from $450/mo & $1,200/mo. Hear a live demo.",
     definition: {
       question: "How do custom AI voice agents work?",
       answer: "Custom AI voice agents work by orchestrating real-time streaming speech-to-text (Deepgram Nova-2), low-latency large language model reasoning, and neural text-to-speech synthesis (ElevenLabs) over carrier SIP trunks. The agent conducts bidirectional conversations with fast, natural response pacing, dynamically qualifies inbound leads, answers service questions, checks CRM databases, and books appointments directly into your calendar.",
@@ -339,35 +342,7 @@ export const solutions: Solution[] = [
         description: "Enterprise Twilio SIP trunking and WebRTC audio gateways across Australia and the US",
       },
     ],
-    pricingTiers: [
-      {
-        name: "Operator Launch",
-        price: "$750",
-        cadence: "per month (USD / AUD)",
-        description: "For solo trades and single-van service businesses",
-        features: [
-          "Up to 300 minutes voice intake included",
-          "Tuned industry conversation prompt",
-          "Live calendar booking & CRM sync",
-          "Instant SMS notifications with audio & transcript",
-          "US or Australian native neural voice model",
-        ],
-      },
-      {
-        name: "Multi-Van Scale",
-        price: "$1,500",
-        cadence: "per month (USD / AUD)",
-        description: "For busy clinics, multi-truck contractors, and high-volume operations",
-        highlight: true,
-        features: [
-          "Up to 1,000 minutes voice intake included",
-          "Multi-technician emergency routing & escalation",
-          "After-hours on-call dispatch automation",
-          "Bi-directional CRM & webhook integration",
-          "Dedicated solutions engineer & quarterly tuning",
-        ],
-      },
-    ],
+    pricingTiers: VOICE_SOLUTION_TIERS,
     faqs: [
       {
         question: "What is an AI voice receptionist?",
@@ -376,8 +351,7 @@ export const solutions: Solution[] = [
       },
       {
         question: "How much does an AI voice receptionist cost?",
-        answer:
-          "DigitalX Solutions provides transparent, tiered monthly retainers and custom setup packages based on inbound call volume and CRM complexity. Review all current packages, inclusions, and setup fee breakdowns on our dedicated pricing page (/pricing).",
+        answer: UNIFIED_PRICING_FAQ_ANSWER,
       },
       {
         question: "Can an AI voice agent book appointments directly into my calendar?",
@@ -495,27 +469,27 @@ export const solutions: Solution[] = [
     ],
     pricingTiers: [
       {
-        name: "Essential Recovery",
-        price: "$295",
+        name: "Missed-Call Recovery",
+        price: "$450",
         cadence: "per month",
-        description: "Essential missed-call protection for solo contractors and local shops",
+        description: "Essential missed-call text-back, 10DLC/AU compliance, and CRM lead logging",
         features: [
           "Instant missed-call text-back (under 60 seconds)",
-          "10DLC brand registration assistance",
+          "10DLC / AU carrier registration assistance",
           "Customized business greeting templates",
           "Mobile app for team two-way messaging",
           "Monthly lead recovery reporting",
         ],
       },
       {
-        name: "Conversational Growth",
-        price: "$550",
-        cadence: "per month",
-        description: "Two-way AI text triage and automated calendar scheduling",
+        name: "Launch (AI Voice + SMS)",
+        price: "$1,200",
+        cadence: "per month (+ $1,500–$2,500 setup)",
+        description: "24/7 AI voice answering, conversational SMS triage, and live calendar booking",
         highlight: true,
         features: [
-          "Everything in Essential Recovery",
-          "Conversational AI SMS qualifying bot",
+          "Everything in Missed-Call Recovery",
+          "24/7 AI voice receptionist + SMS fallback",
           "Direct self-booking calendar integration",
           "Multi-user staff push notifications",
           "CRM pipeline automation & stage progression",
@@ -897,7 +871,7 @@ export const solutions: Solution[] = [
       {
         feature: "Task Cost Structure",
         digitalx: "Zero per-task charges (flat host/retainer)",
-        traditional: "Expensive per-task fees ($300-$1,500/mo)",
+        traditional: "Expensive per-task fees ($450–$1,500+/mo)",
         manual: "Hundreds of manual hours lost each month",
       },
       {
@@ -1144,11 +1118,11 @@ export const solutions: Solution[] = [
   },
   {
     slug: "hubspot-automation",
-    name: "HubSpot Automation",
-    metaTitle: "HubSpot Automation Partner & Workflows",
-    tagline: "Custom pipelines, webhooks, and AI sync for HubSpot",
+    name: "HubSpot & AI Receptionist Integration",
+    metaTitle: "AI Receptionist HubSpot Integration Partner",
+    tagline: "Bi-directional AI voice, webhooks & CRM pipelines for HubSpot",
     summary:
-      "HubSpot automation solutions. We engineer automated lead routing, custom n8n webhooks, AI agent syncing, and sales pipelines for high-growth firms.",
+      "AI receptionist HubSpot integration and RevOps automation. Log call transcripts, update Contact & Deal stages, and trigger workflows without seat bloat.",
     definition: {
       question: "What is custom HubSpot CRM automation?",
       answer: "Custom HubSpot automation is the advanced engineering of webhook-driven workflows, custom coded actions (Node.js/Python), and bi-directional API synchronizations between HubSpot CRM and external operational backends, automating deal attribution, territory routing, and billing handoffs.",

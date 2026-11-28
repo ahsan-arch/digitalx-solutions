@@ -105,7 +105,7 @@ export default function InsightsPage() {
                                     year: "numeric",
                                 })}
                             </time>
-                            <span className="h-1 w-1 rounded-full bg-white/30" />
+                            <span className="h-1 w-1 rounded-full bg-border-strong" />
                             <span>{article.readTime}</span>
                         </div>
                         <h2 className="text-2xl font-display font-semibold text-foreground transition group-hover:text-brand-deep">

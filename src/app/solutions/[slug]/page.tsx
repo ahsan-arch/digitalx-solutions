@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CheckCircle2, Clock, MessageSquare, Phone, ShieldCheck, Code } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, MessageSquare, Phone, ShieldCheck, Code, Globe, PhoneCall } from "lucide-react";
+import { AudioCallPreview } from "@/components/ui/audio-call-preview";
 import { getSolutionBySlug, results, solutionLegacyAliases, solutions } from "@/data/redesign";
-import { industries } from "@/data/industries";
+import { activeIndustries } from "@/data/industries";
 import {
   generateBreadcrumbSchema,
   generateFAQSchema,
@@ -64,7 +65,7 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
   const aliasSlug = solutionLegacyAliases[solution.slug];
   const matchingSlugs = aliasSlug ? [solution.slug, aliasSlug] : [solution.slug];
 
-  const relatedIndustries = industries.filter((industry) =>
+  const relatedIndustries = activeIndustries.filter((industry) =>
     industry.relatedSolutionSlugs.some((s) => matchingSlugs.includes(s as any))
   );
   const relatedCaseStudies = results.filter((r) =>
@@ -125,13 +126,57 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
         <div className="flex flex-wrap items-center gap-3 text-xs text-foreground/75 mb-2">
           <span className="font-mono text-xs font-medium text-brand">Engineering Architecture</span>
           <span>•</span>
-          <span className="font-medium text-foreground/80">Last Updated: 25 October 2026</span>
+          <span className="font-medium text-foreground/80">Last Updated: 29 November 2026</span>
           <span>•</span>
-          <Link href="/about" className="hover:text-brand transition-colors font-medium text-foreground/80">Reviewed by Technical Solutions Team</Link>
+          <Link href="/about/team/jazib-shahid" className="hover:text-brand transition-colors font-medium text-foreground/80">
+            Authored by Jazib Shahid (Founder &amp; Lead Solutions Architect)
+          </Link>
         </div>
         <h1 className="mt-2 max-w-4xl font-display text-4xl leading-tight text-foreground md:text-6xl">{solution.name}</h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-foreground/70 md:text-lg">{solution.summary}</p>
       </section>
+
+      {/* Above-the-fold Live AI Voice Demo Showcase (for /solutions/ai-voice-agents) */}
+      {solution.slug === "ai-voice-agents" && (
+        <section className="container-shell mt-8">
+          <div className="rounded-2xl border border-border/80 bg-white p-6 md:p-8 shadow-xs">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border/70 pb-5">
+              <div>
+                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-deep">
+                  Hear Live Production Voice Samples
+                </span>
+                <h2 className="mt-1 font-display text-2xl font-semibold text-foreground">
+                  Listen to Real AI Receptionist Call Flows Before Booking
+                </h2>
+                <p className="mt-1 text-xs md:text-sm text-ink-secondary">
+                  Low-latency conversational intake tuned for Australian &amp; US accents with real-time calendar booking.
+                </p>
+              </div>
+              <Link
+                href="/try-voice-agent"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-brand-deep transition"
+              >
+                <PhoneCall className="h-3.5 w-3.5" />
+                Test Interactive AI Agent Live
+              </Link>
+            </div>
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              <AudioCallPreview
+                src="/demos/plumbing-companies/turn-0.mp3"
+                title="Emergency Plumbing Dispatch Demo"
+                scenario="Plumbing Emergency Triage"
+                callerLabel="Burst Pipe Urgent Booking"
+              />
+              <AudioCallPreview
+                src="/demos/dental-clinics/turn-0.mp3"
+                title="Dental Clinic New-Patient Demo"
+                scenario="Dental Clinic Reception"
+                callerLabel="After-Hours Chair Scheduling"
+              />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* AEO Quick Answer / Direct Definition Box */}
       {solution.definition && (
@@ -345,7 +390,7 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
               </p>
             </div>
 
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className={`mt-8 grid gap-6 ${solution.pricingTiers.length >= 3 ? "lg:grid-cols-3" : "md:grid-cols-2"}`}>
               {solution.pricingTiers.map((tier) => (
                 <div
                   key={tier.name}
@@ -394,15 +439,62 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
         </section>
       )}
 
-      {/* Telephony Compliance Note */}
+      {/* Telephony Compliance, AU/US Data Residency & Fit Matrix */}
       {solution.slug === "ai-voice-agents" && (
-        <section className="container-shell mt-10">
+        <section className="container-shell mt-10 space-y-6">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="rounded-2xl border border-border/80 bg-white p-6 md:p-8 shadow-2xs">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-deep">
+                <Globe className="h-4 w-4 text-brand" />
+                <span>AU &amp; US Data Residency &amp; Processing</span>
+              </div>
+              <h3 className="mt-2 font-display text-xl font-semibold text-foreground">
+                Where Your Call Audio &amp; Transcripts Are Processed
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-xs md:text-sm text-ink-secondary leading-relaxed">
+                <li>
+                  <strong className="text-foreground">Regional SIP Media Edge:</strong> Inbound calls terminate cleanly through regional Twilio AU (Sydney) or US (Ashburn/Oregon) SIP media gateways so local numbers maintain reliable carrier audio quality.
+                </li>
+                <li>
+                  <strong className="text-foreground">Client-Owned Telemetry:</strong> Call transcripts, audio URLs, and booking records write directly into your client-owned CRM (GoHighLevel, HubSpot, Cliniko, ServiceTitan) with TLS encryption and zero public model training.
+                </li>
+                <li>
+                  <strong className="text-foreground">Privacy &amp; Consent Rules:</strong> Configurable AI synthetic voice disclosures at call connect, one-party/two-party recording consent alignment across Australian states and the US, plus TCR A2P 10DLC &amp; ACMA Spam Act compliance.
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-border/80 bg-white p-6 md:p-8 shadow-2xs">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-deep">
+                <ShieldCheck className="h-4 w-4 text-brand" />
+                <span>Qualification Fit</span>
+              </div>
+              <h3 className="mt-2 font-display text-xl font-semibold text-foreground">
+                Who It&apos;s For &amp; Who It Isn&apos;t For
+              </h3>
+              <div className="mt-4 space-y-4 text-xs md:text-sm leading-relaxed">
+                <div>
+                  <p className="font-semibold text-emerald-800">Strong Fit</p>
+                  <p className="mt-1 text-ink-secondary">
+                    Trade contractors, medical/dental clinics, legal practices, and multi-location service teams averaging $450+ per job/patient visit who lose leads to voicemail and want done-for-you CRM calendar sync.
+                  </p>
+                </div>
+                <div className="border-t border-border/70 pt-3">
+                  <p className="font-semibold text-foreground">Not the Right Fit</p>
+                  <p className="mt-1 text-ink-secondary">
+                    Solo hobbyists looking for A$39–A$79/mo self-serve voicemail apps with zero CRM integration, or enterprise call centers seeking 500-seat custom hardware PBX replacements.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="rounded-2xl border border-border/80 bg-surface-50 p-6 text-xs text-foreground/80 flex items-start gap-3">
             <ShieldCheck className="h-5 w-5 text-brand shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold text-foreground">Telephony &amp; AI Compliance Architecture</p>
+              <p className="font-semibold text-foreground">Telephony &amp; AI Compliance Documentation</p>
               <p className="mt-1 leading-relaxed">
-                All voice telephony deployments engineered by DigitalX Solutions include configurable AI synthetic voice disclosures, two-party consent recording prompts, and carrier-grade 10DLC A2P brand registration across Australia and the United States. Read our comprehensive guide on{" "}
+                All voice telephony deployments engineered by DigitalX Solutions include configurable AI voice disclosures and carrier 10DLC A2P compliance. Review{" "}
                 <Link href="/insights/ai-call-recording-laws-australia-us" className="text-brand underline hover:text-brand-deep">
                   AI Call Recording Laws in Australia &amp; the US
                 </Link>{" "}

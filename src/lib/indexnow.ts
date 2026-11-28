@@ -9,7 +9,7 @@
 
 import { articlesData } from "@/data/insights-articles";
 import { results, solutions } from "@/data/redesign";
-import { industries } from "@/data/industries";
+import { activeIndustries } from "@/data/industries";
 import { developmentServices } from "@/data/development-services";
 
 export const INDEX_NOW_KEY = "3c12d5a79b40fe68";
@@ -43,7 +43,7 @@ export const STATIC_PATHS = [
 export function getAllSiteUrls(): string[] {
     const dynamicPaths = [
         ...solutions.map((s) => `/solutions/${s.slug}`),
-        ...industries.map((i) => `/industries/${i.slug}`),
+        ...activeIndustries.map((i) => `/industries/${i.slug}`),
         ...results.map((r) => `/case-studies/${r.slug}`),
         ...developmentServices.map((d) => `/development/${d.slug}`),
         ...Object.keys(articlesData).map((slug) => `/insights/${slug}`),

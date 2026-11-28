@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import factsData from "../../data/facts.json";
+import { CRM_BUILD_TIERS, RETAINER_TIERS } from "../data/pricing";
 
 export const siteConfig = {
     domain: "https://digitalx-solutions.com",
@@ -361,6 +362,17 @@ export function generateOrganizationSchema() {
                     "https://en.wikipedia.org/wiki/Revenue_operations",
                     "https://en.wikipedia.org/wiki/Business_process_automation",
                 ],
+                hasOfferCatalog: {
+                    "@type": "OfferCatalog",
+                    name: "Custom CRM & Engineering Builds",
+                    itemListElement: CRM_BUILD_TIERS.map((tier) => ({
+                        "@type": "Offer",
+                        name: tier.name,
+                        price: String(tier.usdPrice),
+                        priceCurrency: "USD",
+                        description: tier.summary,
+                    })),
+                },
             },
             {
                 "@type": ["Service", "SoftwareApplication"],
@@ -377,6 +389,17 @@ export function generateOrganizationSchema() {
                     { "@type": "Country", name: "United States" },
                     { "@type": "Country", name: "Australia" },
                 ],
+                hasOfferCatalog: {
+                    "@type": "OfferCatalog",
+                    name: "AI Voice & Missed-Call Automation Retainers",
+                    itemListElement: RETAINER_TIERS.filter((t) => t.usdMonthly !== null).map((tier) => ({
+                        "@type": "Offer",
+                        name: tier.name,
+                        price: String(tier.usdMonthly),
+                        priceCurrency: "USD",
+                        description: tier.summary,
+                    })),
+                },
             },
         ],
     };

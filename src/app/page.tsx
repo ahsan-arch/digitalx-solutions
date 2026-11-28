@@ -158,16 +158,16 @@ export default function HomePage() {
             <div className="grid gap-10 md:grid-cols-[1.15fr_0.85fr] md:items-center">
               <div>
                 <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-brand">
-                  Custom Software, Voice Telephony &amp; Revenue Automation
+                  AI Voice Receptionists, SMS Recovery &amp; Custom CRMs
                 </p>
                 <h1 className="font-display text-4xl leading-[1.08] tracking-tight text-foreground md:text-5xl font-semibold">
-                  Custom CRM Development &amp; AI Revenue Operations
+                  24/7 AI Receptionists, Missed-Call Text-Back &amp; Custom CRMs Built for You
                 </h1>
                 <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/80 md:text-lg">
-                  DigitalX Solutions architects bespoke Next.js and PostgreSQL custom CRM systems with 100% IP ownership and zero per-seat fees. We engineer 24/7 AI voice receptionists, under-60-second missed-call recovery, and self-hosted n8n workflow pipelines directly into your core operational database across Australia and the United States.
+                  Stop losing high-intent jobs to voicemail or outgrowing rented SaaS tools. DigitalX Solutions engineers done-for-you 24/7 AI phone answering, under-60-second missed-call text-back, and client-owned custom CRMs with zero per-seat fees across Australia and the United States.
                 </p>
 
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <Link
                     href="/contact"
                     className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-brand-deep active:scale-[0.98]"
@@ -181,6 +181,39 @@ export default function HomePage() {
                   >
                     <PhoneCall className="h-4 w-4 text-brand" />
                     Hear a live AI demo
+                  </Link>
+                </div>
+
+                {/* Clear Two-Path Routing for Trades/Clinics vs Scaling Operators */}
+                <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                  <Link
+                    href="/solutions/ai-voice-agents"
+                    className="group rounded-lg border border-border/80 bg-surface-sunken/70 p-3.5 transition-colors hover:border-brand/40 hover:bg-white"
+                  >
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-brand-deep">
+                      Path A · Trades &amp; Clinics
+                    </span>
+                    <p className="mt-0.5 text-sm font-semibold text-foreground group-hover:text-brand">
+                      AI Voice &amp; Missed-Call Recovery &rarr;
+                    </p>
+                    <p className="mt-0.5 text-xs text-ink-secondary">
+                      Managed plans from $450–$2,800/mo with 0% Twilio markup.
+                    </p>
+                  </Link>
+
+                  <Link
+                    href="/development/custom-crm-development"
+                    className="group rounded-lg border border-border/80 bg-surface-sunken/70 p-3.5 transition-colors hover:border-brand/40 hover:bg-white"
+                  >
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-brand-deep">
+                      Path B · Scaling Operators
+                    </span>
+                    <p className="mt-0.5 text-sm font-semibold text-foreground group-hover:text-brand">
+                      Custom CRM &amp; Workflow Engineering &rarr;
+                    </p>
+                    <p className="mt-0.5 text-xs text-ink-secondary">
+                      Fixed-scope Next.js &amp; PostgreSQL portals from $2,200.
+                    </p>
                   </Link>
                 </div>
               </div>

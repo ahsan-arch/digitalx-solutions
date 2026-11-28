@@ -2,7 +2,7 @@
 
 import React, { useState, useId } from "react";
 import Link from "next/link";
-import { ArrowRight, Calculator, Check, Copy, PhoneCall, X } from "lucide-react";
+import { ArrowRight, Calculator, PhoneCall } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface MissedCallCalculatorProps {
@@ -19,25 +19,19 @@ export function MissedCallCalculator({
   subtitle = "Quantify how much unearned revenue drops to competitors when calls go unanswered during peak hours, jobsites, or after 5 PM.",
 }: MissedCallCalculatorProps) {
   // Inputs state
-  const [weeklyCalls, setWeeklyCalls] = useState(65);
+  const [monthlyCalls, setMonthlyCalls] = useState(200);
   const [missedRate, setMissedRate] = useState(28);
   const [jobValue, setJobValue] = useState(650);
   const [closeRate, setCloseRate] = useState(35);
 
-  // Embed Modal state
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [customBookingUrl, setCustomBookingUrl] = useState("https://digitalx-solutions.com/contact");
-  const [copied, setCopied] = useState(false);
-
   // Form IDs for accessibility
-  const weeklyCallsId = useId();
+  const monthlyCallsId = useId();
   const missedRateId = useId();
   const jobValueId = useId();
   const closeRateId = useId();
 
   // Calculations
-  const weeksPerMonth = 52 / 12; // ~4.333
-  const monthlyInboundCalls = weeklyCalls * weeksPerMonth;
+  const monthlyInboundCalls = monthlyCalls;
   const monthlyMissedCalls = Math.round(monthlyInboundCalls * (missedRate / 100));
   const monthlyLostJobs = Math.round(monthlyMissedCalls * (closeRate / 100));
   const monthlyLostRevenue = monthlyLostJobs * jobValue;
@@ -65,17 +59,6 @@ export function MissedCallCalculator({
     { label: "$1,500 (Dental / HVAC)", val: 1500 },
     { label: "$3,000 (Commercial)", val: 3000 },
   ];
-
-  const embedSnippet = `<iframe src="https://digitalx-solutions.com/missed-call-calculator.html?booking=${encodeURIComponent(
-    customBookingUrl.trim() || "https://digitalx-solutions.com/contact"
-  )}" width="100%" height="800" frameborder="0" style="border:none;border-radius:16px;max-width:960px;width:100%;display:block;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,0.06);" title="Missed-Call Revenue Leak Calculator" loading="lazy"></iframe>`;
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(embedSnippet).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
-  };
 
   return (
     <div
@@ -105,36 +88,37 @@ export function MissedCallCalculator({
       <div className="grid lg:grid-cols-[1.1fr_1fr]">
         {/* Left Inputs Column */}
         <div className="flex flex-col gap-6 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-border/80">
-          {/* Weekly Calls */}
+          {/* Monthly Calls */}
           <div className="flex flex-col gap-2">
             <div className="flex items-baseline justify-between">
-              <label htmlFor={weeklyCallsId} className="text-xs font-semibold text-foreground">
-                Weekly Inbound Calls
+              <label htmlFor={monthlyCallsId} className="text-xs font-semibold text-foreground">
+                Monthly Inbound Calls
               </label>
-              <span className="rounded-md bg-brand/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-brand">
-                {Math.round(monthlyInboundCalls)} calls per month
+              <span className="font-mono text-xs font-semibold text-brand-deep">
+                ~{Math.round(monthlyCalls / 4.333)} calls / week
               </span>
             </div>
             <div className="flex items-center gap-3">
               <input
-                id={weeklyCallsId}
+                id={monthlyCallsId}
                 type="range"
-                min="5"
-                max="500"
-                step="5"
-                value={weeklyCalls}
-                onChange={(e) => setWeeklyCalls(Number(e.target.value))}
-                aria-label="Weekly Inbound Calls slider"
+                min="20"
+                max="2000"
+                step="10"
+                value={monthlyCalls}
+                onChange={(e) => setMonthlyCalls(Number(e.target.value))}
+                aria-label="Monthly Inbound Calls slider"
                 className="h-2 w-full appearance-none rounded-full bg-surface-200 accent-brand cursor-pointer"
               />
               <input
-                id={`${weeklyCallsId}-number`}
+                id={`${monthlyCallsId}-number`}
                 type="number"
-                min="5"
-                max="500"
-                value={weeklyCalls}
-                onChange={(e) => setWeeklyCalls(Math.max(5, Math.min(500, Number(e.target.value))))}
-                aria-label="Weekly Inbound Calls numeric input"
+                min="20"
+                max="2000"
+                step="10"
+                value={monthlyCalls}
+                onChange={(e) => setMonthlyCalls(Math.max(20, Math.min(2000, Number(e.target.value))))}
+                aria-label="Monthly Inbound Calls numeric input"
                 className="w-20 rounded-lg border border-border/80 bg-surface-50 px-2.5 py-1.5 text-right font-mono text-sm font-semibold text-foreground focus:border-brand focus:outline-none"
               />
             </div>
@@ -379,90 +363,21 @@ export function MissedCallCalculator({
           <div className="flex flex-col gap-2 sm:flex-row">
             <Link
               href={defaultBookingUrl}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-xs transition-all hover:bg-brand-deep active:scale-98"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white shadow-xs transition-all hover:bg-brand-deep"
             >
               Book a 15-Minute Audit
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <button
-              type="button"
-              onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-border/80 bg-white px-4 py-3 text-sm font-semibold text-foreground transition-all hover:bg-surface-100"
+            <Link
+              href="/try-voice-agent"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-border/80 bg-white px-4 py-3 text-sm font-semibold text-foreground transition-all hover:bg-surface-100"
             >
-              <Copy className="h-4 w-4 text-foreground/75" />
-              Copy Embed Code
-            </button>
+              <PhoneCall className="h-4 w-4 text-brand" />
+              Hear a Live AI Demo
+            </Link>
           </div>
         </div>
       </div>
-
-      {/* Embed Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-2xl border border-border/80 bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-border/80 pb-3">
-              <h3 className="font-display text-base font-bold text-foreground">
-                Embed Calculator on Your Website
-              </h3>
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(false)}
-                className="rounded-lg p-1 text-foreground/75 hover:bg-surface-100 hover:text-foreground"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div className="mt-4 space-y-4">
-              <div>
-                <label className="block text-xs font-semibold text-foreground">
-                  Your Booking / Audit URL (GHL or Calendly):
-                </label>
-                <input
-                  type="url"
-                  value={customBookingUrl}
-                  onChange={(e) => setCustomBookingUrl(e.target.value)}
-                  placeholder="https://your-domain.com/booking-page"
-                  className="mt-1 w-full rounded-lg border border-border/80 bg-surface-50 px-3 py-2 font-mono text-xs text-foreground focus:border-brand focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-foreground">
-                  Responsive iFrame Snippet:
-                </label>
-                <textarea
-                  readOnly
-                  rows={4}
-                  value={embedSnippet}
-                  className="mt-1 w-full rounded-lg border border-border/80 bg-surface-sunken p-2.5 font-mono text-xs text-foreground/90 focus:outline-none"
-                />
-              </div>
-
-              <button
-                type="button"
-                onClick={handleCopy}
-                className={cn(
-                  "inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-all",
-                  copied ? "bg-emerald-600" : "bg-brand hover:bg-brand-deep"
-                )}
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-4 w-4" />
-                    Copied to Clipboard!
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-4 w-4" />
-                    Copy Embed Code
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

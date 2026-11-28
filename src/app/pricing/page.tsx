@@ -11,6 +11,11 @@ const MissedCallCalculator = dynamic(
 import { PricingTracker } from "@/components/analytics/pricing-tracker";
 import { PricingTabs } from "@/components/pricing/pricing-tabs";
 import {
+  RETAINER_TIERS,
+  RETAINER_SETUP_RANGE_USD,
+  UNIFIED_PRICING_FAQ_ANSWER,
+} from "@/data/pricing";
+import {
   generateBreadcrumbSchema,
   generateFAQSchema,
   generatePageMetadata,
@@ -20,69 +25,10 @@ import {
 export const metadata: Metadata = generatePageMetadata("/pricing", {
   title: "Custom CRM & AI Automation Pricing",
   description:
-    "Fixed-scope custom CRM development tiers and AI automation retainers. 100% IP ownership, zero per-seat fees, and transparent carrier pass-through rates.",
+    "Fixed-scope custom CRM builds and managed AI voice retainers ($450–$2,800/mo). 100% IP ownership, zero per-seat fees, and 0% carrier markup.",
 });
 
-const tiers = [
-  {
-    name: "Missed-Call Recovery",
-    price: "$295/mo",
-    summary: "For local operators looking to recover missed calls via instant SMS text-back.",
-    includes: [
-      "Instant missed-call text-back (under 60 seconds)",
-      "10DLC A2P brand registration assistance",
-      "Two-way SMS conversational triage",
-      "Lead notification routing to staff",
-      "Monthly recovery performance report",
-    ],
-    cta: "Start with Recovery",
-    highlight: false,
-  },
-  {
-    name: "Launch",
-    price: "$750/mo",
-    summary: "For solo operators ready to deploy an AI voice receptionist.",
-    includes: [
-      "AI voice agent (single number)",
-      "Missed call text back & recovery (under 60s)",
-      "GoHighLevel CRM setup & pipelines",
-      "Booking calendar integration",
-      "Monthly performance review",
-    ],
-    cta: "Start with Launch",
-    highlight: false,
-  },
-  {
-    name: "Operate",
-    price: "$1,500/mo",
-    summary: "For multi location teams scaling lead capture and follow up.",
-    includes: [
-      "Everything in Launch",
-      "Web + WhatsApp + SMS chatbot",
-      "Multi step nurture sequences",
-      "Pipeline + lead scoring",
-      "Live ROI dashboard",
-      "Bi-weekly optimization calls",
-    ],
-    cta: "Talk to us",
-    highlight: true,
-  },
-  {
-    name: "Scale",
-    price: "Custom",
-    summary: "For growth teams running paid ads and multi channel automation.",
-    includes: [
-      "Everything in Operate",
-      "Meta + Google Ads ops",
-      "Server side tracking + CAPI",
-      "Custom n8n workflows",
-      "Dedicated growth engineer",
-      "Quarterly business review",
-    ],
-    cta: "Request a quote",
-    highlight: false,
-  },
-];
+const tiers = RETAINER_TIERS;
 
 const pricingFaqs = [
   {
@@ -102,8 +48,7 @@ const pricingFaqs = [
   },
   {
     question: "How does DigitalX Solutions pricing work?",
-    answer:
-      "We offer two models: fixed-scope milestone pricing for Custom CRM builds (starting at $2,200), and transparent monthly retainers for AI Voice & Telephony operations (from $295 to $1,500/mo, all prices in USD). There are zero per-seat software fees and zero markup on raw carrier telephony minutes.",
+    answer: `We offer fixed-scope milestone pricing for Custom CRM builds (starting at $2,200), alongside managed monthly retainers: ${UNIFIED_PRICING_FAQ_ANSWER}`,
   },
   {
     question: "Do you offer custom pricing for high-volume teams?",
@@ -168,15 +113,18 @@ export default function PricingPage() {
         description: "Multi-tenant SaaS architecture, white-label branding, Stripe billing, executive analytics, and CI/CD pipelines.",
         url: `${siteConfig.domain}/pricing#white-label-crm`,
       },
-      ...tiers.map((tier) => ({
-        "@type": "Offer",
-        name: `${tier.name} Retainer`,
-        description: tier.summary,
-        price: tier.price.replace(/[^0-9]/g, "") || "750",
-        priceCurrency: "USD",
-        billingDuration: "P1M",
-        url: `${siteConfig.domain}/pricing#${tier.name.toLowerCase().replace(/[^a-z0-9]/g, "-")}`,
-      })),
+      ...tiers.map((tier) => {
+        const numericPrice = tier.price.replace(/[^0-9]/g, "");
+        return {
+          "@type": "Offer",
+          name: `${tier.name} Retainer`,
+          description: tier.summary,
+          ...(numericPrice ? { price: numericPrice } : {}),
+          priceCurrency: "USD",
+          billingDuration: "P1M",
+          url: `${siteConfig.domain}/pricing#${tier.name.toLowerCase().replace(/[^a-z0-9]/g, "-")}`,
+        };
+      }),
     ],
   };
 
@@ -331,7 +279,7 @@ export default function PricingPage() {
           </div>
 
           <p className="mt-6 text-xs text-foreground/70">
-            GHL &amp; AI Voice Launch: 5–14 Days | Custom CRM Builds: 3–6 Weeks. One-time setup fees typically range between $495 and $3,000 depending on CRM complexity, multi-location requirements, and custom legacy database connections.
+            GHL &amp; AI Voice Launch: 5–14 Days | Custom CRM Builds: 3–6 Weeks. One-time implementation setup fees range between {RETAINER_SETUP_RANGE_USD} depending on CRM complexity, multi-location requirements, and legacy database connections.
           </p>
         </div>
       </section>
@@ -346,7 +294,7 @@ export default function PricingPage() {
             <div>
               <h2 className="font-display text-2xl font-bold text-foreground">Frequently Asked Questions</h2>
               <p className="mt-1 text-xs md:text-sm text-foreground/75 max-w-2xl leading-relaxed">
-                Clear answers covering fixed-scope Custom CRM builds ($2,200 to $15,000+), monthly AI voice retainers ($295 to $1,500/mo), USD/AUD currency billing, transparent carrier pass-through rates with 0% markup, and source-code IP ownership terms.
+                Clear answers covering fixed-scope Custom CRM builds ($2,200 to $15,000+), managed AI voice retainers ($450 to $2,800/mo, {RETAINER_SETUP_RANGE_USD} setup), USD/AUD billing, 0% carrier pass-through markup, and source-code IP ownership.
               </p>
             </div>
           </div>
