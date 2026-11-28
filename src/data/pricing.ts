@@ -188,16 +188,16 @@ export const CRM_BUILD_TIERS: CrmBuildTierSpec[] = [
 ];
 
 export const UNIFIED_PRICING_FAQ_ANSWER =
-  "Managed plans start at $450/mo for Missed-Call Recovery, $1,200/mo for Launch (full 24/7 AI voice receptionist, up to 300 minutes), and $2,800/mo for Operate (multi-location and advanced CRM workflows, up to 1,000 minutes), with custom pricing for Scale. One-time implementation and CRM integration ranges from $1,500 to $4,500 depending on complexity. Telephony and AI carrier usage are passed through transparently at cost, and AUD invoicing is available.";
+  "Managed plans start at $450/mo for Missed-Call Recovery, $1,200/mo for Launch (AI Voice Receptionist), $2,800/mo for Operate (multi-location + omnichannel), and Custom for Scale, plus a one-time setup fee of $1,500–$4,500 depending on CRM complexity. Telephony is billed at raw carrier pass-through rates, and AUD GST-compliant invoicing is available.";
 
 /**
  * Solution-page tier presentation derived directly from RETAINER_TIERS so
- * /solutions/ai-voice-agents matches /pricing identically.
+ * /solutions/ai-voice-agents matches /pricing identically across all 4 tiers.
  */
-export const VOICE_SOLUTION_TIERS = RETAINER_TIERS.slice(0, 3).map((tier) => ({
+export const VOICE_SOLUTION_TIERS = RETAINER_TIERS.map((tier) => ({
   name: tier.name,
   price: tier.price.replace("/mo", ""),
-  cadence: `per month (+ ${tier.setupFee} setup)`,
+  cadence: tier.usdMonthly === null ? `custom scope (+ ${tier.setupFee})` : `per month (+ ${tier.setupFee} setup)`,
   description: tier.summary,
   highlight: tier.highlight,
   features: tier.includes,

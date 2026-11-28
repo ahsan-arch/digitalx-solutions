@@ -509,8 +509,9 @@ export function generateServicePageSchema(service: {
                 itemListElement: service.offers.map((offer) => ({
                     "@type": "Offer",
                     itemOffered: { "@type": "Service", name: offer.name },
-                    price: offer.price,
-                    priceCurrency: offer.currency,
+                    ...(offer.price && /^[0-9.]+$/.test(offer.price)
+                        ? { price: offer.price, priceCurrency: offer.currency }
+                        : {}),
                 })),
             },
         }),

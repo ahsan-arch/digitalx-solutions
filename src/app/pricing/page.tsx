@@ -85,47 +85,64 @@ export default function PricingPage() {
 
   const pricingSchema = {
     "@context": "https://schema.org",
-    "@type": "OfferCatalog",
-    "@id": `${siteConfig.domain}/pricing#catalog`,
-    name: "DigitalX Solutions Custom CRM & AI Automation Pricing",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        name: "CRM Setup & Integration",
-        price: "2200",
-        priceCurrency: "USD",
-        description: "GoHighLevel or HubSpot CRM setup, custom n8n webhook integrations, calendar/dispatch sync, and SOP handover.",
-        url: `${siteConfig.domain}/pricing#crm-setup`,
-      },
-      {
-        "@type": "Offer",
-        name: "Hybrid Custom CRM Build",
-        price: "8500",
-        priceCurrency: "USD",
-        description: "Bespoke Next.js/React portals, PostgreSQL/Supabase backend, RBAC, legacy migration, and telephony sync.",
-        url: `${siteConfig.domain}/pricing#hybrid-crm`,
-      },
-      {
-        "@type": "Offer",
-        name: "Proprietary / White-Label CRM",
-        price: "15000",
-        priceCurrency: "USD",
-        description: "Multi-tenant SaaS architecture, white-label branding, Stripe billing, executive analytics, and CI/CD pipelines.",
-        url: `${siteConfig.domain}/pricing#white-label-crm`,
-      },
-      ...tiers.map((tier) => {
-        const numericPrice = tier.price.replace(/[^0-9]/g, "");
-        return {
-          "@type": "Offer",
-          name: `${tier.name} Retainer`,
-          description: tier.summary,
-          ...(numericPrice ? { price: numericPrice } : {}),
-          priceCurrency: "USD",
-          billingDuration: "P1M",
-          url: `${siteConfig.domain}/pricing#${tier.name.toLowerCase().replace(/[^a-z0-9]/g, "-")}`,
-        };
-      }),
+    "@type": "Service",
+    "@id": `${siteConfig.domain}/pricing#service`,
+    name: "DigitalX Solutions Custom CRM & AI Automation Services",
+    description:
+      "Fixed-scope custom CRM builds ($2,200–$15,000+) and managed AI voice & missed-call retainers ($450, $1,200, and $2,800 USD/mo plus one-time setup).",
+    provider: { "@id": `${siteConfig.domain}/#organization` },
+    areaServed: [
+      { "@type": "Country", name: "United States" },
+      { "@type": "Country", name: "Australia" },
     ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      "@id": `${siteConfig.domain}/pricing#catalog`,
+      name: "DigitalX Solutions Custom CRM & AI Automation Pricing",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          name: "CRM Setup & Integration",
+          price: "2200",
+          priceCurrency: "USD",
+          description: "GoHighLevel or HubSpot CRM setup, custom n8n webhook integrations, calendar/dispatch sync, and SOP handover.",
+          url: `${siteConfig.domain}/pricing#crm-setup`,
+        },
+        {
+          "@type": "Offer",
+          name: "Hybrid Custom CRM Build",
+          price: "8500",
+          priceCurrency: "USD",
+          description: "Bespoke Next.js/React portals, PostgreSQL/Supabase backend, RBAC, legacy migration, and telephony sync.",
+          url: `${siteConfig.domain}/pricing#hybrid-crm`,
+        },
+        {
+          "@type": "Offer",
+          name: "Proprietary / White-Label CRM",
+          price: "15000",
+          priceCurrency: "USD",
+          description: "Multi-tenant SaaS architecture, white-label branding, Stripe billing, executive analytics, and CI/CD pipelines.",
+          url: `${siteConfig.domain}/pricing#white-label-crm`,
+        },
+        ...tiers.map((tier) => {
+          const numericPrice = tier.price.replace(/[^0-9]/g, "");
+          return {
+            "@type": "Offer",
+            name: `${tier.name} Retainer`,
+            description: `${tier.summary} Plus ${tier.setupFee} setup.`,
+            ...(numericPrice ? { price: numericPrice, priceCurrency: "USD" } : {}),
+            billingDuration: "P1M",
+            url: `${siteConfig.domain}/pricing#${tier.name.toLowerCase().replace(/[^a-z0-9]/g, "-")}`,
+            itemOffered: {
+              "@type": "Service",
+              name: tier.name,
+              description: tier.summary,
+              provider: { "@id": `${siteConfig.domain}/#organization` },
+            },
+          };
+        }),
+      ],
+    },
   };
 
   const faqSchema = generateFAQSchema(pricingFaqs);

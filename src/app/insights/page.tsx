@@ -10,10 +10,26 @@ import {
 } from "@/lib/seo";
 import { articlesData, authors } from "@/data/insights-articles";
 
-export const metadata: Metadata = generatePageMetadata("/insights", {
-    title: "Automation & AI Voice Insights",
-    description: "Practical guides on AI voice receptionists, missed-call text-back, GoHighLevel setup, and workflow automation for US and Australian service businesses.",
-});
+export const metadata: Metadata = (() => {
+    const base = generatePageMetadata("/insights", {
+        title: "AI Voice, Automation & CRM Insights",
+        description:
+            "Practical guides on AI voice receptionists, missed-call text-back, GoHighLevel, n8n workflows, and custom CRM economics for Australian and US service businesses.",
+    });
+    const exactTitle = "AI Voice, Automation & CRM Insights | DigitalX Solutions";
+    return {
+        ...base,
+        title: exactTitle,
+        openGraph: {
+            ...base.openGraph,
+            title: exactTitle,
+        },
+        twitter: {
+            ...base.twitter,
+            title: exactTitle,
+        },
+    };
+})();
 
 const articles = Object.entries(articlesData).filter(([, a]) => !a.noindex).map(([slug, a]) => ({
         slug,

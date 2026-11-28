@@ -12,6 +12,8 @@ import { cn } from "@/lib/utils";
 interface RetainerTier {
   name: string;
   price: string;
+  setupFee?: string;
+  includedMinutes?: string;
   summary: string;
   includes: string[];
   cta: string;
@@ -556,6 +558,9 @@ export function PricingTabs({ retainerTiers, carrierTable, calculatorNode }: Pri
                       <p className="mt-2.5 font-display text-3xl font-semibold tabular-nums text-foreground">
                         {formatRetainerPrice(tier.price)}
                       </p>
+                      <p className="mt-1 font-mono text-[11px] font-medium text-brand-deep">
+                        {tier.setupFee ? `+ ${tier.setupFee} setup` : `+ ${RETAINER_SETUP_RANGE_USD} one-time setup`}
+                      </p>
                       <p className="mt-2.5 text-sm text-ink-secondary leading-relaxed">{tier.summary}</p>
 
                       <ul className="mt-6 space-y-2.5 text-xs md:text-sm text-foreground/85 border-t border-border/70 pt-5">
@@ -587,9 +592,10 @@ export function PricingTabs({ retainerTiers, carrierTable, calculatorNode }: Pri
             ))}
           </StaggerGroup>
 
-          <p className="mt-6 text-center text-xs text-ink-secondary">
-            Serving United States and Australian businesses. Pricing toggled in {currency}. Australian clients can be invoiced in AUD with GST-compliant tax documentation upon request.
-          </p>
+          <div className="mt-6 rounded-xl border border-border/80 bg-surface-50 px-5 py-3.5 text-center text-xs text-ink-secondary">
+            <strong className="text-foreground">+ {RETAINER_SETUP_RANGE_USD} one-time setup depending on CRM &amp; integration scope.</strong>{" "}
+            Serving United States and Australian businesses. Pricing displayed in {currency}; Australian clients can be invoiced in AUD with GST-compliant tax documentation upon request.
+          </div>
 
           {/* Carrier Pass-Through Table */}
           <div className="mt-12">{carrierTable}</div>

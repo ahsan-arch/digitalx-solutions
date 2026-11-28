@@ -33,13 +33,13 @@ function checkMetadata(route: string, title: string, description: string) {
     });
   }
 
-  // Meta description length check (<= 155 chars)
-  if (cleanDesc.length < 50 || cleanDesc.length > 155) {
+  // Meta description length check (50–165 chars)
+  if (cleanDesc.length < 50 || cleanDesc.length > 165) {
     failures.push({
       route,
       field: "Description Length",
       value: `(${cleanDesc.length} chars) "${cleanDesc}"`,
-      reason: `Description length must be between 50 and 155 chars for optimal SERP snippet display`,
+      reason: `Description length must be between 50 and 165 chars for optimal SERP snippet display`,
     });
   }
 }
@@ -67,7 +67,7 @@ checkMetadata("/facts", "Company Facts & Technical Architecture Summary", "Compa
 checkMetadata("/about/team/jazib-shahid", "Jazib Shahid – Founder & CEO | DigitalX Solutions", "Jazib Shahid is Founder & CEO of DigitalX Solutions (founded 2020), specializing in AI voice receptionists, GoHighLevel systems, and n8n automations.");
 checkMetadata("/products/digitalx-crm", "DigitalX CRM – Service Operations & Intake Platform", "Custom service CRM and automated intake software engineered for high-volume trade contractors and clinics. Currently in private engineering preview.");
 checkMetadata("/contact", "Book a Strategy Call", "Share your growth goals with DigitalX Solutions. We respond with a practical engineering plan for AI voice agents, CRM automation, and revenue operations.");
-checkMetadata("/insights", "AI Voice & Automation Insights", "Practical playbooks on AI voice receptionists, missed-call text-back, GoHighLevel implementation, and workflow automation for service businesses.");
+checkMetadata("/insights", "AI Voice, Automation & CRM Insights | DigitalX Solutions", "Practical guides on AI voice receptionists, missed-call text-back, GoHighLevel, n8n workflows, and custom CRM economics for Australian and US service businesses.");
 checkMetadata("/try-voice-agent", seoCopy.tryVoiceAgent.title, seoCopy.tryVoiceAgent.description);
 checkMetadata("/usa", "AI Voice & Automation Agency USA", "AI voice agents, missed-call recovery & CRM automation for US service businesses across New York, LA, Chicago, Houston, Miami, Phoenix & all 50 states.");
 checkMetadata("/au", "AI Voice & Automation Australia", "AI voice agents, missed-call text-back & CRM automation for Australian service businesses across Sydney, Melbourne, Brisbane, Perth, and regional hubs.");

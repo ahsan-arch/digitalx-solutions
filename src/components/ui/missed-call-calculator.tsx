@@ -95,7 +95,7 @@ export function MissedCallCalculator({
                 Monthly Inbound Calls
               </label>
               <span className="font-mono text-xs font-semibold text-brand-deep">
-                ~{Math.round(monthlyCalls / 4.333)} calls / week
+                {monthlyInboundCalls.toLocaleString("en-US")} calls per month
               </span>
             </div>
             <div className="flex items-center gap-3">

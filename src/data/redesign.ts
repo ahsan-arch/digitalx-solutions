@@ -247,10 +247,10 @@ export const solutions: Solution[] = [
   {
     slug: "ai-voice-agents",
     name: "24/7 AI Voice Receptionists",
-    metaTitle: "24/7 AI Receptionist Australia & US",
+    metaTitle: "AI Receptionist Australia | 24/7 AI Voice Agent | DigitalX",
     tagline: "24/7 answering + qualification + booking",
     summary:
-      "Done-for-you AI receptionists for AU & US service businesses. Answers 24/7 & books straight to CRM. Plans from $450/mo & $1,200/mo. Hear a live demo.",
+      "Done-for-you AI receptionist for Australian and US businesses. Answers 24/7, books into your calendar and CRM. Managed plans from $450/mo. Hear a live demo.",
     definition: {
       question: "How do custom AI voice agents work?",
       answer: "Custom AI voice agents work by orchestrating real-time streaming speech-to-text (Deepgram Nova-2), low-latency large language model reasoning, and neural text-to-speech synthesis (ElevenLabs) over carrier SIP trunks. The agent conducts bidirectional conversations with fast, natural response pacing, dynamically qualifies inbound leads, answers service questions, checks CRM databases, and books appointments directly into your calendar.",
@@ -367,6 +367,16 @@ export const solutions: Solution[] = [
         question: "Will the AI voice agent sound robotic?",
         answer:
           "Modern voice agents use streaming neural voices that handle natural cadence, interruptions, and casual phrasing with professional clarity. We tune prompts, pacing, and accent for each market (US English, Australian English, bilingual Spanish where needed), ensuring an engaging, professional experience for every caller.",
+      },
+      {
+        question: "How are Australian and US call-recording consent and AI disclosures handled?",
+        answer:
+          "Every deployment supports configurable greeting disclosures (identifying the AI assistant and notifying callers if recording is active) tuned for Australian state/territory Surveillance and Listening Devices Acts and US one-party or all-party state consent rules, plus US A2P 10DLC SMS registration. This is general technical information and not legal advice—always confirm required wording with your counsel.",
+      },
+      {
+        question: "Where is call audio, speech-to-text, LLM inference, and transcript data processed?",
+        answer:
+          "Call audio terminates via Twilio SIP media gateways, transcribes via streaming speech-to-text (Deepgram Nova-2 in production or Groq Whisper in our browser sandbox), runs turn reasoning via low-latency LLM inference (Groq), synthesizes voice via ElevenLabs or Edge neural TTS, and writes recordings/transcripts directly into your client-owned CRM (GoHighLevel, HubSpot, or PostgreSQL).",
       },
     ],
   },
@@ -1789,7 +1799,7 @@ export const results: ResultCard[] = [
   {
     slug: "dental-clinic",
     client: "Client name withheld",
-    industry: "Dental Clinics",
+    industry: "Healthcare & Dental Clinics",
     industrySlug: "dental-clinics",
     challenge: "Missed inbound calls and front desk overload during peak consultation hours.",
     impact: "24/7 call coverage with automated booking and direct PMS synchronization.",
@@ -1810,7 +1820,7 @@ export const results: ResultCard[] = [
   {
     slug: "plumbing-contractor",
     client: "Client name withheld",
-    industry: "Plumbing Companies",
+    industry: "Plumbing & Trade Services",
     industrySlug: "plumbing-companies",
     challenge: "Technicians unable to answer phone calls on active job sites.",
     impact: "Automated missed-call text-back and emergency triage deployed in under 14 days.",
@@ -1831,13 +1841,13 @@ export const results: ResultCard[] = [
   {
     slug: "advisory-practice",
     client: "Client name withheld",
-    industry: "Accounting Firms",
+    industry: "Accounting & Professional Services",
     industrySlug: "accounting-firms",
     challenge: "Billable advisory hours lost to unqualified phone inquiries.",
     impact: "Automated intake qualification and calendar booking pipeline implemented.",
     metaDescription: "Read how an advisory practice automated client qualification and calendar bookings with custom CRM intake workflows.",
-    services: ["Chatbots", "Automated Lead Nurturing"],
-    solutionsUsed: ["chatbots", "automated-lead-nurturing"],
+    services: ["Chatbots", "Automated Lead Nurturing", "AI Voice Agents"],
+    solutionsUsed: ["chatbots", "automated-lead-nurturing", "ai-voice-agents"],
     narrative: [
       "Advisory partners were spending multiple hours each week on discovery calls with prospective clients outside their service scope or minimum engagement size.",
       "We built a structured intake workflow that triages inquiries based on revenue threshold and service need, routing qualified prospects directly to partner calendars.",

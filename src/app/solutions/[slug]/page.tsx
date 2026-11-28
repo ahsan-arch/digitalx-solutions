@@ -48,6 +48,31 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
       ? solution.name
       : `${solution.name} Solutions`);
 
+  if (solution.slug === "ai-voice-agents") {
+    const exactTitle = "AI Receptionist Australia | 24/7 AI Voice Agent | DigitalX";
+    const exactDescription =
+      "Done-for-you AI receptionist for Australian and US businesses. Answers 24/7, books into your calendar and CRM. Managed plans from $450/mo. Hear a live demo.";
+    const base = generatePageMetadata("/solutions/ai-voice-agents", {
+      title: exactTitle,
+      description: exactDescription,
+    });
+    return {
+      ...base,
+      title: exactTitle,
+      description: exactDescription,
+      openGraph: {
+        ...base.openGraph,
+        title: exactTitle,
+        description: exactDescription,
+      },
+      twitter: {
+        ...base.twitter,
+        title: exactTitle,
+        description: exactDescription,
+      },
+    };
+  }
+
   return generatePageMetadata(`/solutions/${solution.slug}`, {
     title: formattedTitle,
     description: solution.summary,
@@ -80,7 +105,7 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
 
   const serviceOffers = solution.pricingTiers?.map((tier) => ({
     name: tier.name,
-    price: tier.price.replace(/[^0-9.]/g, "") || "497",
+    price: tier.price.replace(/[^0-9.]/g, ""),
     currency: "USD",
   }));
 
@@ -123,60 +148,84 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
 
       {/* Hero Header */}
       <section className="container-shell">
-        <div className="flex flex-wrap items-center gap-3 text-xs text-foreground/75 mb-2">
-          <span className="font-mono text-xs font-medium text-brand">Engineering Architecture</span>
-          <span>•</span>
-          <span className="font-medium text-foreground/80">Last Updated: 29 November 2026</span>
-          <span>•</span>
-          <Link href="/about/team/jazib-shahid" className="hover:text-brand transition-colors font-medium text-foreground/80">
-            Authored by Jazib Shahid (Founder &amp; Lead Solutions Architect)
-          </Link>
-        </div>
-        <h1 className="mt-2 max-w-4xl font-display text-4xl leading-tight text-foreground md:text-6xl">{solution.name}</h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-foreground/70 md:text-lg">{solution.summary}</p>
-      </section>
-
-      {/* Above-the-fold Live AI Voice Demo Showcase (for /solutions/ai-voice-agents) */}
-      {solution.slug === "ai-voice-agents" && (
-        <section className="container-shell mt-8">
-          <div className="rounded-2xl border border-border/80 bg-white p-6 md:p-8 shadow-xs">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border/70 pb-5">
-              <div>
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-deep">
-                  Hear Live Production Voice Samples
-                </span>
-                <h2 className="mt-1 font-display text-2xl font-semibold text-foreground">
-                  Listen to Real AI Receptionist Call Flows Before Booking
-                </h2>
-                <p className="mt-1 text-xs md:text-sm text-ink-secondary">
-                  Low-latency conversational intake tuned for Australian &amp; US accents with real-time calendar booking.
-                </p>
-              </div>
-              <Link
-                href="/try-voice-agent"
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-brand-deep transition"
-              >
-                <PhoneCall className="h-3.5 w-3.5" />
-                Test Interactive AI Agent Live
+        <div
+          className={
+            solution.slug === "ai-voice-agents"
+              ? "grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center"
+              : undefined
+          }
+        >
+          <div>
+            <div className="flex flex-wrap items-center gap-3 text-xs text-foreground/75 mb-2">
+              <span className="font-mono text-xs font-medium text-brand">Engineering Architecture</span>
+              <span>•</span>
+              <span className="font-medium text-foreground/80">Last Updated: 29 November 2026</span>
+              <span>•</span>
+              <Link href="/about/team/jazib-shahid" className="hover:text-brand transition-colors font-medium text-foreground/80">
+                Authored by Jazib Shahid (Founder &amp; Lead Solutions Architect)
               </Link>
             </div>
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
-              <AudioCallPreview
-                src="/demos/plumbing-companies/turn-0.mp3"
-                title="Emergency Plumbing Dispatch Demo"
-                scenario="Plumbing Emergency Triage"
-                callerLabel="Burst Pipe Urgent Booking"
-              />
-              <AudioCallPreview
-                src="/demos/dental-clinics/turn-0.mp3"
-                title="Dental Clinic New-Patient Demo"
-                scenario="Dental Clinic Reception"
-                callerLabel="After-Hours Chair Scheduling"
-              />
-            </div>
+            <h1 className="mt-2 max-w-4xl font-display text-4xl leading-tight text-foreground md:text-5xl lg:text-6xl">
+              {solution.slug === "ai-voice-agents"
+                ? "AI Receptionist for Australian and US Service Businesses"
+                : solution.name}
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-foreground/70 md:text-lg">
+              {solution.summary}
+            </p>
+            {solution.slug === "ai-voice-agents" && (
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-brand-deep"
+                >
+                  Book a Strategy Call
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+                <Link
+                  href="/try-voice-agent"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-border/80 bg-white px-5 py-3 text-sm font-semibold text-foreground transition hover:bg-surface-100"
+                >
+                  <PhoneCall className="h-4 w-4 text-brand" />
+                  Test Interactive AI Agent Live
+                </Link>
+              </div>
+            )}
           </div>
-        </section>
-      )}
+
+          {solution.slug === "ai-voice-agents" && (
+            <div className="rounded-2xl border border-border/80 bg-white p-5 shadow-sm">
+              <div className="flex items-center justify-between gap-2 border-b border-border/70 pb-3 mb-4">
+                <div>
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-deep">
+                    20s AI Trade Intake Preview
+                  </p>
+                  <p className="text-xs text-ink-secondary">
+                    Real-time Twilio SIP &bull; Tuned AU &amp; US accents &bull; Calendar sync
+                  </p>
+                </div>
+                <span className="font-mono text-[11px] font-semibold text-emerald-700 shrink-0">
+                  Live Demo
+                </span>
+              </div>
+              <div className="space-y-3">
+                <AudioCallPreview
+                  src="/demos/plumbing-companies/turn-0.mp3"
+                  title="20s AI Trade Intake Preview"
+                  scenario="Emergency Call Triage"
+                  callerLabel="Burst Pipe Dispatch"
+                />
+                <AudioCallPreview
+                  src="/demos/dental-clinics/turn-0.mp3"
+                  title="Dental Clinic New-Patient Demo"
+                  scenario="Dental Clinic Reception"
+                  callerLabel="After-Hours Chair Scheduling"
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* AEO Quick Answer / Direct Definition Box */}
       {solution.definition && (
@@ -382,15 +431,15 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
       {solution.pricingTiers && solution.pricingTiers.length > 0 && (
         <section className="container-shell mt-14">
           <div className="rounded-3xl border border-border/80 bg-surface-50 p-6 md:p-10">
-            <div className="max-w-2xl">
+            <div className="max-w-3xl">
               <span className="font-mono text-xs font-medium text-foreground/75">Transparent Investment</span>
-              <h2 className="mt-2 font-display text-2xl text-foreground md:text-3xl">Implementation & Management Tiers</h2>
+              <h2 className="mt-2 font-display text-2xl text-foreground md:text-3xl">Implementation &amp; Management Tiers</h2>
               <p className="mt-2 text-sm text-foreground/70">
-                Flat retainers with zero hidden task surcharges. Australian businesses can be billed in AUD; US businesses in USD.
+                Flat monthly retainers plus <strong className="text-foreground">$1,500–$4,500 one-time setup</strong> depending on CRM &amp; integration scope. All prices are shown in USD, with <strong className="text-foreground">AUD GST-compliant invoicing available</strong> for Australian businesses.
               </p>
             </div>
 
-            <div className={`mt-8 grid gap-6 ${solution.pricingTiers.length >= 3 ? "lg:grid-cols-3" : "md:grid-cols-2"}`}>
+            <div className={`mt-8 grid gap-5 ${solution.pricingTiers.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : solution.pricingTiers.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2"}`}>
               {solution.pricingTiers.map((tier) => (
                 <div
                   key={tier.name}
@@ -439,27 +488,37 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
         </section>
       )}
 
-      {/* Telephony Compliance, AU/US Data Residency & Fit Matrix */}
+      {/* Call Data Processing & AU/US Compliance */}
       {solution.slug === "ai-voice-agents" && (
         <section className="container-shell mt-10 space-y-6">
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="rounded-2xl border border-border/80 bg-white p-6 md:p-8 shadow-2xs">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-deep">
                 <Globe className="h-4 w-4 text-brand" />
-                <span>AU &amp; US Data Residency &amp; Processing</span>
+                <span>Call Data Processing &amp; AU/US Compliance</span>
               </div>
-              <h3 className="mt-2 font-display text-xl font-semibold text-foreground">
-                Where Your Call Audio &amp; Transcripts Are Processed
-              </h3>
+              <h2 className="mt-2 font-display text-xl font-semibold text-foreground">
+                Call Data Processing &amp; AU/US Compliance Architecture
+              </h2>
               <ul className="mt-4 space-y-2.5 text-xs md:text-sm text-ink-secondary leading-relaxed">
                 <li>
-                  <strong className="text-foreground">Regional SIP Media Edge:</strong> Inbound calls terminate cleanly through regional Twilio AU (Sydney) or US (Ashburn/Oregon) SIP media gateways so local numbers maintain reliable carrier audio quality.
+                  <strong className="text-foreground">Telephony &amp; SIP Routing (Twilio):</strong> Inbound calls connect over Twilio Elastic SIP / regional carrier forwarding (e.g., Sydney AU / US Edge).
+                  {/* TODO: Confirm and pin Twilio AU1 Sydney vs US1 Edge media region per client deployment in Twilio Elastic SIP trunk settings. */}
                 </li>
                 <li>
-                  <strong className="text-foreground">Client-Owned Telemetry:</strong> Call transcripts, audio URLs, and booking records write directly into your client-owned CRM (GoHighLevel, HubSpot, Cliniko, ServiceTitan) with TLS encryption and zero public model training.
+                  <strong className="text-foreground">Speech-to-Text (Deepgram Nova-2 &amp; Groq Whisper):</strong> Production voice streams transcribe via Deepgram Nova-2 (interactive browser sandbox uses Groq Whisper at <code className="text-[11px]">api.groq.com</code>).
+                  {/* TODO: Verify Deepgram / Groq regional data-residency endpoint and zero-data-retention flag before regulated production onboarding. */}
                 </li>
                 <li>
-                  <strong className="text-foreground">Privacy &amp; Consent Rules:</strong> Configurable AI synthetic voice disclosures at call connect, one-party/two-party recording consent alignment across Australian states and the US, plus TCR A2P 10DLC &amp; ACMA Spam Act compliance.
+                  <strong className="text-foreground">LLM Inference &amp; Text-to-Speech:</strong> Conversational reasoning runs via Groq LLM (<code className="text-[11px]">api.groq.com</code>) paired with ElevenLabs (<code className="text-[11px]">api.elevenlabs.io</code>), Groq TTS, or Edge neural TTS.
+                  {/* TODO: Document final production LLM and ElevenLabs regional processing endpoints per tenant agreement. */}
+                </li>
+                <li>
+                  <strong className="text-foreground">Call Recordings &amp; CRM Storage:</strong> Recordings, transcripts, and bookings push directly into client-owned GoHighLevel, HubSpot, or PostgreSQL instances with TLS encryption.
+                  {/* TODO: Pin client PostgreSQL / object-storage region (e.g. ap-southeast-2 Sydney for AU vs us-east-1 for US) per SOW. */}
+                </li>
+                <li>
+                  <strong className="text-foreground">AU &amp; US Consent &amp; Carrier Rules:</strong> Greeting prompts support configurable AI disclosure and call-recording notices aligned to Australian state/territory Surveillance &amp; Listening Devices Acts and US one-party/all-party state consent laws, plus US A2P 10DLC SMS registration &amp; ACMA Spam Act compliance. <em className="text-foreground/75">(General information only — not legal advice; confirm required scripts with legal counsel.)</em>
                 </li>
               </ul>
             </div>
