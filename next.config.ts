@@ -184,6 +184,19 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/llms.txt",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "text/markdown; charset=utf-8",
+          },
+          {
+            key: "Cache-Control",
+            value: "public, s-maxage=86400, stale-while-revalidate=43200",
+          },
+        ],
+      },
+      {
         // Cache static assets for 1 year
         source: "/_next/static/:path*",
         headers: [

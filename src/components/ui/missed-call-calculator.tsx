@@ -248,7 +248,7 @@ export function MissedCallCalculator({
                   aria-label="Estimated Close Rate percentage input"
                   className="w-20 rounded-lg border border-border/80 bg-surface-50 px-2.5 py-1.5 text-right font-mono text-sm font-semibold text-foreground focus:border-brand focus:outline-none pr-6"
                 />
-                <span className="absolute right-2 top-2 text-xs font-bold text-foreground/40">%</span>
+                <span className="absolute right-2 top-2 text-xs font-bold text-ink-secondary">%</span>
               </div>
             </div>
           </div>
@@ -257,14 +257,14 @@ export function MissedCallCalculator({
         {/* Right Dashboard Column */}
         <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 bg-surface-50/50">
           {/* Main Lost Revenue Card */}
-          <div className="rounded-2xl border border-rose-400/25 bg-rose-500/10 p-5 text-center">
-            <span className="text-xs font-semibold text-rose-200">
+          <div className="rounded-2xl border border-rose-400/35 bg-rose-500/10 p-5 text-center">
+            <span className="text-xs font-semibold text-rose-800">
               Estimated Monthly Lost Revenue
             </span>
-            <div className="mt-1 font-display text-4xl font-semibold tracking-tight text-rose-200 sm:text-5xl">
+            <div className="mt-1 font-display text-4xl font-semibold tracking-tight text-rose-900 sm:text-5xl">
               {fmt(monthlyLostRevenue)}
             </div>
-            <p className="mt-1 text-xs font-medium text-rose-200">
+            <p className="mt-1 text-xs font-medium text-rose-800">
               That&apos;s <span className="font-bold">{fmt(annualizedLostRevenue)}</span> leaked annually to competing providers
             </p>
           </div>

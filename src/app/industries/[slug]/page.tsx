@@ -188,6 +188,28 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
         )}
       </section>
 
+      {industry.directAnswerSection && (
+        <section className="container-shell mt-10">
+          <div className="rounded-2xl border border-brand/25 bg-brand/5 p-6 md:p-8">
+            <h2 className="font-display text-xl font-bold text-foreground md:text-2xl">
+              {industry.directAnswerSection.heading}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-foreground/80 md:text-base">
+              {industry.directAnswerSection.body}
+            </p>
+            <div className="mt-4">
+              <Link
+                href={industry.directAnswerSection.ctaHref}
+                className="inline-flex items-center text-sm font-semibold text-brand-deep underline underline-offset-4 hover:text-foreground"
+              >
+                {industry.directAnswerSection.ctaLabel}
+                <ArrowRight className="ml-1.5 h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Operating Challenges & Playbook */}
       <section className="container-shell mt-12 grid gap-6 lg:grid-cols-2">
         <article className="rounded-2xl border border-border/80 bg-surface-50 p-6 md:p-8">

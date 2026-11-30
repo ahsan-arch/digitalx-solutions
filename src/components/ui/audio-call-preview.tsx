@@ -89,13 +89,13 @@ export function AudioCallPreview({
     <MotionProvider>
     <div
       className={cn(
-        "rounded-2xl border border-border/80 bg-white p-4 sm:p-5 shadow-xs transition-colors hover:border-brand/30",
+        "min-h-[162px] sm:min-h-[136px] [contain:layout] rounded-2xl border border-border/80 bg-white p-4 sm:p-5 shadow-xs transition-colors hover:border-brand/30",
         className
       )}
     >
       <audio ref={audioRef} src={src} preload="metadata" />
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-h-[48px] flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           {/* Play/Pause Button */}
           <button

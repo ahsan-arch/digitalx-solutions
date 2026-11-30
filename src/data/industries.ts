@@ -50,6 +50,13 @@ export type IndustryComparisonRow = {
   digitalx: string;
 };
 
+export type IndustryDirectAnswer = {
+  heading: string;
+  body: string;
+  ctaLabel: string;
+  ctaHref: string;
+};
+
 export type Industry = {
   slug: string;
   name: string;
@@ -57,6 +64,7 @@ export type Industry = {
   h1?: string;
   subheadline?: string;
   trustBanner?: string;
+  directAnswerSection?: IndustryDirectAnswer;
   category: IndustryCategory;
   headline: string;
   summary: string;
@@ -81,6 +89,12 @@ export const industries: Industry[] = [
     "h1": "24/7 AI Answering & Dispatch Automation for Plumbers, HVAC, and Trades",
     "subheadline": "Never miss another $300+ emergency dispatch call. Capture after-hours leads, schedule jobs directly into your dispatch software, and recover missed calls within 60 seconds, all without paying for a traditional call center.",
     "trustBanner": "Trusted by residential & commercial trade contractors across Australia & the USA to handle 24/7 client booking.",
+    "directAnswerSection": {
+      "heading": "AI That Answers Missed Calls for Plumbers and Electricians",
+      "body": "When a plumber is under a house or an electrician is testing a switchboard, missed calls turn into lost jobs within minutes. DigitalX deploys AI that answers missed calls for plumbers and electricians on the first ring—screening burst pipes, hot-water outages, or electrical faults, booking visits directly into Jobber, ServiceTitan, or GoHighLevel, and triggering automated two-way SMS recovery in under 60 seconds whenever lines are busy.",
+      "ctaLabel": "Explore Missed-Call Text-Back & AI Call Recovery",
+      "ctaHref": "/solutions/missed-call-text-back"
+    },
     "metaDescription": "Stop losing high-value after-hours calls. We deploy 24/7 AI answering, emergency dispatch, and GoHighLevel CRM setups for trade businesses in the US & AU.",
     "category": "Home Services & Contractors",
     "headline": "You're under a sink or up a ladder when the phone rings. We make sure the job lands in your diary, not a competitor's.",
@@ -207,6 +221,10 @@ export const industries: Industry[] = [
       {
         "question": "Can it work with my Australian/US number?",
         "answer": "Yes. Using Twilio or carrier forwarding, we can use your existing number. Callers won't need to learn any new steps."
+      },
+      {
+        "question": "How does AI that answers missed calls for plumbers and electricians work?",
+        "answer": "Whenever your crew is on tools or offline, our AI voice agent answers on the first ring with natural US or Australian dialogue, triages urgent plumbing leaks or electrical hazards, and books confirmed jobs into Jobber, ServiceTitan, or GoHighLevel. If a call drops or hits carrier overflow, our missed-call text-back workflow (digitalx-solutions.com/solutions/missed-call-text-back) texts the caller in under 60 seconds so the job stays with you."
       }
     ]
   },
@@ -969,9 +987,12 @@ export const industries: Industry[] = [
   {
     "slug": "plumbing-companies",
     "name": "Plumbing Companies",
-    "metaTitle": "AI Receptionist for Plumbers",
+    "metaTitle": "AI Receptionist for Plumbers & Plumbing Services | DigitalX",
+    "h1": "AI Receptionist for Plumbers & 24/7 Plumbing Services Dispatch",
+    "subheadline": "Never miss an emergency burst pipe or hot-water inquiry while on tools. Our AI receptionist for plumbers answers 24/7, qualifies residential and commercial plumbing services, books jobs into ServiceTitan or Jobber, and recovers missed calls under 60 seconds.",
+    "metaDescription": "Deploy a 24/7 AI receptionist for plumbers and plumbing services. Answer emergency calls, triage jobs, and book directly into ServiceTitan or Jobber.",
     "category": "Home Services & Contractors",
-    "headline": "Stop losing jobs to the first plumber who picks up.",
+    "headline": "An AI receptionist for plumbers that books plumbing services before a caller dials the next listing.",
     "summary": "Deploy AI voice agents, Missed call text back, and booking automation so every quote request turns into a scheduled visit.",
     "niches": [
       "Residential Plumbing",
@@ -1053,12 +1074,12 @@ export const industries: Industry[] = [
     },
     "faqs": [
       {
-        "question": "How does the AI voice receptionist handle after-hours inquiries for Plumbing Companies?",
-        "answer": "Our AI voice agent answers 24/7/365 with fast, natural voice responses using regional accents (US or Australian). It qualifies caller urgency (Burst water supply line, main sewer line backup into home, failed water heater flooding ga...), books appointments into your calendar, and dispatches immediate text notifications to on-call staff."
+        "question": "How does an AI receptionist for plumbers handle emergency plumbing services after hours?",
+        "answer": "Our AI receptionist for plumbers answers every call 24/7/365 with natural Australian or US English dialogue. It screens urgent plumbing services such as burst water lines, sewer backups, and failing hot-water systems, books verified visits straight into your calendar, and sends instant dispatch alerts to your on-call plumber."
       },
       {
-        "question": "Does this system integrate directly with our existing Plumbing Companies software stack?",
-        "answer": "Yes. We synchronize leads, appointments, and contact records directly into your core CRM (GoHighLevel, ServiceTitan, Housecall Pro, Jobber) and field management systems (QuickBooks Online, Xero, Simpro) using real-time webhooks and n8n middleware."
+        "question": "Which field software does your AI receptionist for plumbing services integrate with?",
+        "answer": "Yes. We synchronize leads, plumbing services bookings, and contact records directly into GoHighLevel, ServiceTitan, Housecall Pro, Jobber, QuickBooks Online, Xero, and Simpro using real-time webhooks and n8n middleware."
       },
       {
         "question": "How does missed-call text-back increase booked revenue for Plumbing Companies?",

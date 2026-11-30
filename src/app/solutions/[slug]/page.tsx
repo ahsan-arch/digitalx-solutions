@@ -93,8 +93,12 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
   const relatedIndustries = activeIndustries.filter((industry) =>
     industry.relatedSolutionSlugs.some((s) => matchingSlugs.includes(s as any))
   );
-  const relatedCaseStudies = results.filter((r) =>
-    r.solutionsUsed.some((s) => matchingSlugs.includes(s as any))
+  const LEGACY_CASE_STUDY_SLUGS = new Set(["automation-home-services", "automation-healthcare-clinic"]);
+
+  const relatedCaseStudies = results.filter(
+    (r) =>
+      !LEGACY_CASE_STUDY_SLUGS.has(r.slug) &&
+      r.solutionsUsed.some((s) => matchingSlugs.includes(s as any))
   );
 
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -194,7 +198,7 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
           </div>
 
           {solution.slug === "ai-voice-agents" && (
-            <div className="rounded-2xl border border-border/80 bg-white p-5 shadow-sm">
+            <div className="min-h-[420px] sm:min-h-[360px] [contain:layout] rounded-2xl border border-border/80 bg-white p-5 shadow-sm">
               <div className="flex items-center justify-between gap-2 border-b border-border/70 pb-3 mb-4">
                 <div>
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-deep">
@@ -350,11 +354,11 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
                   className="relative flex flex-col justify-between rounded-2xl border border-border/80 bg-surface-50 p-5 transition hover:border-brand/40"
                 >
                   <div>
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10 text-xs font-bold text-brand">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10 text-xs font-bold text-brand-deep">
                       0{idx + 1}
                     </span>
                     <h3 className="mt-3 font-display text-base font-semibold text-foreground">{step.name}</h3>
-                    <p className="mt-2 text-xs leading-relaxed text-foreground/70">{step.text}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-ink-secondary">{step.text}</p>
                   </div>
                   <p className="mt-4 border-t border-border/80 pt-3 text-[11px] leading-relaxed text-foreground/75 italic">
                     {step.detail}
@@ -371,17 +375,17 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
         <section className="container-shell mt-14">
           <div className="rounded-3xl border border-border/80 bg-surface-50 p-6 md:p-10">
             <div className="flex items-center gap-2">
-              <Code className="h-4 w-4 text-brand" />
-              <span className="font-mono text-xs font-medium text-foreground/75">Engineering Architecture</span>
+              <Code className="h-4 w-4 text-brand-deep" />
+              <span className="font-mono text-xs font-medium text-ink-secondary">Engineering Architecture</span>
             </div>
-            <h2 className="mt-2 font-display text-2xl text-foreground md:text-3xl">Technical Specifications & Standards</h2>
+            <h2 className="mt-2 font-display text-2xl text-foreground md:text-3xl">Technical Specifications &amp; Standards</h2>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {solution.technicalSpecs.map((spec) => (
                 <div key={spec.label} className="rounded-2xl border border-border/80 bg-white p-5">
-                  <p className="text-xs font-medium text-foreground/55">{spec.label}</p>
+                  <p className="text-xs font-medium text-ink-secondary">{spec.label}</p>
                   <p className="mt-1 font-display text-lg font-bold text-foreground">{spec.value}</p>
-                  <p className="mt-2 text-xs leading-relaxed text-foreground/65">{spec.description}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-secondary">{spec.description}</p>
                 </div>
               ))}
             </div>
@@ -432,11 +436,21 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
         <section className="container-shell mt-14">
           <div className="rounded-3xl border border-border/80 bg-surface-50 p-6 md:p-10">
             <div className="max-w-3xl">
-              <span className="font-mono text-xs font-medium text-foreground/75">Transparent Investment</span>
-              <h2 className="mt-2 font-display text-2xl text-foreground md:text-3xl">Implementation &amp; Management Tiers</h2>
-              <p className="mt-2 text-sm text-foreground/70">
-                Flat monthly retainers plus <strong className="text-foreground">$1,500–$4,500 one-time setup</strong> depending on CRM &amp; integration scope. All prices are shown in USD, with <strong className="text-foreground">AUD GST-compliant invoicing available</strong> for Australian businesses.
-              </p>
+              <span className="font-mono text-xs font-medium text-ink-secondary">Transparent Investment</span>
+              <h2 className="mt-2 font-display text-2xl text-foreground md:text-3xl">
+                {solution.slug === "ai-voice-agents"
+                  ? "Pricing & Carrier Pass-Through Economics"
+                  : "Implementation & Management Tiers"}
+              </h2>
+              {solution.slug === "ai-voice-agents" ? (
+                <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                  DigitalX Solutions structures AI voice receptionist retainers across four predictable flat monthly tiers: Missed-Call Rescue at $450/mo USD (~A$690/mo AUD) including 150 minutes, AI Voice Agent Pro at $1,200/mo USD (~A$1,850/mo AUD) including 600 minutes, Multi-Location Scale at $2,800/mo USD (~A$4,310/mo AUD) including 2,000 minutes, and Custom Enterprise for dedicated high-volume trunks. One-time implementation setup ranges from $1,500 to $4,500 USD depending on CRM schema depth, ServiceTitan or GoHighLevel synchronization, and call-tree complexity. Crucially, all underlying Twilio SIP trunking, carrier minutes, Deepgram Nova-2 transcription, and ElevenLabs voice synthesis pass through transparently at actual usage cost, typically $0.08 to $0.14 per minute, with zero DigitalX markup. Businesses retain 100% ownership of prompt logic, call flows, and customer records, avoiding per-seat SaaS licenses while paying a fraction of a $3,500 to $6,000 monthly front-desk hire. Australian clients can be billed in AUD with GST-compliant tax invoices upon request.
+                </p>
+              ) : (
+                <p className="mt-2 text-sm text-foreground/70">
+                  Flat monthly retainers plus <strong className="text-foreground">$1,500–$4,500 one-time setup</strong> depending on CRM &amp; integration scope. All prices are shown in USD, with <strong className="text-foreground">AUD GST-compliant invoicing available</strong> for Australian businesses.
+                </p>
+              )}
             </div>
 
             <div className={`mt-8 grid gap-5 ${solution.pricingTiers.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : solution.pricingTiers.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2"}`}>
@@ -498,9 +512,12 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
                 <span>Call Data Processing &amp; AU/US Compliance</span>
               </div>
               <h2 className="mt-2 font-display text-xl font-semibold text-foreground">
-                Call Data Processing &amp; AU/US Compliance Architecture
+                AU/US Call Recording &amp; Data Processing Compliance
               </h2>
-              <ul className="mt-4 space-y-2.5 text-xs md:text-sm text-ink-secondary leading-relaxed">
+              <p className="mt-3 text-xs md:text-sm leading-relaxed text-ink-secondary">
+                Every DigitalX Solutions voice deployment is engineered with configurable compliance controls tailored to Australian and United States telecommunications law. Inbound SIP streams route through Twilio regional media edges, such as AU1 Sydney or US1 Edge, with TLS-encrypted webhooks delivering transcripts and audio directly into client-owned GoHighLevel, HubSpot, or dedicated PostgreSQL databases. Conversational processing integrates Deepgram Nova-2 or Groq Whisper for speech-to-text alongside Groq LLM inference and ElevenLabs neural synthesis. To align with Australian state and territory Surveillance and Listening Devices Acts and US one-party or all-party consent jurisdictions, agent greeting prompts include mandatory AI disclosure and call-recording notices before capturing sensitive intake data. Outbound follow-up messaging complies with US A2P 10DLC carrier campaign registration and the ACMA Spam Act consent rules in Australia. This architectural documentation constitutes technical guidance rather than formal legal advice; clients verify final disclosure wording with qualified regional counsel.
+              </p>
+              <ul className="mt-4 space-y-2.5 border-t border-border/70 pt-4 text-xs md:text-sm text-ink-secondary leading-relaxed">
                 <li>
                   <strong className="text-foreground">Telephony &amp; SIP Routing (Twilio):</strong> Inbound calls connect over Twilio Elastic SIP / regional carrier forwarding (e.g., Sydney AU / US Edge).
                   {/* TODO: Confirm and pin Twilio AU1 Sydney vs US1 Edge media region per client deployment in Twilio Elastic SIP trunk settings. */}
@@ -535,7 +552,11 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
                 <div>
                   <p className="font-semibold text-emerald-800">Strong Fit</p>
                   <p className="mt-1 text-ink-secondary">
-                    Trade contractors, medical/dental clinics, legal practices, and multi-location service teams averaging $450+ per job/patient visit who lose leads to voicemail and want done-for-you CRM calendar sync.
+                    Trade contractors, medical/dental clinics, legal practices, and multi-location service teams averaging $450+ per job/patient visit who lose leads to voicemail and want done-for-you CRM calendar sync. Explore our{" "}
+                    <Link href="/industries/plumbing-companies" className="font-semibold text-brand-deep underline hover:text-foreground">
+                      AI receptionist for plumbers and plumbing services
+                    </Link>{" "}
+                    implementation playbook.
                   </p>
                 </div>
                 <div className="border-t border-border/70 pt-3">
@@ -623,10 +644,12 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
                   href={`/case-studies/${cs.slug}`}
                   className="group rounded-xl border border-border/80 bg-surface-50 p-5 transition-colors hover:border-brand/40"
                 >
-                  <span className="font-mono text-xs font-medium text-foreground/75">{cs.industry}</span>
-                  <h3 className="mt-2 font-display text-base font-bold text-foreground">{cs.client}</h3>
-                  <p className="mt-3 text-xs leading-relaxed text-foreground/68">{cs.impact}</p>
-                  <span className="mt-4 inline-flex items-center text-xs font-semibold text-brand transition group-hover:text-brand-deep">
+                  <span className="inline-block rounded-md border border-border/70 bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-ink-secondary">
+                    {cs.client}
+                  </span>
+                  <h3 className="mt-2.5 font-display text-base font-bold text-foreground">{cs.industry}</h3>
+                  <p className="mt-2.5 text-xs leading-relaxed text-ink-secondary">{cs.impact}</p>
+                  <span className="mt-4 inline-flex items-center text-xs font-semibold text-brand-deep transition group-hover:underline">
                     Read case study
                     <ArrowRight className="ml-1 h-3.5 w-3.5" />
                   </span>

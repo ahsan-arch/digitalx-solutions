@@ -155,6 +155,34 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                         </div>
                     </header>
 
+                    {article.openingAnswer && (
+                        <section className="mb-8 rounded-2xl border border-brand/25 bg-brand/5 p-6 text-foreground">
+                            <h2 className="font-display text-xl font-bold text-foreground">
+                                {article.openingAnswer.heading}
+                            </h2>
+                            <p className="mt-2.5 text-sm leading-relaxed text-foreground/80">
+                                {article.openingAnswer.summary}
+                            </p>
+                            <div className="mt-4 flex flex-wrap items-center gap-3">
+                                <Link
+                                    href={article.openingAnswer.ctaHref}
+                                    className="inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-brand-deep"
+                                >
+                                    {article.openingAnswer.ctaLabel}
+                                    <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                                </Link>
+                                {article.openingAnswer.secondaryHref && article.openingAnswer.secondaryLabel && (
+                                    <Link
+                                        href={article.openingAnswer.secondaryHref}
+                                        className="inline-flex items-center justify-center rounded-lg border border-border/80 bg-white px-4 py-2.5 text-xs font-semibold text-foreground transition hover:bg-surface-100"
+                                    >
+                                        {article.openingAnswer.secondaryLabel}
+                                    </Link>
+                                )}
+                            </div>
+                        </section>
+                    )}
+
                     {article.isUpdating && (
                         <div className="mb-10 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-foreground">
                             <div className="flex items-center gap-2 font-semibold text-amber-800">

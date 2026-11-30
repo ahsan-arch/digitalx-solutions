@@ -252,8 +252,9 @@ export const solutions: Solution[] = [
     summary:
       "Done-for-you AI receptionist for Australian and US businesses. Answers 24/7, books into your calendar and CRM. Managed plans from $450/mo. Hear a live demo.",
     definition: {
-      question: "How do custom AI voice agents work?",
-      answer: "Custom AI voice agents work by orchestrating real-time streaming speech-to-text (Deepgram Nova-2), low-latency large language model reasoning, and neural text-to-speech synthesis (ElevenLabs) over carrier SIP trunks. The agent conducts bidirectional conversations with fast, natural response pacing, dynamically qualifies inbound leads, answers service questions, checks CRM databases, and books appointments directly into your calendar.",
+      question: "What an AI Voice Receptionist Does",
+      answer:
+        "An AI voice receptionist is a real-time conversational telephony agent that answers inbound phone calls on the first ring, qualifies caller intent, and writes confirmed appointments directly into your calendar and CRM. Rather than routing callers into rigid touch-tone IVR menus or unreturned voicemail boxes, the agent conducts natural spoken dialogue across both Australian and US English accents, handling interruptions, background noise, emergency triage, and multi-turn scheduling questions seamlessly. During a call, it checks live staff availability across GoHighLevel, Google Calendar, HubSpot, or ServiceTitan via webhook, verifies service-area postcodes or ZIP codes, and dispatches instant SMS confirmations alongside full call audio recordings and structured transcripts within seconds of hang-up. Operating 24/7/365 across overflow daytime spikes, evenings, and weekends, DigitalX Solutions deploys these voice receptionists for plumbing contractors, dental clinics, legal firms, and regional field-service teams that lose qualified jobs whenever calls go unanswered.",
     },
     outcomes: [
       "24/7 call answering coverage to capture after-hours inquiries",
@@ -1906,8 +1907,8 @@ export const results: ResultCard[] = [
     challenge: "Missed after hours calls and manual scheduling were losing booked jobs to faster competitors.",
     impact: "Deployed AI voice, missed call text back, and a new website so every inbound lead is captured and booked.",
     metaDescription: "Discover how a home services business captured after-hours jobs and organized sales pipelines with 24/7 AI voice answering and GoHighLevel automation.",
-    services: ["AI Voice Agents", "Missed Call Text Back", "Web Design & Development"],
-    solutionsUsed: ["ai-voice-agents", "missed-call-text-back", "gohighlevel-implementation"],
+    services: ["Missed Call Text Back", "Web Design & Development"],
+    solutionsUsed: ["missed-call-text-back", "gohighlevel-implementation"],
     narrative: [
       "This client is a home services business that was strong on the tools but losing work online. Calls went unanswered after hours and on busy days, and scheduling was handled by hand, so leads slipped to whichever competitor picked up first.",
       "We built a fast website wired to capture and route leads, then deployed an AI voice agent that answers every call, qualifies the job, and books it, plus missed call text back that reaches anyone who still slips through. Everything flows into a GoHighLevel pipeline.",
@@ -1926,8 +1927,8 @@ export const results: ResultCard[] = [
     challenge: "A busy front desk was sending new patient calls to voicemail, and many enquiries never got a callback.",
     impact: "An AI receptionist, CRM automation, and a faster website cut missed calls and filled the schedule.",
     metaDescription: "Read how a busy healthcare clinic eliminated missed patient calls, filled calendar schedules, and protected front-desk bandwidth with custom AI voice and CRM.",
-    services: ["AI Voice Agents", "CRM Integration", "Web Design & Development"],
-    solutionsUsed: ["ai-voice-agents", "crm-integration", "automated-lead-nurturing"],
+    services: ["CRM Integration", "Web Design & Development"],
+    solutionsUsed: ["crm-integration", "automated-lead-nurturing"],
     narrative: [
       "This client is a healthcare practice whose front desk was overwhelmed by inbound calls while caring for patients in the room. New patient enquiries went to voicemail and many were never followed up.",
       "We deployed an AI voice receptionist that answers and books appointments, connected it to the practice CRM, and added automated reminders and nurture so enquiries do not go cold. We also rebuilt the website to load fast and convert.",

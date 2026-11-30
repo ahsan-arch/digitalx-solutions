@@ -35,7 +35,7 @@ const auFaqs = [
   {
     question: "Which Australian cities does DigitalX Solutions serve?",
     answer:
-      "We work with businesses in Sydney, Melbourne, Brisbane, Perth, Adelaide, Canberra, and regional Australia, with booking flows tuned for AEDT and AWST time zones.",
+      "We work with businesses across Sydney, Perth, Brisbane, Melbourne, Adelaide, Canberra, and regional Western Australia (including Bunbury and South West WA), with booking flows tuned for AEDT and AWST time zones.",
   },
   {
     question: "How much does an AI voice agent or automation setup cost in Australia?",
@@ -75,7 +75,7 @@ export default function AuPage() {
               Automation services for Australian service businesses.
             </h1>
             <p className="mt-4 max-w-2xl text-body-lg text-ink-secondary">
-              Serving Australian and US businesses remotely across Sydney, Melbourne, Brisbane, and Perth. Deploying{" "}
+              Serving Australian businesses remotely across Sydney, Perth, Brisbane, Melbourne, Adelaide, and regional Western Australia (including Bunbury and South West WA). Deploying{" "}
               <Link href="/solutions/ai-voice-agents" className="font-semibold text-accent hover:underline">
                 Australian AI voice agents
               </Link>
@@ -87,8 +87,26 @@ export default function AuPage() {
               <Link href="/solutions/gohighlevel-implementation" className="font-semibold text-accent hover:underline">
                 GoHighLevel CRM systems
               </Link>{" "}
-              tuned for Australian customers and Australian Privacy Principles.
+              with transparent{" "}
+              <Link href="/pricing" className="font-semibold text-accent hover:underline">
+                AUD &amp; USD pricing
+              </Link>{" "}
+              tuned for Australian Privacy Principles.
             </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link
+                href="/solutions/ai-voice-agents"
+                className="inline-flex items-center justify-center rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-hover shadow-xs"
+              >
+                Explore AI Voice Agents AU
+              </Link>
+              <Link
+                href="/pricing"
+                className="inline-flex items-center justify-center rounded-lg border border-line-subtle bg-surface-raised px-5 py-2.5 text-sm font-semibold text-ink-primary transition hover:border-accent"
+              >
+                View AUD Pricing &amp; Retainers
+              </Link>
+            </div>
           </div>
           <div className="relative">
             <SectionIllustration
@@ -206,11 +224,17 @@ export default function AuPage() {
             </p>
           </article>
           <article className="rounded-lg border border-line-subtle bg-surface-raised p-6">
-            <h3 className="font-display text-title-lg text-ink-primary">Regional NSW, VIC, QLD &amp; WA</h3>
+            <h3 className="font-display text-title-lg text-ink-primary">Regional NSW, VIC, QLD &amp; WA (Including Bunbury)</h3>
             <p className="mt-2 text-body-sm text-ink-secondary">
-              Tradies in regional Australia, Newcastle, Wollongong, Toowoomba, Bendigo, Geelong, Bunbury, are
-              especially hurt by missed calls. Voice plus SMS automation is the highest ROI investment in this
-              segment.
+              Tradies and clinics in regional WA (including Bunbury, Busselton, Mandurah, and Geraldton) alongside Newcastle, Wollongong, Toowoomba, Bendigo, and Geelong are especially hurt by missed calls. Our{" "}
+              <Link href="/solutions/ai-voice-agents" className="font-semibold text-accent hover:underline">
+                24/7 AI voice agents
+              </Link>{" "}
+              and{" "}
+              <Link href="/pricing" className="font-semibold text-accent hover:underline">
+                managed AUD retainers
+              </Link>{" "}
+              turn after-hours inquiries into booked local work across every Australian postcode.
             </p>
           </article>
         </div>
@@ -250,7 +274,19 @@ export default function AuPage() {
               </a>
             </div>
           </div>
-          <div className="mt-6 sm:mt-0">
+          <div className="mt-6 flex flex-wrap gap-3 sm:mt-0">
+            <Link
+              href="/solutions/ai-voice-agents"
+              className="inline-flex items-center rounded-xl border border-line-subtle bg-surface-page px-5 py-3 text-sm font-semibold text-ink-primary hover:border-accent transition"
+            >
+              AI Voice Agents AU
+            </Link>
+            <Link
+              href="/pricing"
+              className="inline-flex items-center rounded-xl border border-line-subtle bg-surface-page px-5 py-3 text-sm font-semibold text-ink-primary hover:border-accent transition"
+            >
+              View Pricing
+            </Link>
             <Link
               href="/contact"
               className="inline-flex items-center rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-accent-hover shadow-sm transition"

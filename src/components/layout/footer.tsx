@@ -9,7 +9,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="cv-auto border-t border-border bg-white pt-12 pb-24 md:pt-14 md:pb-10">
+    <footer className="border-t border-border bg-white pt-12 pb-24 md:pt-14 md:pb-10">
       <div className="container-shell">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Studio Brand & Direct Channels */}

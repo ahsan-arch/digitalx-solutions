@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { m } from "framer-motion";
 import { Check, ArrowRight, ShieldCheck, Database, Layers, ChevronDown } from "lucide-react";
@@ -52,9 +52,34 @@ const PILL_SPRING = { type: "spring" as const, stiffness: 380, damping: 32 };
 const EASE_PRECISION: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function PricingTabs({ retainerTiers, carrierTable, calculatorNode }: PricingTabsProps) {
-  const [activeTab, setActiveTab] = useState<"crm" | "retainers">("crm");
+  const [activeTab, setActiveTab] = useState<"crm" | "retainers">("retainers");
   const [currency, setCurrency] = useState<"USD" | "AUD">("USD");
   const [openAeoIndices, setOpenAeoIndices] = useState<number[]>([0, 1, 2]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get("tab");
+    if (tabParam === "custom-crm" || tabParam === "crm" || window.location.hash === "#tabpanel-crm" || window.location.hash === "#custom-crm") {
+      setActiveTab("crm");
+    } else if (tabParam === "retainers" || window.location.hash === "#tabpanel-retainers" || window.location.hash === "#pricing-calculator") {
+      setActiveTab("retainers");
+    }
+  }, []);
+
+  const selectTab = (tab: "crm" | "retainers", scrollTargetId?: string) => {
+    setActiveTab(tab);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("tab", tab === "crm" ? "custom-crm" : "retainers");
+      window.history.replaceState(null, "", url.pathname + url.search + (scrollTargetId ? `#${scrollTargetId}` : ""));
+      if (scrollTargetId) {
+        requestAnimationFrame(() => {
+          document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    }
+  };
 
   const toggleAeoIndex = (idx: number) => {
     setOpenAeoIndices((prev) =>
@@ -125,6 +150,43 @@ export function PricingTabs({ retainerTiers, carrierTable, calculatorNode }: Pri
   return (
     <MotionProvider>
       <div className="w-full">
+        {/* Top Jump Links */}
+        <nav
+          aria-label="Quick section jump links"
+          className="mb-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-ink-secondary"
+        >
+          <a
+            href="?tab=retainers#tabpanel-retainers"
+            onClick={(e) => {
+              e.preventDefault();
+              selectTab("retainers", "tabpanel-retainers");
+            }}
+            className="hover:text-brand-deep transition-colors underline decoration-border underline-offset-4"
+          >
+            AI Voice Retainers ($450–$2,800/mo)
+          </a>
+          <a
+            href="?tab=retainers#pricing-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              selectTab("retainers", "pricing-calculator");
+            }}
+            className="hover:text-brand-deep transition-colors underline decoration-border underline-offset-4"
+          >
+            Monthly Inbound Calls Calculator
+          </a>
+          <a
+            href="?tab=custom-crm#tabpanel-crm"
+            onClick={(e) => {
+              e.preventDefault();
+              selectTab("crm", "tabpanel-crm");
+            }}
+            className="hover:text-brand-deep transition-colors underline decoration-border underline-offset-4"
+          >
+            Custom CRM Builds ($2,200+)
+          </a>
+        </nav>
+
         {/* Controls Row: Category Tabs + USD/AUD Currency Switch */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
           <div
@@ -134,36 +196,10 @@ export function PricingTabs({ retainerTiers, carrierTable, calculatorNode }: Pri
           >
             <button
               role="tab"
-              id="tab-crm"
-              aria-controls="tabpanel-crm"
-              aria-selected={activeTab === "crm"}
-              onClick={() => setActiveTab("crm")}
-              type="button"
-              className={cn(
-                "relative z-10 flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
-                activeTab === "crm"
-                  ? "text-foreground"
-                  : "text-ink-secondary hover:text-foreground"
-              )}
-            >
-              {activeTab === "crm" && (
-                <m.span
-                  layoutId="pricing-tab-pill"
-                  transition={PILL_SPRING}
-                  className="absolute inset-0 rounded-md border border-border/70 bg-white shadow-2xs"
-                  aria-hidden="true"
-                />
-              )}
-              <Database className={cn("relative z-10 h-4 w-4", activeTab === "crm" ? "text-brand" : "text-ink-secondary")} />
-              <span className="relative z-10">Custom CRM &amp; Engineering Builds</span>
-            </button>
-
-            <button
-              role="tab"
               id="tab-retainers"
               aria-controls="tabpanel-retainers"
               aria-selected={activeTab === "retainers"}
-              onClick={() => setActiveTab("retainers")}
+              onClick={() => selectTab("retainers")}
               type="button"
               className={cn(
                 "relative z-10 flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
@@ -182,6 +218,32 @@ export function PricingTabs({ retainerTiers, carrierTable, calculatorNode }: Pri
               )}
               <Layers className={cn("relative z-10 h-4 w-4", activeTab === "retainers" ? "text-brand" : "text-ink-secondary")} />
               <span className="relative z-10">AI Voice &amp; Automation Retainers</span>
+            </button>
+
+            <button
+              role="tab"
+              id="tab-crm"
+              aria-controls="tabpanel-crm"
+              aria-selected={activeTab === "crm"}
+              onClick={() => selectTab("crm")}
+              type="button"
+              className={cn(
+                "relative z-10 flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
+                activeTab === "crm"
+                  ? "text-foreground"
+                  : "text-ink-secondary hover:text-foreground"
+              )}
+            >
+              {activeTab === "crm" && (
+                <m.span
+                  layoutId="pricing-tab-pill"
+                  transition={PILL_SPRING}
+                  className="absolute inset-0 rounded-md border border-border/70 bg-white shadow-2xs"
+                  aria-hidden="true"
+                />
+              )}
+              <Database className={cn("relative z-10 h-4 w-4", activeTab === "crm" ? "text-brand" : "text-ink-secondary")} />
+              <span className="relative z-10">Custom CRM &amp; Engineering Builds</span>
             </button>
           </div>
 
@@ -601,7 +663,7 @@ export function PricingTabs({ retainerTiers, carrierTable, calculatorNode }: Pri
           <div className="mt-12">{carrierTable}</div>
 
           {/* Revenue Calculator */}
-          <div className="mt-12">{calculatorNode}</div>
+          <div id="pricing-calculator" className="mt-12 scroll-mt-24">{calculatorNode}</div>
         </div>
       </div>
     </MotionProvider>

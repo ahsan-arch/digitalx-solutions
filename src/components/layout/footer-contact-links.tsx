@@ -27,7 +27,7 @@ export function FooterContactLinks({ phone, phoneE164, whatsappUrl }: FooterCont
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackWhatsAppClick("footer_direct")}
-        aria-label="Message us on WhatsApp"
+        aria-label="WhatsApp Direct — Message us on WhatsApp"
         className="inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-brand"
       >
         <WhatsAppIcon className="h-4 w-4 text-emerald-700 shrink-0" />

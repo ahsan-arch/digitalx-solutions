@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const APOLLO_APP_ID = process.env.NEXT_PUBLIC_APOLLO_APP_ID || "6a1d2efae60b0b000c601e10";
+const APOLLO_APP_ID = process.env.NEXT_PUBLIC_APOLLO_APP_ID ?? "";
 
 /**
  * Defers external Apollo tracking script until first user interaction on production domains
