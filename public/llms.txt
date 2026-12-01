@@ -60,5 +60,10 @@ DigitalX Solutions is a custom CRM engineering, AI voice telephony, and workflow
 - [Contact & Architecture Consultation](https://digitalx-solutions.com/contact): Book a technical scoping call.
 - [Try Voice Agent](https://digitalx-solutions.com/try-voice-agent): Live interactive AI voice receptionist demo.
 
+- [AI Receptionist HubSpot Integration](https://digitalx-solutions.com/solutions/hubspot-automation): Sync AI voice transcripts, recordings, leads, and calendar bookings directly into HubSpot CRM pipelines via n8n and webhooks.
+- [Missed Call Text Back vs AI Receptionist](https://digitalx-solutions.com/insights/missed-call-text-back-vs-ai-receptionist): Comparison guide, scenario math, dated cost breakdown, and ROI calculator.
+- [AI Receptionist Cost in Australia (2026)](https://digitalx-solutions.com/insights/ai-receptionist-cost-australia): Australian market pricing bands, local vendor comparisons, and carrier pass-through guide.
+- [GoHighLevel AI Voice Agent Setup Australia](https://digitalx-solutions.com/insights/gohighlevel-ai-voice-agent-australia): Australian DID routing, ACMA compliance, and GHL vs Twilio SIP + n8n architecture.
+
 ## Optional
 - [XML Sitemap](https://digitalx-solutions.com/sitemap.xml): Complete canonical URL index for search and AI crawlers.

@@ -234,7 +234,14 @@ export default function AuPage() {
               <Link href="/pricing" className="font-semibold text-accent hover:underline">
                 managed AUD retainers
               </Link>{" "}
-              turn after-hours inquiries into booked local work across every Australian postcode.
+              turn after-hours inquiries into booked local work across every Australian postcode. Compare options in our{" "}
+              <Link href="/insights/ai-receptionist-cost-australia" className="font-semibold text-accent hover:underline">
+                AI Receptionist Cost Australia guide
+              </Link>{" "}
+              or{" "}
+              <Link href="/insights/gohighlevel-ai-voice-agent-australia" className="font-semibold text-accent hover:underline">
+                GoHighLevel AI Voice Agent Australia setup guide
+              </Link>.
             </p>
           </article>
         </div>

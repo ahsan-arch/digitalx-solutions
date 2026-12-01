@@ -161,13 +161,15 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
         >
           <div>
             <div className="flex flex-wrap items-center gap-3 text-xs text-foreground/75 mb-2">
-              <span className="font-mono text-xs font-medium text-brand">Engineering Architecture</span>
+              <span className="font-mono text-xs font-medium text-brand-deep">Engineering Architecture</span>
               <span>•</span>
-              <span className="font-medium text-foreground/80">Last Updated: 29 November 2026</span>
+              <span className="font-medium text-foreground/80">Last reviewed: December 2026</span>
               <span>•</span>
-              <Link href="/about/team/jazib-shahid" className="hover:text-brand transition-colors font-medium text-foreground/80">
+              <Link href="/about/team/jazib-shahid" className="hover:text-brand-deep transition-colors font-medium text-foreground/80">
                 Authored by Jazib Shahid (Founder &amp; Lead Solutions Architect)
               </Link>
+              <span>•</span>
+              <span className="font-medium text-foreground/80">Reviewed by Ahsan Masood (Senior CRM &amp; Telephony Engineer)</span>
             </div>
             <h1 className="mt-2 max-w-4xl font-display text-4xl leading-tight text-foreground md:text-5xl lg:text-6xl">
               {solution.slug === "ai-voice-agents"
@@ -562,10 +564,45 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
                 <div className="border-t border-border/70 pt-3">
                   <p className="font-semibold text-foreground">Not the Right Fit</p>
                   <p className="mt-1 text-ink-secondary">
-                    Solo hobbyists looking for A$39–A$79/mo self-serve voicemail apps with zero CRM integration, or enterprise call centers seeking 500-seat custom hardware PBX replacements.
+                    Not built for $50/mo DIY voice experimenters or hobbyists with zero CRM integration, or enterprise call centers seeking 500-seat custom hardware PBX replacements.
                   </p>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-border/80 bg-white p-6 shadow-2xs">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-deep">
+              In-Depth Pricing &amp; Setup Guides
+            </p>
+            <p className="mt-1.5 text-xs md:text-sm text-ink-secondary">
+              Compare standalone text-back against full voice receptionists, review Australian pricing bands, or follow our GoHighLevel implementation checklist:
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <Link
+                href="/insights/missed-call-text-back-vs-ai-receptionist"
+                className="rounded-xl border border-border/80 bg-surface-50 p-3.5 text-xs font-semibold text-foreground transition hover:border-brand/40 hover:text-brand-deep"
+              >
+                Missed Call Text Back vs AI Receptionist &rarr;
+              </Link>
+              <Link
+                href="/insights/ai-receptionist-cost-australia"
+                className="rounded-xl border border-border/80 bg-surface-50 p-3.5 text-xs font-semibold text-foreground transition hover:border-brand/40 hover:text-brand-deep"
+              >
+                AI Receptionist Cost in Australia (2026) &rarr;
+              </Link>
+              <Link
+                href="/insights/ai-voice-receptionist-cost"
+                className="rounded-xl border border-border/80 bg-surface-50 p-3.5 text-xs font-semibold text-foreground transition hover:border-brand/40 hover:text-brand-deep"
+              >
+                AI Voice Receptionist Cost &amp; Pass-Through &rarr;
+              </Link>
+              <Link
+                href="/insights/gohighlevel-ai-voice-agent-australia"
+                className="rounded-xl border border-border/80 bg-surface-50 p-3.5 text-xs font-semibold text-foreground transition hover:border-brand/40 hover:text-brand-deep"
+              >
+                GoHighLevel AI Voice Agent Setup (AU) &rarr;
+              </Link>
             </div>
           </div>
 
@@ -602,6 +639,44 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
                 </div>
               ))}
             </dl>
+          </div>
+        </section>
+      )}
+
+      {/* Cross-Link to AI Voice Agents, Pricing & Custom CRM Architecture */}
+      {solution.slug === "hubspot-automation" && (
+        <section className="container-shell mt-10">
+          <div className="rounded-2xl border border-brand/20 bg-brand/5 p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-1">
+              <span className="font-mono text-xs font-semibold text-brand-deep uppercase tracking-wider">Voice-to-CRM Architecture</span>
+              <h3 className="font-display text-lg font-bold text-foreground">Pair HubSpot With 24/7 AI Voice Receptionists</h3>
+              <p className="text-xs md:text-sm text-ink-secondary max-w-2xl">
+                Every inbound call handled by our{" "}
+                <Link href="/solutions/ai-voice-agents" className="font-semibold text-brand-deep underline hover:text-foreground">
+                  24/7 AI voice agents
+                </Link>{" "}
+                pushes structured transcripts, audio recordings, and booked slots straight into HubSpot Deals. Review transparent monthly tiers and one-time setup on our{" "}
+                <Link href="/pricing" className="font-semibold text-brand-deep underline hover:text-foreground">
+                  pricing page
+                </Link>
+                .
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link
+                href="/solutions/ai-voice-agents"
+                className="inline-flex items-center justify-center rounded-xl bg-brand px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-brand-deep transition"
+              >
+                Explore AI Voice Agents
+                <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/pricing"
+                className="inline-flex items-center justify-center rounded-xl border border-border/80 bg-white px-5 py-2.5 text-xs font-semibold text-foreground hover:bg-surface-100 transition"
+              >
+                View Retainer Pricing
+              </Link>
+            </div>
           </div>
         </section>
       )}

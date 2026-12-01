@@ -1,9 +1,105 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { generateArticleSchema, generateBreadcrumbSchema, generateFAQSchema, generatePageMetadata, siteConfig } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { articlesData, authors } from "@/data/insights-articles";
+
+const MissedCallCalculator = dynamic(
+    () => import("@/components/ui/missed-call-calculator").then((m) => m.MissedCallCalculator),
+    { loading: () => <div className="min-h-[440px] rounded-2xl border border-border/80 bg-surface-50" /> }
+);
+
+function renderArticleMarkdown(rawContent: string): string {
+    const inlineFormat = (text: string): string =>
+        text
+            .replace(/\*\*(.*?)\*\*/g, '<strong class="text-ink-primary font-semibold">$1</strong>')
+            .replace(/\*(.*?)\*/g, '<em class="text-ink-secondary">$1</em>')
+            .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded-md bg-surface-sunken text-brand-deep font-mono text-sm">$1</code>')
+            .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, href: string) => {
+                const isExternal = href.startsWith("http://") || href.startsWith("https://");
+                const attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
+                return `<a href="${href}"${attrs} class="font-medium text-brand-deep hover:text-foreground underline underline-offset-4">${label}</a>`;
+            });
+
+    const lines = rawContent.replace(/\r\n/g, "\n").split("\n");
+    const out: string[] = [];
+    let i = 0;
+
+    while (i < lines.length) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        // Markdown tables
+        if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
+            const tableRows: string[][] = [];
+            while (i < lines.length && lines[i].trim().startsWith("|") && lines[i].trim().endsWith("|")) {
+                const cells = lines[i]
+                    .trim()
+                    .slice(1, -1)
+                    .split("|")
+                    .map((c) => c.trim());
+                tableRows.push(cells);
+                i++;
+            }
+            const isSeparator = (cells: string[]) => cells.every((c) => /^:?-{2,}:?$/.test(c));
+            const headerCells = tableRows[0] || [];
+            const bodyRows = tableRows.filter((row, idx) => idx > 0 && !isSeparator(row));
+            const thead = `<thead><tr class="border-b border-line-subtle bg-surface-sunken">${headerCells
+                .map((c) => `<th scope="col" class="px-4 py-3 text-xs font-semibold text-ink-primary">${inlineFormat(c)}</th>`)
+                .join("")}</tr></thead>`;
+            const tbody = `<tbody class="divide-y divide-line-subtle bg-white">${bodyRows
+                .map(
+                    (row) =>
+                        `<tr>${row
+                            .map((c) => `<td class="px-4 py-3 text-xs md:text-sm text-ink-secondary align-top">${inlineFormat(c)}</td>`)
+                            .join("")}</tr>`
+                )
+                .join("")}</tbody>`;
+            out.push(`<div class="my-8 overflow-x-auto rounded-xl border border-line-subtle bg-white shadow-2xs"><table class="w-full text-left border-collapse">${thead}${tbody}</table></div>`);
+            continue;
+        }
+
+        // Unordered list
+        if (/^- /.test(trimmed)) {
+            const items: string[] = [];
+            while (i < lines.length && /^- /.test(lines[i].trim())) {
+                items.push(`<li class="mb-2">${inlineFormat(lines[i].trim().slice(2))}</li>`);
+                i++;
+            }
+            out.push(`<ul class="list-disc pl-6 my-5 space-y-1 text-ink-secondary">${items.join("")}</ul>`);
+            continue;
+        }
+
+        // Ordered list
+        if (/^\d+\.\s+/.test(trimmed)) {
+            const items: string[] = [];
+            while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+                items.push(`<li class="mb-2">${inlineFormat(lines[i].trim().replace(/^\d+\.\s+/, ""))}</li>`);
+                i++;
+            }
+            out.push(`<ol class="list-decimal pl-6 my-5 space-y-1 text-ink-secondary">${items.join("")}</ol>`);
+            continue;
+        }
+
+        // Headings, blockquote, hr, paragraphs
+        if (trimmed.startsWith("### ")) {
+            out.push(`<h3 class="text-xl md:text-2xl font-display font-semibold mt-8 mb-3 text-ink-primary">${inlineFormat(trimmed.slice(4))}</h3>`);
+        } else if (trimmed.startsWith("## ")) {
+            out.push(`<h2 class="text-2xl md:text-3xl font-display font-semibold mt-12 mb-4 text-ink-primary">${inlineFormat(trimmed.slice(3))}</h2>`);
+        } else if (trimmed.startsWith("> ")) {
+            out.push(`<blockquote class="my-6 rounded-xl border-l-4 border-brand bg-surface-sunken px-5 py-4 text-sm text-ink-primary">${inlineFormat(trimmed.slice(2))}</blockquote>`);
+        } else if (trimmed === "---") {
+            out.push(`<hr class="my-8 border-line-subtle" />`);
+        } else if (trimmed.length > 0) {
+            out.push(`<p class="mb-5 leading-relaxed text-ink-secondary">${inlineFormat(trimmed)}</p>`);
+        }
+        i++;
+    }
+
+    return out.join("\n");
+}
 
 function extractFaqsFromContent(content: string): { question: string; answer: string }[] {
     const normalized = content.replace(/\\n/g, '\n').replace(/\\r/g, '').replace(/\r\n/g, '\n');
@@ -91,6 +187,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     }
 
     const author = authors[article.authorKey] || authors["jazib"];
+    const reviewer = article.reviewerKey ? authors[article.reviewerKey] : authors["ahsan"];
     const url = `${siteConfig.domain}/insights/${resolvedParams.slug}`;
 
     const breadcrumbSchema = generateBreadcrumbSchema([
@@ -152,6 +249,18 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                             <Link href={author.url} className="hover:text-accent transition-colors font-semibold">
                                 By {author.name}
                             </Link>
+                            {reviewer && reviewer.name !== author.name && (
+                                <>
+                                    <span className="w-1 h-1 rounded-full bg-ink-tertiary/50" />
+                                    <span>Reviewed by {reviewer.name}</span>
+                                </>
+                            )}
+                            {article.lastReviewedLabel && (
+                                <>
+                                    <span className="w-1 h-1 rounded-full bg-ink-tertiary/50" />
+                                    <span>Last reviewed: {article.lastReviewedLabel}</span>
+                                </>
+                            )}
                         </div>
                     </header>
 
@@ -209,26 +318,25 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                     </div>
 
                     <div
-                        className="prose prose-slate max-w-none prose-headings:font-display prose-a:text-accent hover:prose-a:text-accent-hover prose-p:text-ink-secondary prose-li:text-ink-secondary"
+                        className="prose prose-slate max-w-none prose-headings:font-display prose-a:text-brand-deep hover:prose-a:text-foreground prose-p:text-ink-secondary prose-li:text-ink-secondary"
                         dangerouslySetInnerHTML={{
-                            __html: article.content
-                                .replace(/^## (.*$)/gim, '<h2 class="text-3xl mt-12 mb-6 text-ink-primary">$1</h2>')
-                                .replace(/^### (.*$)/gim, '<h3 class="text-2xl mt-8 mb-4 text-ink-primary">$1</h3>')
-                                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-ink-primary font-semibold">$1</strong>')
-                                .replace(/\*(.*?)\*/g, '<em class="text-ink-secondary">$1</em>')
-                                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-accent hover:text-accent-hover underline">$1</a>')
-                                .replace(/^\|(.+)\|$/gim, (match) => {
-                                    const cells = match.split('|').filter(c => c.trim());
-                                    const row = cells.map(c => `<td class="px-4 py-3 border border-line-subtle text-ink-secondary text-sm">${c.trim()}</td>`).join('');
-                                    return `<tr>${row}</tr>`;
-                                })
-                                .replace(/^- (.*$)/gim, '<li class="mb-2">$1</li>')
-                                .replace(/((?:<li.*?>.*?<\/li>\n?)+)/g, '<ul class="list-disc pl-6 mb-8">$1</ul>')
-                                .replace(/^1\. (.*$)/gim, '<li class="mb-2">$1</li>')
-                                .replace(/\n\n/g, '<p class="mb-6"></p>')
-                                .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded-md bg-surface-sunken text-accent font-mono text-sm">$1</code>')
+                            __html: renderArticleMarkdown(article.content),
                         }}
                     />
+
+                    {article.showCalculator && (
+                        <section className="my-12 min-h-[440px] [contain:layout]">
+                            <div className="mb-4">
+                                <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-brand-deep">
+                                    Interactive Revenue Leak Modeler
+                                </p>
+                                <h2 className="mt-1 font-display text-2xl font-semibold text-ink-primary">
+                                    Calculate Your Monthly Missed-Call Revenue Leak
+                                </h2>
+                            </div>
+                            <MissedCallCalculator defaultBookingUrl="/contact" />
+                        </section>
+                    )}
 
                     {/* Free AI Automation Audit CTA Box */}
                     <div className="my-14 overflow-hidden rounded-2xl border border-brand/40 bg-surface-50 p-8 shadow-sm md:p-10">

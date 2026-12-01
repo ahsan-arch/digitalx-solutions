@@ -319,6 +319,26 @@ export default function PricingPage() {
           <div className="mt-8">
             <FAQAccordion items={pricingFaqs} />
           </div>
+
+          <div className="mt-8 border-t border-border/70 pt-6">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-deep">
+              Cost Breakdowns &amp; Comparison Guides
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold">
+              <Link href="/insights/missed-call-text-back-vs-ai-receptionist" className="rounded-lg border border-border/80 bg-surface-50 px-3.5 py-2 text-foreground hover:border-brand/40 hover:text-brand-deep transition">
+                Missed Call Text Back vs AI Receptionist &rarr;
+              </Link>
+              <Link href="/insights/ai-voice-receptionist-cost" className="rounded-lg border border-border/80 bg-surface-50 px-3.5 py-2 text-foreground hover:border-brand/40 hover:text-brand-deep transition">
+                AI Voice Receptionist Cost Breakdown &rarr;
+              </Link>
+              <Link href="/insights/ai-receptionist-cost-australia" className="rounded-lg border border-border/80 bg-surface-50 px-3.5 py-2 text-foreground hover:border-brand/40 hover:text-brand-deep transition">
+                AI Receptionist Cost in Australia (2026) &rarr;
+              </Link>
+              <Link href="/insights/gohighlevel-ai-voice-agent-australia" className="rounded-lg border border-border/80 bg-surface-50 px-3.5 py-2 text-foreground hover:border-brand/40 hover:text-brand-deep transition">
+                GoHighLevel AI Voice Agent Setup Australia &rarr;
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
