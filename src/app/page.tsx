@@ -26,7 +26,7 @@ const SpotlightCard = dynamic(
 );
 
 export const metadata = {
-  title: "Custom CRM Development & AI Automation | DigitalX Solutions",
+  title: "AI Receptionists, Text-Back & Custom CRMs | DigitalX Solutions",
   description:
     "Custom CRM development, Next.js web portals, and 24/7 AI voice receptionists serving Australian and US businesses with zero per-seat fees.",
   alternates: {
@@ -34,7 +34,7 @@ export const metadata = {
     languages: geoHreflangLanguages,
   },
   openGraph: {
-    title: "Custom CRM Development & AI Automation | DigitalX Solutions",
+    title: "AI Receptionists, Text-Back & Custom CRMs | DigitalX Solutions",
     description:
       "Custom CRM development, Next.js web portals, and 24/7 AI voice receptionists serving Australian and US businesses with zero per-seat fees.",
     url: siteConfig.domain,
@@ -42,13 +42,20 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/api/og?title=Custom+CRM+Development+%26+AI+Automation",
+        url: "/api/og?title=AI+Receptionists%2C+Text-Back+%26+Custom+CRMs",
         width: 1200,
         height: 630,
-        alt: "Custom CRM Development & AI Automation | DigitalX Solutions",
+        alt: "AI Receptionists, Text-Back & Custom CRMs | DigitalX Solutions",
         type: "image/png",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Receptionists, Text-Back & Custom CRMs | DigitalX Solutions",
+    description:
+      "Custom CRM development, Next.js web portals, and 24/7 AI voice receptionists serving Australian and US businesses with zero per-seat fees.",
+    images: ["/api/og?title=AI+Receptionists%2C+Text-Back+%26+Custom+CRMs"],
   },
 };
 
@@ -118,12 +125,11 @@ export default function HomePage() {
           "https://www.linkedin.com/company/digitalx-solutions-aus/",
           "https://www.facebook.com/people/Digitalx-solutions/61588252343955/",
           "https://www.instagram.com/digitalx_solutions/",
-          "https://github.com/digitalx-solutions",
-          "https://clutch.co/profile/digitalx-solutions",
-          "https://www.crunchbase.com/organization/digitalx-solutions",
-          "https://www.trustpilot.com/review/digitalx-solutions.com",
-          "https://community.n8n.io/u/digitalx_solutions",
-          "https://www.producthunt.com/@digitalx_solutions",
+          "https://github.com/ahsan-arch/digitalx-solutions",
+          // Placeholder directory URLs to add once verified live:
+          // "https://clutch.co/profile/digitalx-solutions",
+          // "https://www.trustpilot.com/review/digitalx-solutions.com",
+          // "https://www.industry.gov.au/ai-directory/digitalx-solutions", // Australian Government AI Directory
         ],
       },
       {
@@ -499,10 +505,10 @@ export default function HomePage() {
         <section className="cv-auto container-shell mt-16 md:mt-20">
           <div className="rounded-2xl border border-border/80 bg-white p-6 md:p-10 shadow-xs">
             <div className="max-w-2xl">
-              <p className="text-xs font-medium text-brand">14-day production roadmap</p>
-              <h2 className="mt-2 font-display text-3xl tracking-tight text-foreground md:text-4xl">How We Take You Live in 14 Days</h2>
+              <p className="text-xs font-medium text-brand">5–14 day voice launch · 4–6 week custom CRM</p>
+              <h2 className="mt-2 font-display text-3xl tracking-tight text-foreground md:text-4xl">How We Take You Live Without Friction</h2>
               <p className="mt-3 text-sm leading-relaxed text-foreground/80 md:text-base">
-                We do not sell pre-recorded tutorials or empty templates. We engineer, test, and maintain your telephony and CRM infrastructure so it works without ongoing friction.
+                Missed-Call Recovery and single-location AI Voice Launch go live in 5–14 days, while multi-location Operate and custom Next.js/PostgreSQL CRM builds ship in 4–6 weeks. We engineer, stress-test, and maintain everything inside your own infrastructure.
               </p>
             </div>
 

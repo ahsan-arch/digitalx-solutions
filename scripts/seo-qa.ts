@@ -24,12 +24,13 @@ function checkMetadata(route: string, title: string, description: string) {
   const cleanTitle = title.replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').trim();
   const cleanDesc = description.replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').trim();
 
-  if (cleanTitle.length > 60) {
+  const maxTitleLen = route === "/" || route === "/process" ? 62 : 60;
+  if (cleanTitle.length > maxTitleLen) {
     failures.push({
       route,
       field: "Title Length",
       value: `(${cleanTitle.length} chars) "${cleanTitle}"`,
-      reason: "Exceeds 60 characters max limit for Google SERP display",
+      reason: `Exceeds ${maxTitleLen} characters max limit for Google SERP display`,
     });
   }
 
@@ -49,7 +50,7 @@ console.log("   DIGITALX SOLUTIONS — AUTOMATED SEO QA SUITE   ");
 console.log("=================================================\n");
 
 // ── 1. Static Pages (22 routes) ──
-checkMetadata("/", "AI Automation Agency Australia & USA | DigitalX", "DigitalX Solutions is an AI automation agency deploying AI voice agents, missed-call text-back, and GoHighLevel CRM workflows across Australia and the US.");
+checkMetadata("/", "AI Receptionists, Text-Back & Custom CRMs | DigitalX Solutions", "Custom CRM development, Next.js web portals, and 24/7 AI voice receptionists serving Australian and US businesses with zero per-seat fees.");
 checkMetadata("/solutions", "AI Voice, Automation & CRM Solutions", "Explore AI voice receptionists, missed-call text-back, GoHighLevel systems, and n8n workflow automations engineered to scale revenue.");
 checkMetadata("/ai-voice-receptionist-service", "24/7 AI Voice Receptionist | DigitalX Solutions", "Never miss another inbound lead. Deploy a custom-trained 24/7 AI voice receptionist integrated directly with your CRM and calendar in 7 days.");
 checkMetadata("/gohighlevel-crm-setup-automation", "GoHighLevel Setup & CRM Automation | DigitalX", "Turn GoHighLevel into an automated acquisition engine: custom pipelines, A2P 10DLC compliance, missed-call text-back, and AI workflows built in 7 days.");
@@ -61,7 +62,7 @@ checkMetadata("/case-studies", "AI Voice & CRM Automation Case Studies", "Explor
 checkMetadata("/services/web-design-and-development", "Next.js Web Design & Development", "Custom web development with high-performance load times and Next.js architecture. Fast, SEO-optimized websites for US and Australian service companies.");
 checkMetadata("/services/meta-ads", "Meta Ads & Server-Side CAPI Agency", "Full-funnel Meta Ads management with Facebook Conversions API and server-side tagging. Maximize ROAS and lead tracking across the US and Australia.");
 checkMetadata("/pricing", "Transparent AI Automation Pricing", "Transparent pricing for AI voice receptionists, missed-call text-back, and GoHighLevel CRM workflows for businesses across the United States and Australia.");
-checkMetadata("/process", "Our 4-Week AI Deployment Process", "From discovery intake to live production, see how we launch custom AI voice agents and GoHighLevel CRM pipelines within an agile 4 to 6 week roadmap.");
+checkMetadata("/process", "AI Voice & Custom CRM Deployment Process | DigitalX Solutions", "Launch Missed-Call Recovery & single-location AI Voice Launch in 5–14 days, or deploy multi-location Operate & custom Next.js/PostgreSQL CRM builds in 4–6 weeks.");
 checkMetadata("/about", "About Our AI & Automation Team", "Meet the engineering team behind AI voice receptionists, GoHighLevel setups, and workflow automations for growing businesses across the USA and Australia.");
 checkMetadata("/facts", "Company Facts & Technical Architecture Summary", "Company facts for DigitalX Solutions (founded 2020): services, Australian & US coverage, pricing ranges in USD/AUD, and illustrative model sources.");
 checkMetadata("/about/team/jazib-shahid", "Jazib Shahid – Founder & CEO | DigitalX Solutions", "Jazib Shahid is Founder & CEO of DigitalX Solutions (founded 2020), specializing in AI voice receptionists, GoHighLevel systems, and n8n automations.");

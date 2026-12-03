@@ -10,7 +10,7 @@ import { activeIndustries } from "@/data/industries";
 export default function sitemap(): MetadataRoute.Sitemap {
     // Stable release timestamp so Googlebot respects <lastmod> instead of
     // treating it as dynamic spam on every crawl request.
-    const releaseDate = new Date("2026-12-01T00:00:00.000Z");
+    const releaseDate = new Date("2026-12-03T00:00:00.000Z");
 
     const geoAlternates = { languages: geoHreflangLanguages };
 

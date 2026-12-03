@@ -9,6 +9,7 @@ import {
   voiceAgentTones,
   type VoiceAgentSurveyData,
 } from "@/lib/schemas/voice-agent";
+import { trackFormSubmit } from "@/lib/analytics";
 
 const industryOptions = [
   ...industries.map((i) => i.name),
@@ -53,6 +54,7 @@ export function VoiceAgentSurvey({ onSubmit }: Props) {
       return;
     }
     setErrors({});
+    trackFormSubmit("voice_agent_demo_survey", true);
     onSubmit(parsed.data);
   }
 

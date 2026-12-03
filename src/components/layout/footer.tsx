@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
 import { companyProfile, footerColumns } from "@/data/redesign";
 import { PlatformIntegrationsStrip } from "@/components/ui";
 import { ObfuscatedEmail } from "./obfuscated-email";
@@ -48,32 +47,11 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Mobile Accordion Navigation (< md): avoids multi-column vertical sprawl on 390px screens */}
-          <div className="md:hidden divide-y divide-border/80 border-y border-border/80">
-            {footerColumns.map((column, idx) => (
-              <details key={column.title} className="group" open={idx === 0}>
-                <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between py-3 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-foreground select-none [&::-webkit-details-marker]:hidden">
-                  <span>{column.title}</span>
-                  <ChevronDown className="h-4 w-4 text-ink-tertiary transition-transform duration-200 group-open:rotate-180" />
-                </summary>
-                <ul className="grid grid-cols-1 gap-1 pb-4 pt-1">
-                  {column.links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="flex min-h-[40px] items-center text-sm text-ink-secondary transition-colors hover:text-brand"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ))}
-          </div>
-
-          {/* Desktop 5-Column Balanced Grid (>= md) */}
-          <div className="hidden md:grid lg:col-span-8 md:grid-cols-3 lg:grid-cols-5 gap-x-5 gap-y-8">
+          {/* Single Semantic Footer Link Tree styled responsively via CSS */}
+          <nav
+            aria-label="Footer navigation"
+            className="grid grid-cols-1 gap-7 sm:grid-cols-2 md:grid-cols-3 lg:col-span-8 lg:grid-cols-5 lg:gap-x-5 lg:gap-y-8"
+          >
             {footerColumns.map((column) => (
               <div key={column.title}>
                 <h3 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-tertiary">
@@ -84,7 +62,7 @@ export function Footer() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="block py-0.5 text-[13px] leading-snug text-ink-secondary transition-colors hover:text-brand"
+                        className="inline-flex min-h-[32px] items-center py-0.5 text-[13px] leading-snug text-ink-secondary transition-colors hover:text-brand md:block md:min-h-0"
                       >
                         {link.label}
                       </Link>
@@ -93,7 +71,7 @@ export function Footer() {
                 </ul>
               </div>
             ))}
-          </div>
+          </nav>
         </div>
 
         <div className="mt-10 md:mt-12">
@@ -105,19 +83,6 @@ export function Footer() {
             &copy; {currentYear} {companyProfile.name}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link href="/legal/privacy" className="hover:text-foreground transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/legal/terms" className="hover:text-foreground transition-colors">
-              Terms
-            </Link>
-            <Link href="/legal/cookies" className="hover:text-foreground transition-colors">
-              Cookies
-            </Link>
-            <Link href="/facts" className="hover:text-foreground transition-colors">
-              Company Facts
-            </Link>
-            <span className="hidden md:inline text-border-strong">|</span>
             <span>Serving Australian &amp; US businesses</span>
           </div>
         </div>

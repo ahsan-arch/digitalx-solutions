@@ -1,17 +1,35 @@
 /**
  * Google Tag Manager & GA4 Event Tracking Helper
- * Dispatches standard conversion events to window.dataLayer.
+ * Dispatches standard conversion events to window.dataLayer with window.gtag fallback.
  */
 
+const lastDispatchedAt: Record<string, number> = {};
+
 export function trackEvent(eventName: string, params?: Record<string, unknown>) {
-  if (typeof window !== "undefined") {
-    const win = window as unknown as { dataLayer?: Record<string, unknown>[] };
-    win.dataLayer = win.dataLayer || [];
-    win.dataLayer.push({
-      event: eventName,
-      timestamp: new Date().toISOString(),
-      ...params,
-    });
+  if (typeof window === "undefined") return;
+
+  const now = Date.now();
+  if (lastDispatchedAt[eventName] && now - lastDispatchedAt[eventName] < 120) {
+    return;
+  }
+  lastDispatchedAt[eventName] = now;
+
+  const payload = {
+    event: eventName,
+    timestamp: new Date().toISOString(),
+    ...params,
+  };
+
+  const win = window as unknown as {
+    dataLayer?: Record<string, unknown>[];
+    gtag?: (command: string, event: string, config?: Record<string, unknown>) => void;
+  };
+
+  win.dataLayer = win.dataLayer || [];
+  win.dataLayer.push(payload);
+
+  if (typeof win.gtag === "function") {
+    win.gtag("event", eventName, params ?? {});
   }
 }
 

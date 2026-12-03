@@ -9,6 +9,7 @@ import {
   GoogleTagManagerNoscript,
 } from "@/components/analytics/gtm";
 import { ApolloTracker } from "@/components/analytics/apollo-tracker";
+import { ConversionTracker } from "@/components/analytics/conversion-tracker";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import {
   generateOrganizationSchema,
@@ -129,6 +130,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://assets.apollo.io" />
         <GoogleTagManager />
         <ApolloTracker />
+        <ConversionTracker />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}

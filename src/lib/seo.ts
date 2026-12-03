@@ -219,12 +219,11 @@ export function generateOrganizationSchema() {
                     "https://www.linkedin.com/company/digitalx-solutions-aus/",
                     "https://www.facebook.com/people/Digitalx-solutions/61588252343955/",
                     "https://www.instagram.com/digitalx_solutions/",
-                    "https://github.com/digitalx-solutions",
-                    "https://clutch.co/profile/digitalx-solutions",
-                    "https://www.crunchbase.com/organization/digitalx-solutions",
-                    "https://www.trustpilot.com/review/digitalx-solutions.com",
-                    "https://community.n8n.io/u/digitalx_solutions",
-                    "https://www.producthunt.com/@digitalx_solutions",
+                    "https://github.com/ahsan-arch/digitalx-solutions",
+                    // Placeholder directory profiles to uncomment once live & verified:
+                    // "https://clutch.co/profile/digitalx-solutions",
+                    // "https://www.trustpilot.com/review/digitalx-solutions.com",
+                    // "https://www.industry.gov.au/ai-directory/digitalx-solutions", // Australian Government AI Directory
                 ],
                 foundingDate: "2020",
                 ...(factsData.leadership.founder.fullName.startsWith("[TODO") ? {} : {

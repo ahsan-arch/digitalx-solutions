@@ -10,36 +10,52 @@ import {
   siteConfig,
 } from "@/lib/seo";
 
-export const metadata: Metadata = generatePageMetadata("/process", {
-  title: "Our 4-Week AI Deployment Process",
-  description:
-    "From discovery intake to live production, see how we launch custom AI voice agents and GoHighLevel CRM pipelines within an agile 4 to 6 week roadmap.",
-});
+export const metadata: Metadata = (() => {
+  const exactTitle = "AI Voice & Custom CRM Deployment Process | DigitalX Solutions";
+  const description =
+    "Launch Missed-Call Recovery & single-location AI Voice Launch in 5–14 days, or deploy multi-location Operate & custom Next.js/PostgreSQL CRM builds in 4–6 weeks.";
+  const base = generatePageMetadata("/process", {
+    title: "AI Voice & Custom CRM Deployment Process",
+    description,
+  });
+  return {
+    ...base,
+    title: exactTitle,
+    openGraph: {
+      ...base.openGraph,
+      title: exactTitle,
+    },
+    twitter: {
+      ...base.twitter,
+      title: exactTitle,
+    },
+  };
+})();
 
 const detail = [
   {
-    week: "Weeks 1 to 2",
+    week: "Days 1–3 (5–14 Day Track) · Week 1 (4–6 Week Track)",
     title: "Phase 1: Discovery, Intake Audit & Pipeline Mapping",
     body:
-      "We sit on real customer call recordings, audit your intake forms, and map out every leak between your phone lines, lead capture pages, and dispatch scheduling software. We review call transcripts to identify the top 20 questions customers ask, common objections, pricing inquiries, and edge cases. By the end of Week 2, you approve a complete conversational blueprint and technical system architecture.",
+      "We sit on real customer call recordings, audit your intake forms, and map every leak between your phone lines, lead capture pages, and scheduling software. For 5–14 day Missed-Call Recovery and single-location AI Voice Launch deployments, we lock scripts and call trees within Days 1–3; multi-location Operate and custom Next.js/PostgreSQL CRM builds complete full schema architecture in Week 1.",
   },
   {
-    week: "Weeks 2 to 4",
+    week: "Days 4–9 (5–14 Day Track) · Weeks 2–4 (4–6 Week Track)",
     title: "Phase 2: CRM Architecture, Webhook Integrations & Prompt Tuning",
     body:
-      "We configure your GoHighLevel or HubSpot CRM pipelines, custom fields, and booking calendar logic with real-time buffer rules. Next, we write the system prompt for the AI voice agent, defining strict guardrails: exact pricing bounds, service qualification criteria, and polite refusal parameters for out-of-scope inquiries. All webhooks connecting Twilio/Telnyx to n8n and your dispatch CRM (Jobber, ServiceTitan, Cliniko) are deployed with cryptographic signature verification.",
+      "We configure your GoHighLevel or HubSpot CRM pipelines, custom fields, and booking calendars—or build your bespoke Next.js/PostgreSQL portal on 4–6 week builds. Next, we engineer system prompts with strict pricing and qualification guardrails, then wire Twilio/Telnyx SIP trunks and n8n webhooks to Jobber, ServiceTitan, Cliniko, or HubSpot with cryptographic signature verification.",
   },
   {
-    week: "Week 5",
+    week: "Days 10–12 (5–14 Day Track) · Week 5 (4–6 Week Track)",
     title: "Phase 3: Synthetic Stress Testing & Supervised Soft Launch",
     body:
-      "Before a single real caller connects to the AI, we execute over 50 synthetic test calls. We test background trade noise (power tools, road traffic), heavy regional accents (Australian regional slang, broad American dialects), conversational interruptions, and intentional prompt injection attempts. Once the agent passes with a 98%+ task completion score, we begin a supervised soft launch during off-peak hours with human operators monitoring live transcripts.",
+      "Before live traffic reaches your system, we run 50+ synthetic test calls covering background jobsite noise, Australian and US regional accents, barge-in interruptions, and booking edge cases. Once verified, single-location AI Voice Launch starts supervised off-peak traffic by Day 10–12 while multi-location and custom CRM builds enter Week 5 user-acceptance testing.",
   },
   {
-    week: "Week 6 & Ongoing",
-    title: "Phase 4: Full Production Cutover & Continuous Optimization",
+    week: "Days 13–14 (5–14 Day Track) · Week 6 & Ongoing (4–6 Week Track)",
+    title: "Phase 4: Production Cutover & Continuous Optimization",
     body:
-      "We cut over your primary phone line or configure automated conditional call forwarding for busy and unanswered rings. Every week, our team reviews low-confidence transcripts, tunes conversational prompts, and updates your knowledge base as your business expands services. You receive monthly ROI reports detailing call recovery rate, saved staff labor hours, and booked revenue.",
+      "We cut over conditional call forwarding and missed-call SMS recovery—putting Missed-Call Recovery and single-location AI Voice Launch into production within 5–14 days, and multi-location Operate or custom CRM builds live in 4–6 weeks. Ongoing monthly reviews refine prompts, track call recovery, and expand knowledge bases as you scale.",
   },
 ];
 
@@ -47,7 +63,7 @@ const processFaqs = [
   {
     question: "How long does a typical AI voice agent deployment take?",
     answer:
-      "A standard single-number AI voice receptionist with GoHighLevel calendar booking and missed-call text back launches in 3 to 4 weeks. Multi-location practices or custom CRM integrations with legacy enterprise databases typically require 4 to 6 weeks from kickoff to full production.",
+      "Missed-Call Recovery and single-location AI Voice Launch deployments go live in 5–14 days, including GoHighLevel or calendar booking, voice prompt tuning, and missed-call text-back. Multi-location Operate rollouts and custom Next.js/PostgreSQL CRM builds with complex database integrations take 4–6 weeks from kickoff to full production.",
   },
   {
     question: "What happens if a caller asks a question the AI doesn't know?",
@@ -110,14 +126,13 @@ export default function ProcessPage() {
         <div className="grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:items-center">
           <div>
             <p className="text-xs font-medium text-brand">
-              Deployment Methodology
+              Dual-Track Delivery Roadmap
             </p>
             <h1 className="mt-3 font-display text-display-md leading-tight text-ink-primary md:text-display-lg">
-              A 4 to 6 week launch, then a system that compounds.
+              5–14 day AI voice launch. 4–6 week custom CRM builds.
             </h1>
             <p className="mt-4 max-w-2xl text-body-lg text-ink-secondary">
-              We do not disappear after launch and we do not drown you in theoretical onboarding decks. Every phase has a concrete deliverable
-              you can test, measure, and own in your own cloud infrastructure.
+              Missed-Call Recovery and single-location AI Voice Launch roll out in 5–14 days, while multi-location Operate deployments and custom Next.js/PostgreSQL CRM builds ship in 4–6 weeks. Every phase delivers working software inside your own infrastructure.
             </p>
           </div>
           <div className="relative">
