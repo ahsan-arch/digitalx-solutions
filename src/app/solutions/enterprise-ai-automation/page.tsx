@@ -20,13 +20,11 @@ export default function EnterpriseAIAutomationPage() {
         "name": "DigitalX Solutions",
         "url": siteConfig.domain,
         "logo": `${siteConfig.domain}/icon.svg`,
-        ...(factsData.leadership.founder.fullName.startsWith("[TODO") ? {} : {
-          "founder": {
-            "@type": "Person",
-            "name": factsData.leadership.founder.fullName,
-            "jobTitle": factsData.leadership.founder.jobTitle
-          },
-        }),
+        "founder": {
+          "@type": "Person",
+          "name": factsData.leadership.founder.fullName,
+          "jobTitle": factsData.leadership.founder.jobTitle
+        },
         "knowsAbout": [
           "Conversational AI Voice Agents",
           "Self-Hosted n8n Workflow Automation",
@@ -43,7 +41,9 @@ export default function EnterpriseAIAutomationPage() {
         ],
         "sameAs": [
           "https://www.linkedin.com/company/digitalx-solutions-aus/",
-          "https://x.com/digitalx_solutions"
+          "https://x.com/digitalx_solutions",
+          "https://clutch.co/profile/digitalx-0-3",
+          "https://www.youtube.com/@DigitalX-Solutions"
         ]
       },
       {

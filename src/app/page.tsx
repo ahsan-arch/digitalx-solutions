@@ -126,10 +126,8 @@ export default function HomePage() {
           "https://www.facebook.com/people/Digitalx-solutions/61588252343955/",
           "https://www.instagram.com/digitalx_solutions/",
           "https://github.com/ahsan-arch/digitalx-solutions",
-          // Placeholder directory URLs to add once verified live:
-          // "https://clutch.co/profile/digitalx-solutions",
-          // "https://www.trustpilot.com/review/digitalx-solutions.com",
-          // "https://www.industry.gov.au/ai-directory/digitalx-solutions", // Australian Government AI Directory
+          "https://clutch.co/profile/digitalx-0-3",
+          "https://www.youtube.com/@DigitalX-Solutions",
         ],
       },
       {

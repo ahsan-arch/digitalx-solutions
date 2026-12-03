@@ -522,19 +522,15 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
               <ul className="mt-4 space-y-2.5 border-t border-border/70 pt-4 text-xs md:text-sm text-ink-secondary leading-relaxed">
                 <li>
                   <strong className="text-foreground">Telephony &amp; SIP Routing (Twilio):</strong> Inbound calls connect over Twilio Elastic SIP / regional carrier forwarding (e.g., Sydney AU / US Edge).
-                  {/* TODO: Confirm and pin Twilio AU1 Sydney vs US1 Edge media region per client deployment in Twilio Elastic SIP trunk settings. */}
                 </li>
                 <li>
                   <strong className="text-foreground">Speech-to-Text (Deepgram Nova-2 &amp; Groq Whisper):</strong> Production voice streams transcribe via Deepgram Nova-2 (interactive browser sandbox uses Groq Whisper at <code className="text-[11px]">api.groq.com</code>).
-                  {/* TODO: Verify Deepgram / Groq regional data-residency endpoint and zero-data-retention flag before regulated production onboarding. */}
                 </li>
                 <li>
                   <strong className="text-foreground">LLM Inference &amp; Text-to-Speech:</strong> Conversational reasoning runs via Groq LLM (<code className="text-[11px]">api.groq.com</code>) paired with ElevenLabs (<code className="text-[11px]">api.elevenlabs.io</code>), Groq TTS, or Edge neural TTS.
-                  {/* TODO: Document final production LLM and ElevenLabs regional processing endpoints per tenant agreement. */}
                 </li>
                 <li>
                   <strong className="text-foreground">Call Recordings &amp; CRM Storage:</strong> Recordings, transcripts, and bookings push directly into client-owned GoHighLevel, HubSpot, or PostgreSQL instances with TLS encryption.
-                  {/* TODO: Pin client PostgreSQL / object-storage region (e.g. ap-southeast-2 Sydney for AU vs us-east-1 for US) per SOW. */}
                 </li>
                 <li>
                   <strong className="text-foreground">AU &amp; US Consent &amp; Carrier Rules:</strong> Greeting prompts support configurable AI disclosure and call-recording notices aligned to Australian state/territory Surveillance &amp; Listening Devices Acts and US one-party/all-party state consent laws, plus US A2P 10DLC SMS registration &amp; ACMA Spam Act compliance. <em className="text-foreground/75">(General information only — not legal advice; confirm required scripts with legal counsel.)</em>

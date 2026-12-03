@@ -72,7 +72,9 @@ export default function AboutPage() {
                     "https://www.linkedin.com/company/digitalx-solutions-aus/",
                     "https://www.facebook.com/people/Digitalx-solutions/61588252343955/",
                     "https://www.instagram.com/digitalx_solutions/",
-                    "https://github.com/digitalx-solutions",
+                    "https://github.com/ahsan-arch/digitalx-solutions",
+                    "https://clutch.co/profile/digitalx-0-3",
+                    "https://www.youtube.com/@DigitalX-Solutions",
                 ],
             },
             {
@@ -439,7 +441,7 @@ export default function AboutPage() {
                             <div className="rounded-2xl border border-border/80 bg-white p-5">
                                 <h3 className="font-semibold text-foreground">2. Natural Conversational Latency Pacing</h3>
                                 <p className="mt-2 text-xs leading-relaxed">
-                                    We engineer fast, natural conversational responses under 800ms. An AI voice receptionist that pauses awkwardly frustrates callers; our systems prioritize low-latency streaming to maintain natural timing, rapid turn-taking, and instant interruption handling.
+                                    We engineer fast, natural conversational responses. An AI voice receptionist that pauses awkwardly frustrates callers; our systems prioritize low-latency streaming to maintain natural timing, rapid turn-taking, and instant interruption handling.
                                 </p>
                             </div>
                             <div className="rounded-2xl border border-border/80 bg-white p-5">

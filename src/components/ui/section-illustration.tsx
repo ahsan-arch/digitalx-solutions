@@ -35,7 +35,7 @@ const SPEC_MAP: Record<string, HeroSpecCard> = {
       { label: "Custom Portals & Schemas", value: "Next.js 15 + PostgreSQL", tone: "accent" },
       { label: "CRM Foundations", value: "GoHighLevel & HubSpot APIs", tone: "neutral" },
       { label: "Workflow Orchestration", value: "Self-hosted n8n", tone: "neutral" },
-      { label: "Voice Telephony", value: "Twilio SIP (< 800ms target)", tone: "neutral" },
+      { label: "Voice Telephony", value: "Twilio SIP (fast, natural responses)", tone: "neutral" },
       { label: "Asset & Code Ownership", value: "100% client-owned repo", tone: "success" },
     ],
     footer: "Lead Architect: Jazib Shahid",

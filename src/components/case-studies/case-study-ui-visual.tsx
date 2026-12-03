@@ -6,7 +6,7 @@ import {
 } from "@/components/projects/featured-builds-showcase";
 
 /**
- * TODO — ASSETS REQUIRED FROM YOU FOR REAL CASE STUDY PROOF:
+ * Asset specification for real case-study proof media:
  * Supply real production screenshots or short walkthrough videos at these paths:
  * 1. public/images/case-studies/hybrid-field-service-crm.webp (or .mp4)
  * 2. public/images/case-studies/healthcare-patient-portal-crm.webp (or .mp4)

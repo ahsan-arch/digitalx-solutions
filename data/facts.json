@@ -19,7 +19,9 @@
     "linkedin": "https://www.linkedin.com/company/digitalx-solutions-aus",
     "instagram": "https://www.instagram.com/digitalx_solutions",
     "facebook": "https://www.facebook.com/people/Digitalx-solutions/61588252343955",
-    "github": "https://github.com/ahsan-arch"
+    "github": "https://github.com/ahsan-arch/digitalx-solutions",
+    "clutch": "https://clutch.co/profile/digitalx-0-3",
+    "youtube": "https://www.youtube.com/@DigitalX-Solutions"
   },
   "leadership": {
     "founder": {
@@ -129,7 +131,7 @@
   "performanceMetrics": {
     "callCoverage": "24/7/365",
     "missedCallTextBackLatency": "under 60 seconds",
-    "aiVoiceLatency": "Under 800ms target pacing",
+    "aiVoiceLatency": "Fast, natural conversational responses",
     "averageGoLiveTimeDays": "5-14 business days",
     "typicalLeadLift": "30% - 50% recovered bookings (Illustrative estimate, depends on call volume and follow-up speed)",
     "source": "Illustrative estimate / engineering target"
