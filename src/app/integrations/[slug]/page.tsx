@@ -12,7 +12,9 @@ import {
   ChevronRight,
   ShieldCheck,
 } from "lucide-react";
-import { generateBreadcrumbSchema, siteConfig } from "@/lib/seo";
+import { siteConfig } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema } from "@/lib/seo/schemas";
 import { integrationsData, getIntegrationBySlug } from "@/data/integrations";
 
 interface PageProps {
@@ -53,7 +55,7 @@ export default async function IntegrationDetailPage({ params }: PageProps) {
   const integration = getIntegrationBySlug(slug);
   if (!integration) notFound();
 
-  const breadcrumbSchema = generateBreadcrumbSchema([
+  const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", url: siteConfig.domain },
     { name: "Integrations", url: `${siteConfig.domain}/integrations` },
     { name: integration.name, url: `${siteConfig.domain}/integrations/${integration.slug}` },
@@ -66,9 +68,7 @@ export default async function IntegrationDetailPage({ params }: PageProps) {
     name: integration.name,
     serviceType: "CRM & Telephony Integration",
     provider: {
-      "@type": "Organization",
-      name: "DigitalX Solutions",
-      url: siteConfig.domain,
+      "@id": `${siteConfig.domain}/#organization`,
     },
     areaServed: [
       { "@type": "Country", name: "Australia" },
@@ -92,18 +92,9 @@ export default async function IntegrationDetailPage({ params }: PageProps) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={faqSchema} />
 
       <main id="main" className="pb-24 pt-5 md:pt-7">
         {/* HERO SECTION */}

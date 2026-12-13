@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
-import { generateArticleSchema, generateBreadcrumbSchema, generateFAQSchema, generatePageMetadata, siteConfig } from "@/lib/seo";
+import { generateArticleSchema, generatePageMetadata, siteConfig } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/seo/schemas";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -190,7 +192,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     const reviewer = article.reviewerKey ? authors[article.reviewerKey] : authors["ahsan"];
     const url = `${siteConfig.domain}/insights/${resolvedParams.slug}`;
 
-    const breadcrumbSchema = generateBreadcrumbSchema([
+    const breadcrumbSchema = buildBreadcrumbSchema([
         { name: "Home", url: siteConfig.domain },
         { name: "Insights", url: `${siteConfig.domain}/insights` },
         { name: article.title, url },
@@ -213,15 +215,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     });
 
     const extractedFaqs = extractFaqsFromContent(article.content);
-    const faqSchema = extractedFaqs.length > 0 ? generateFAQSchema(extractedFaqs) : null;
+    const faqSchema = extractedFaqs.length > 0 ? buildFaqSchema(extractedFaqs) : null;
 
     return (
         <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-            {faqSchema && (
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-            )}
+            <JsonLd data={breadcrumbSchema} />
+            <JsonLd data={articleSchema} />
+            {faqSchema && <JsonLd data={faqSchema} />}
 
             <main id="main" className="pb-24 pt-5 md:pt-7">
                 <article className="mx-auto w-full max-w-reading px-4 md:px-8">

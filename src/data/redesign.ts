@@ -247,10 +247,10 @@ export const solutions: Solution[] = [
   {
     slug: "ai-voice-agents",
     name: "24/7 AI Voice Receptionists",
-    metaTitle: "AI Receptionist Australia | 24/7 AI Voice Agent | DigitalX",
+    metaTitle: "24/7 AI Voice Receptionists | Hear a Live Demo ($450/mo)",
     tagline: "24/7 answering + qualification + booking",
     summary:
-      "Done-for-you AI receptionist for Australian and US businesses. Answers 24/7, books into your calendar and CRM. Managed plans from $450/mo. Hear a live demo.",
+      "Answer every inbound call 24/7, qualify leads, and book directly into your calendar or CRM. Built for AU & US service businesses. Test our live AI agent.",
     definition: {
       question: "What an AI Voice Receptionist Does",
       answer:
@@ -353,6 +353,11 @@ export const solutions: Solution[] = [
       {
         question: "How much does an AI voice receptionist cost?",
         answer: UNIFIED_PRICING_FAQ_ANSWER,
+      },
+      {
+        question: "How long does setup take, and can I test a live AI voice demo first?",
+        answer:
+          "Single-location Missed-Call Recovery ($450/mo) and AI Voice Launch ($1,200/mo) deployments go live in 5–14 days, covering Twilio SIP forwarding, calendar sync, and 50+ QA test calls. Multi-location Operate setups take 4–6 weeks. Before booking, you can try our live AI voice receptionist demo right in your browser at /try-voice-agent.",
       },
       {
         question: "Can an AI voice agent book appointments directly into my calendar?",
@@ -533,10 +538,10 @@ export const solutions: Solution[] = [
   {
     slug: "lead-generation",
     name: "Lead Generation & Automated Nurturing",
-    metaTitle: "Automated Lead Nurturing & Lead Generation",
+    metaTitle: "Automated Lead Follow-Up & AI Booking | Under 60s Response",
     tagline: "Multi step email + SMS sequences that close",
     summary:
-      "Every new inquiry gets a tailored, multi touch follow up sequence so leads don't go cold while you run your business.",
+      "Turn missed calls and form leads into booked jobs automatically. Multi-step SMS, email & AI voice follow-up built in GoHighLevel and n8n. See pricing.",
     definition: {
       question: "What is automated B2B lead generation and nurturing?",
       answer: "Automated B2B lead generation and nurturing is an integrated system combining targeted ad funnels, server-side tracking (Meta Conversions API), and multi-channel follow-up sequences. It continuously qualifies prospects via conversational SMS, email, and CRM stage triggers to advance opportunities without manual sales rep intervention.",

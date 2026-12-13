@@ -142,6 +142,7 @@ export function SiteHeader() {
             >
               DX
             </span>
+            <span className="sr-only"> </span>
             <span className="text-[15px] font-semibold tracking-tight text-foreground">
               {companyProfile.name}
             </span>

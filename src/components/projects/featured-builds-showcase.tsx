@@ -575,6 +575,7 @@ export function FeaturedBuildsShowcase({
                 <span className={cn("font-mono text-[11px]", isActive ? "text-white/85" : "text-ink-tertiary")}>
                   {build.index}
                 </span>
+                <span className="sr-only">. </span>
                 <span>{build.name}</span>
               </button>
             );
@@ -608,6 +609,7 @@ export function FeaturedBuildsShowcase({
                 <span className="block font-display text-lg font-semibold text-foreground tabular-nums">
                   {metric.value}
                 </span>
+                <span className="sr-only"> </span>
                 <span className="mt-0.5 block text-[11px] leading-snug text-foreground/70">{metric.label}</span>
               </div>
             ))}

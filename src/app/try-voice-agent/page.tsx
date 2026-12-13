@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Cpu, HelpCircle, PhoneCall } from "lucide-react";
 import { VoiceAgentExperience } from "./voice-agent-experience";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
-  generateBreadcrumbSchema,
-  generateFAQSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildServiceSchema,
+} from "@/lib/seo/schemas";
+import {
   generatePageMetadata,
-  generateServicePageSchema,
   seoCopy,
   siteConfig,
 } from "@/lib/seo";
@@ -36,33 +39,25 @@ const demoFaqs = [
 ];
 
 export default function TryVoiceAgentPage() {
-  const breadcrumbSchema = generateBreadcrumbSchema([
+  const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", url: siteConfig.domain },
     { name: "Voice Demo", url: `${siteConfig.domain}/try-voice-agent` },
   ]);
 
-  const serviceSchema = generateServicePageSchema({
+  const serviceSchema = buildServiceSchema({
     name: "Live AI Voice Agent Demo",
     description: seoCopy.tryVoiceAgent.description,
     url: `${siteConfig.domain}/try-voice-agent`,
+    price: "450",
   });
 
-  const faqSchema = generateFAQSchema(demoFaqs);
+  const faqSchema = buildFaqSchema(demoFaqs);
 
   return (
     <main id="main" className="pb-20 pt-5 md:pt-7">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={faqSchema} />
 
       {/* Hero Section */}
       <section className="container-shell">

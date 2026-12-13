@@ -11,8 +11,8 @@ export const siteConfig = {
 // Every title ≤60 chars, every description ≤155 chars, includes US/AU signals
 export const seoCopy = {
     home: {
-        title: "AI Automation Agency Australia & USA | DigitalX",
-        description: "DigitalX Solutions is an AI automation agency deploying AI voice agents, missed-call text-back, and GoHighLevel CRM workflows across Australia and the US.",
+        title: "AI Voice Receptionists & Custom CRMs | Live Demo (DigitalX)",
+        description: "Never miss a call. 24/7 AI voice receptionists from $450/mo, <60s missed-call text-back & $0-seat custom CRMs for AU & US teams. Hear a live AI demo.",
     },
     services: {
         title: "AI Voice & Business Automation Services",
@@ -136,10 +136,11 @@ export const geoHreflangLanguages = {
  * (services, solutions, insights, …) is invalid, so those get a self-canonical only.
  */
 function generateHreflangAlternates(route: string) {
+    const normalizedRoute = route === "/" ? "" : route.replace(/\/+$/, "");
     const isGeoPage =
-        route === "" || route === "/" || route === "/usa" || route === "/au";
+        normalizedRoute === "" || normalizedRoute === "/usa" || normalizedRoute === "/au";
     return {
-        canonical: route || "/",
+        canonical: `${siteConfig.domain}${normalizedRoute}`,
         ...(isGeoPage ? { languages: geoHreflangLanguages } : {}),
     };
 }

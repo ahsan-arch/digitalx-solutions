@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Globe, Layers, ShieldCheck, ExternalLink, Info } from "lucide-react";
 import factsData from "@/data/facts";
-import { generateBreadcrumbSchema, generateOrganizationSchema, generatePageMetadata, siteConfig } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema } from "@/lib/seo/schemas";
+import { generatePageMetadata, siteConfig } from "@/lib/seo";
 
 export const metadata: Metadata = generatePageMetadata("/facts", {
   title: "Company Facts & Technical Architecture Summary",
@@ -11,12 +13,11 @@ export const metadata: Metadata = generatePageMetadata("/facts", {
 });
 
 export default function FactsPage() {
-  const breadcrumbSchema = generateBreadcrumbSchema([
+  const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", url: siteConfig.domain },
     { name: "Facts", url: `${siteConfig.domain}/facts` },
   ]);
 
-  const orgSchema = generateOrganizationSchema();
   const { company, leadership, partnerCertifications, servicePricingRanges, tcoModel, performanceMetrics } = factsData;
 
   const audMultiplier = servicePricingRanges.audRateMultiplier || 1.54;
@@ -24,8 +25,7 @@ export default function FactsPage() {
 
   return (
     <main id="main" className="pb-24 pt-5 md:pt-7">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
+      <JsonLd data={breadcrumbSchema} />
 
       <section className="container-shell max-w-4xl">
         <p className="font-mono text-xs font-medium text-brand-deep">

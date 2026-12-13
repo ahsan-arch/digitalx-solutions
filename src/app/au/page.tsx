@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionIllustration, ServiceAreaMap } from "@/components/ui";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
-  generateBreadcrumbSchema,
-  generateFAQSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildServiceSchema,
+} from "@/lib/seo/schemas";
+import {
   generateLocalBusinessSchema,
   generatePageMetadata,
   siteConfig,
@@ -55,17 +59,26 @@ const auFaqs = [
 ];
 
 export default function AuPage() {
-  const breadcrumbSchema = generateBreadcrumbSchema([
+  const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", url: siteConfig.domain },
     { name: "Australia", url: `${siteConfig.domain}/au` },
   ]);
-  const faqSchema = generateFAQSchema(auFaqs);
+  const auServiceSchema = buildServiceSchema({
+    name: "AI Voice Receptionist & Automation Services Australia",
+    description:
+      "24/7 AI voice receptionists, under-60-second missed-call text-back, GoHighLevel systems, and client-owned custom CRMs for Australian service businesses.",
+    url: `${siteConfig.domain}/au`,
+    price: "450",
+    areaServed: ["Australia"],
+  });
+  const faqSchema = buildFaqSchema(auFaqs);
 
   return (
     <main className="pb-20 pt-5 md:pt-7">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(auLocalBusiness) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={auLocalBusiness} />
+      <JsonLd data={auServiceSchema} />
+      <JsonLd data={faqSchema} />
 
       <section className="container-shell">
         <div className="grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:items-center">
@@ -139,7 +152,7 @@ export default function AuPage() {
             <h2 className="mt-2 font-display text-display-sm text-ink-primary">Core AI &amp; Revenue Automations for Australian Businesses</h2>
           </div>
           <Link href="/try-voice-agent" className="text-sm font-semibold text-accent hover:underline">
-            Test Live Voice Demo &rarr;
+            Try our live AI voice receptionist demo &rarr;
           </Link>
         </div>
 

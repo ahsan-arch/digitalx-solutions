@@ -15,17 +15,20 @@ import {
   RETAINER_SETUP_RANGE_USD,
   UNIFIED_PRICING_FAQ_ANSWER,
 } from "@/data/pricing";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
-  generateBreadcrumbSchema,
-  generateFAQSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+} from "@/lib/seo/schemas";
+import {
   generatePageMetadata,
   siteConfig,
 } from "@/lib/seo";
 
 export const metadata: Metadata = generatePageMetadata("/pricing", {
-  title: "Custom CRM & AI Automation Pricing",
+  title: "AI Receptionist & Custom CRM Pricing | From $450/mo",
   description:
-    "Fixed-scope custom CRM builds and managed AI voice retainers ($450–$2,800/mo). 100% IP ownership, zero per-seat fees, and 0% carrier markup.",
+    "Transparent fixed pricing: 24/7 AI Voice & Text-Back from $450/mo (live in 5–14 days) and client-owned Next.js CRMs with $0 per-seat fees. Compare plans.",
 });
 
 const tiers = RETAINER_TIERS;
@@ -78,7 +81,7 @@ const pricingFaqs = [
 ];
 
 export default function PricingPage() {
-  const breadcrumbSchema = generateBreadcrumbSchema([
+  const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", url: siteConfig.domain },
     { name: "Pricing", url: `${siteConfig.domain}/pricing` },
   ]);
@@ -92,8 +95,10 @@ export default function PricingPage() {
       "Fixed-scope custom CRM builds ($2,200–$15,000+) and managed AI voice & missed-call retainers ($450, $1,200, and $2,800 USD/mo plus one-time setup).",
     provider: { "@id": `${siteConfig.domain}/#organization` },
     areaServed: [
-      { "@type": "Country", name: "United States" },
       { "@type": "Country", name: "Australia" },
+      { "@type": "Country", name: "United States" },
+      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "Country", name: "Canada" },
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -130,8 +135,23 @@ export default function PricingPage() {
             "@type": "Offer",
             name: `${tier.name} Retainer`,
             description: `${tier.summary} Plus ${tier.setupFee} setup.`,
-            ...(numericPrice ? { price: numericPrice, priceCurrency: "USD" } : {}),
-            billingDuration: "P1M",
+            ...(numericPrice
+              ? {
+                  price: numericPrice,
+                  priceCurrency: "USD",
+                  priceSpecification: {
+                    "@type": "UnitPriceSpecification",
+                    price: numericPrice,
+                    priceCurrency: "USD",
+                    referenceQuantity: {
+                      "@type": "QuantitativeValue",
+                      value: "1",
+                      unitCode: "MON",
+                    },
+                    description: "Monthly managed service",
+                  },
+                }
+              : {}),
             url: `${siteConfig.domain}/pricing#${tier.name.toLowerCase().replace(/[^a-z0-9]/g, "-")}`,
             itemOffered: {
               "@type": "Service",
@@ -145,7 +165,7 @@ export default function PricingPage() {
     },
   };
 
-  const faqSchema = generateFAQSchema(pricingFaqs);
+  const faqSchema = buildFaqSchema(pricingFaqs);
 
   const carrierTableNode = (
     <div className="rounded-2xl border border-border/80 bg-white p-6 md:p-10 shadow-xs">
@@ -223,9 +243,9 @@ export default function PricingPage() {
   return (
     <main className="pb-20 pt-5 md:pt-7">
       <PricingTracker />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={pricingSchema} />
+      <JsonLd data={faqSchema} />
 
       <section className="container-shell">
         <div className="grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:items-center">

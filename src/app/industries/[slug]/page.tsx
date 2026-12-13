@@ -19,13 +19,16 @@ import { getSolutionBySlug, results } from "@/data/redesign";
 import { getDemoScript } from "@/data/voice-demos";
 import { VoiceAgentDemo } from "@/components/ui/voice-agent-demo";
 import {
-  generateBreadcrumbSchema,
-  generateFAQSchema,
   generateHowToSchema,
   generatePageMetadata,
-  generateServicePageSchema,
   siteConfig,
 } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildServiceSchema,
+} from "@/lib/seo/schemas";
 
 type PageParams = { slug: string };
 
@@ -104,20 +107,21 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
   const industryCaseStudies = results.filter((r) => r.industrySlug === industry.slug);
   const demoScript = getDemoScript(slug);
 
-  const breadcrumbSchema = generateBreadcrumbSchema([
+  const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", url: siteConfig.domain },
     { name: "Industries", url: `${siteConfig.domain}/industries` },
     { name: industry.name, url: `${siteConfig.domain}/industries/${industry.slug}` },
   ]);
 
-  const serviceSchema = generateServicePageSchema({
+  const serviceSchema = buildServiceSchema({
     name: `${industry.name} AI Automation & Growth Playbook`,
     description: industry.summary,
     url: `${siteConfig.domain}/industries/${industry.slug}`,
+    price: "450",
   });
 
   const faqSchema =
-    industry.faqs && industry.faqs.length > 0 ? generateFAQSchema(industry.faqs) : null;
+    industry.faqs && industry.faqs.length > 0 ? buildFaqSchema(industry.faqs) : null;
 
   const howToSchema =
     industry.intakeArchitecture && industry.intakeArchitecture.intakeSteps.length > 0
@@ -133,14 +137,10 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
 
   return (
     <main className="pb-20 pt-5 md:pt-7">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      {faqSchema && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      )}
-      {howToSchema && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
-      )}
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={serviceSchema} />
+      {faqSchema && <JsonLd data={faqSchema} />}
+      {howToSchema && <JsonLd data={howToSchema} />}
 
       {/* Hero Header */}
       <section className="container-shell">
@@ -170,7 +170,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
             className="inline-flex items-center justify-center rounded-lg border border-border/80 bg-surface-50 px-5 py-3 text-sm font-semibold text-foreground transition hover:bg-surface-100"
           >
             <Phone className="mr-2 h-4 w-4 text-brand" />
-            Hear a Demo (2 Min)
+            Try our live AI voice receptionist demo
           </Link>
         </div>
 

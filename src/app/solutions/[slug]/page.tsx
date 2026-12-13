@@ -6,13 +6,17 @@ import { AudioCallPreview } from "@/components/ui/audio-call-preview";
 import { getSolutionBySlug, results, solutionLegacyAliases, solutions } from "@/data/redesign";
 import { activeIndustries } from "@/data/industries";
 import {
-  generateBreadcrumbSchema,
-  generateFAQSchema,
   generateHowToSchema,
   generatePageMetadata,
   generateServicePageSchema,
   siteConfig,
 } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildServiceSchema,
+} from "@/lib/seo/schemas";
 
 type PageParams = { slug: string };
 
@@ -49,9 +53,9 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
       : `${solution.name} Solutions`);
 
   if (solution.slug === "ai-voice-agents") {
-    const exactTitle = "AI Receptionist Australia | 24/7 AI Voice Agent | DigitalX";
+    const exactTitle = "24/7 AI Voice Receptionists | Hear a Live Demo ($450/mo)";
     const exactDescription =
-      "Done-for-you AI receptionist for Australian and US businesses. Answers 24/7, books into your calendar and CRM. Managed plans from $450/mo. Hear a live demo.";
+      "Answer every inbound call 24/7, qualify leads, and book directly into your calendar or CRM. Built for AU & US service businesses. Test our live AI agent.";
     const base = generatePageMetadata("/solutions/ai-voice-agents", {
       title: exactTitle,
       description: exactDescription,
@@ -101,7 +105,7 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
       r.solutionsUsed.some((s) => matchingSlugs.includes(s as any))
   );
 
-  const breadcrumbSchema = generateBreadcrumbSchema([
+  const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", url: siteConfig.domain },
     { name: "Solutions", url: `${siteConfig.domain}/solutions` },
     { name: solution.name, url: `${siteConfig.domain}/solutions/${solution.slug}` },
@@ -113,19 +117,27 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
     currency: "USD",
   }));
 
-  const serviceSchema = generateServicePageSchema({
-    name: solution.name,
-    description: solution.summary,
-    url: `${siteConfig.domain}/solutions/${solution.slug}`,
-    offers: serviceOffers,
-  });
+  const serviceSchema =
+    solution.slug === "ai-voice-agents" || solution.slug === "lead-generation"
+      ? buildServiceSchema({
+          name: solution.name,
+          description: solution.summary,
+          url: `${siteConfig.domain}/solutions/${solution.slug}`,
+          price: solution.slug === "lead-generation" ? "950" : "450",
+        })
+      : generateServicePageSchema({
+          name: solution.name,
+          description: solution.summary,
+          url: `${siteConfig.domain}/solutions/${solution.slug}`,
+          offers: serviceOffers,
+        });
 
   const allFaqs = [
     ...(solution.definition ? [{ question: solution.definition.question, answer: solution.definition.answer }] : []),
     ...(solution.faqs || []),
   ];
 
-  const faqSchema = allFaqs.length > 0 ? generateFAQSchema(allFaqs) : null;
+  const faqSchema = allFaqs.length > 0 ? buildFaqSchema(allFaqs) : null;
 
   const howToSchema =
     solution.workflowSteps && solution.workflowSteps.length > 0
@@ -141,14 +153,10 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
 
   return (
     <main className="pb-20 pt-5 md:pt-7">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      {faqSchema && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      )}
-      {howToSchema && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
-      )}
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={serviceSchema} />
+      {faqSchema && <JsonLd data={faqSchema} />}
+      {howToSchema && <JsonLd data={howToSchema} />}
 
       {/* Hero Header */}
       <section className="container-shell">
@@ -193,7 +201,7 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
                   className="inline-flex items-center justify-center gap-2 rounded-lg border border-border/80 bg-white px-5 py-3 text-sm font-semibold text-foreground transition hover:bg-surface-100"
                 >
                   <PhoneCall className="h-4 w-4 text-brand" />
-                  Test Interactive AI Agent Live
+                  Try our live AI voice receptionist demo
                 </Link>
               </div>
             )}

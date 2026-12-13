@@ -11,9 +11,9 @@ import {
 import { ApolloTracker } from "@/components/analytics/apollo-tracker";
 import { ConversionTracker } from "@/components/analytics/conversion-tracker";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationSchema, websiteSchema } from "@/lib/seo/schemas";
 import {
-  generateOrganizationSchema,
-  generateWebSiteSchema,
   geoHreflangLanguages,
   seoCopy,
   siteConfig,
@@ -120,9 +120,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const orgSchema = generateOrganizationSchema();
-  const webSiteSchema = generateWebSiteSchema();
-
   return (
     <html lang="en-AU">
       <head>
@@ -131,14 +128,8 @@ export default function RootLayout({
         <GoogleTagManager />
         <ApolloTracker />
         <ConversionTracker />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteSchema) }}
-        />
+        <JsonLd data={organizationSchema} />
+        <JsonLd data={websiteSchema} />
         <link rel="manifest" href="/manifest.json" />
       </head>
       <body

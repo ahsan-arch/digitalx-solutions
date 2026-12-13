@@ -11,7 +11,9 @@ import {
 import { SectionIllustration, AvatarSlot } from "@/components/ui";
 import { CertifiedPartnerStrip } from "@/components/ui/partner-strip";
 import { ObfuscatedEmail } from "@/components/layout/obfuscated-email";
-import { generateBreadcrumbSchema, generatePageMetadata, siteConfig } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema } from "@/lib/seo/schemas";
+import { generatePageMetadata, siteConfig } from "@/lib/seo";
 import factsData from "../../../data/facts.json";
 
 export const metadata: Metadata = {
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-    const breadcrumbSchema = generateBreadcrumbSchema([
+    const breadcrumbSchema = buildBreadcrumbSchema([
         { name: "Home", url: siteConfig.domain },
         { name: "About", url: `${siteConfig.domain}/about` },
     ]);
@@ -50,32 +52,6 @@ export default function AboutPage() {
                 mainEntity: {
                     "@id": `${siteConfig.domain}/#organization`,
                 },
-            },
-            {
-                "@type": ["Organization", "ProfessionalService", "LocalBusiness"],
-                "@id": `${siteConfig.domain}/#organization`,
-                name: "DigitalX Solutions",
-                legalName: "DigitalX Solutions",
-                url: siteConfig.domain,
-                logo: `${siteConfig.domain}/icon.svg`,
-                telephone: "+61 451 413 786",
-                email: "info@digitalx-solutions.com",
-                foundingDate: "2020",
-                areaServed: [
-                    { "@type": "Country", name: "Australia" },
-                    { "@type": "Country", name: "United States" },
-                ],
-                founder: {
-                    "@id": `${siteConfig.domain}/about#jazib-shahid`,
-                },
-                sameAs: [
-                    "https://www.linkedin.com/company/digitalx-solutions-aus/",
-                    "https://www.facebook.com/people/Digitalx-solutions/61588252343955/",
-                    "https://www.instagram.com/digitalx_solutions/",
-                    "https://github.com/ahsan-arch/digitalx-solutions",
-                    "https://clutch.co/profile/digitalx-0-3",
-                    "https://www.youtube.com/@DigitalX-Solutions",
-                ],
             },
             {
                 "@type": "Person",
@@ -114,18 +90,8 @@ export default function AboutPage() {
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(breadcrumbSchema),
-                }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(aboutPageSchema),
-                }}
-            />
+            <JsonLd data={breadcrumbSchema} />
+            <JsonLd data={aboutPageSchema} />
 
             <main id="main" className="pb-20 pt-5 md:pt-7">
                 <section className="container-shell">

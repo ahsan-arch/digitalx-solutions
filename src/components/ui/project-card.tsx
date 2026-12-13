@@ -51,6 +51,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               <h3 className="font-display text-base font-semibold text-foreground">
                 {project.industry}
               </h3>
+              <span className="sr-only"> — </span>
               <p className="text-xs font-medium text-foreground/70">
                 {clientDisplayName}
               </p>
@@ -132,11 +133,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
       </div>
 
       {/* Footer Result & CTA */}
-      <div className="mt-6 border-t border-border/80 pt-4 flex items-center justify-between">
+      <div className="mt-6 border-t border-border/80 pt-4 flex items-center justify-between gap-2">
         <span className="text-xs font-medium text-foreground/70">
           Full technical architecture
         </span>
-
+        <span className="sr-only"> — </span>
         <Link
           href={`/case-studies/${project.id}`}
           className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-surface-sunken px-3.5 py-1.5 text-xs font-medium text-foreground transition hover:border-brand/30 hover:text-brand"

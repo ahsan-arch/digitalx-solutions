@@ -85,7 +85,7 @@ export const industries: Industry[] = [
   {
     "slug": "plumbers-hvac-trades",
     "name": "Plumbers, HVAC & Trade Businesses",
-    "metaTitle": "24/7 AI Answering & Dispatch for Plumbers & HVAC | DigitalX",
+    "metaTitle": "AI Receptionist for Plumbers & HVAC | ServiceTitan & Jobber",
     "h1": "24/7 AI Answering & Dispatch Automation for Plumbers, HVAC, and Trades",
     "subheadline": "Never miss another $300+ emergency dispatch call. Capture after-hours leads, schedule jobs directly into your dispatch software, and recover missed calls within 60 seconds, all without paying for a traditional call center.",
     "trustBanner": "Trusted by residential & commercial trade contractors across Australia & the USA to handle 24/7 client booking.",
@@ -95,7 +95,7 @@ export const industries: Industry[] = [
       "ctaLabel": "Explore Missed-Call Text-Back & AI Call Recovery",
       "ctaHref": "/solutions/missed-call-text-back"
     },
-    "metaDescription": "Stop losing high-value after-hours calls. We deploy 24/7 AI answering, emergency dispatch, and GoHighLevel CRM setups for trade businesses in the US & AU.",
+    "metaDescription": "Stop losing emergency jobs to voicemail. 24/7 AI call answering + <60s missed-call text-back synced to ServiceTitan & Jobber. Try the live voice demo.",
     "category": "Home Services & Contractors",
     "headline": "You're under a sink or up a ladder when the phone rings. We make sure the job lands in your diary, not a competitor's.",
     "summary": "Trade customers call in a crisis and ring until someone answers. DigitalX equips trade businesses with an AI receptionist that answers every call with fast, natural voice responses, screens emergencies, collects job addresses, and syncs directly with ServiceTitan, Jobber, or Google Calendar.",

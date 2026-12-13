@@ -1,7 +1,9 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowRight, PhoneCall, MessageSquare, Database, Clock, ChevronRight } from "lucide-react";
-import { generateBreadcrumbSchema, geoHreflangLanguages, siteConfig } from "@/lib/seo";
+import { geoHreflangLanguages, siteConfig } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/seo/schemas";
 import { HeroPreviewTabs, CertifiedPartnerStrip, ProjectCard } from "@/components/ui";
 import { processSteps, solutions } from "@/data/redesign";
 import factsData from "@/data/facts";
@@ -26,36 +28,36 @@ const SpotlightCard = dynamic(
 );
 
 export const metadata = {
-  title: "AI Receptionists, Text-Back & Custom CRMs | DigitalX Solutions",
+  title: "AI Voice Receptionists & Custom CRMs | Live Demo (DigitalX)",
   description:
-    "Custom CRM development, Next.js web portals, and 24/7 AI voice receptionists serving Australian and US businesses with zero per-seat fees.",
+    "Never miss a call. 24/7 AI voice receptionists from $450/mo, <60s missed-call text-back & $0-seat custom CRMs for AU & US teams. Hear a live AI demo.",
   alternates: {
     canonical: siteConfig.domain,
     languages: geoHreflangLanguages,
   },
   openGraph: {
-    title: "AI Receptionists, Text-Back & Custom CRMs | DigitalX Solutions",
+    title: "AI Voice Receptionists & Custom CRMs | Live Demo (DigitalX)",
     description:
-      "Custom CRM development, Next.js web portals, and 24/7 AI voice receptionists serving Australian and US businesses with zero per-seat fees.",
+      "Never miss a call. 24/7 AI voice receptionists from $450/mo, <60s missed-call text-back & $0-seat custom CRMs for AU & US teams. Hear a live AI demo.",
     url: siteConfig.domain,
     siteName: "DigitalX Solutions",
     type: "website",
     images: [
       {
-        url: "/api/og?title=AI+Receptionists%2C+Text-Back+%26+Custom+CRMs",
+        url: "/api/og?title=AI+Voice+Receptionists+%26+Custom+CRMs",
         width: 1200,
         height: 630,
-        alt: "AI Receptionists, Text-Back & Custom CRMs | DigitalX Solutions",
+        alt: "AI Voice Receptionists & Custom CRMs | Live Demo (DigitalX)",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Receptionists, Text-Back & Custom CRMs | DigitalX Solutions",
+    title: "AI Voice Receptionists & Custom CRMs | Live Demo (DigitalX)",
     description:
-      "Custom CRM development, Next.js web portals, and 24/7 AI voice receptionists serving Australian and US businesses with zero per-seat fees.",
-    images: ["/api/og?title=AI+Receptionists%2C+Text-Back+%26+Custom+CRMs"],
+      "Never miss a call. 24/7 AI voice receptionists from $450/mo, <60s missed-call text-back & $0-seat custom CRMs for AU & US teams. Hear a live AI demo.",
+    images: ["/api/og?title=AI+Voice+Receptionists+%26+Custom+CRMs"],
   },
 };
 
@@ -83,77 +85,15 @@ const homeFaqs = [
 ];
 
 export default function HomePage() {
-  const breadcrumbSchema = generateBreadcrumbSchema([
+  const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", url: siteConfig.domain },
   ]);
-
-  const homeGraphSchema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": ["Organization", "ProfessionalService", "LocalBusiness"],
-        "@id": `${siteConfig.domain}/#organization`,
-        name: "DigitalX Solutions",
-        url: siteConfig.domain,
-        logo: `${siteConfig.domain}/icon.svg`,
-        image: `${siteConfig.domain}/api/og`,
-        telephone: "+61 451 413 786",
-        email: "info@digitalx-solutions.com",
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-          ],
-          opens: "08:00",
-          closes: "18:00",
-        },
-        areaServed: [
-          {
-            "@type": "Country",
-            name: "Australia",
-          },
-          {
-            "@type": "Country",
-            name: "United States",
-          },
-        ],
-        sameAs: [
-          "https://www.linkedin.com/company/digitalx-solutions-aus/",
-          "https://www.facebook.com/people/Digitalx-solutions/61588252343955/",
-          "https://www.instagram.com/digitalx_solutions/",
-          "https://github.com/ahsan-arch/digitalx-solutions",
-          "https://clutch.co/profile/digitalx-0-3",
-          "https://www.youtube.com/@DigitalX-Solutions",
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: homeFaqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
-      },
-    ],
-  };
+  const faqSchema = buildFaqSchema(homeFaqs);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeGraphSchema) }}
-      />
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={faqSchema} />
 
       <main id="main" className="pb-24">
         {/* SECTION 1: HERO */}
@@ -416,6 +356,7 @@ export default function HomePage() {
                   <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-brand-deep">
                     Flagship Capability
                   </span>
+                  <span className="sr-only"> — </span>
                   <span className="font-mono text-xs font-semibold text-brand">3–6 Wks &bull; $0 Seat Fees</span>
                 </div>
                 <h3 className="mt-4 font-display text-2xl md:text-3xl font-semibold tracking-tight text-foreground">
@@ -531,7 +472,11 @@ export default function HomePage() {
                 Tuned for Your Industry &amp; Operating Model
               </h2>
               <p className="mt-2 text-sm text-foreground/80 leading-relaxed">
-                Serving Australian and US businesses, each industry playbook adapts call triage scripts, CRM pipeline stages, and direct dispatch webhooks to your vertical software. From ServiceTitan and Jobber in trades to Cliniko in allied health, intake rules match how your team books work.
+                Serving Australian and US businesses, each industry playbook adapts call triage scripts, CRM pipeline stages, and direct dispatch webhooks to your vertical software—including{" "}
+                <Link href="/industries/plumbers-hvac-trades" className="font-semibold text-brand hover:underline">
+                  plumbers, HVAC &amp; trade dispatch
+                </Link>{" "}
+                on ServiceTitan and Jobber, or Cliniko in allied health, so intake rules match how your team books work.
               </p>
             </div>
             <Link href="/industries" className="text-sm font-semibold text-brand hover:text-brand-deep shrink-0">

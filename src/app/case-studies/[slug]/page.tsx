@@ -19,7 +19,9 @@ import {
 import { clientProjects } from "@/data/facts";
 import { CaseStudyUiVisual } from "@/components/case-studies/case-study-ui-visual";
 import type { FeaturedBuildSlug } from "@/components/projects/featured-builds-showcase";
-import { generateBreadcrumbSchema, generateFAQSchema, siteConfig } from "@/lib/seo";
+import { siteConfig } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/seo/schemas";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -166,7 +168,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
       },
     ];
 
-  const breadcrumbSchema = generateBreadcrumbSchema([
+  const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", url: siteConfig.domain },
     { name: "Case Studies", url: `${siteConfig.domain}/case-studies` },
     { name: project.client, url: `${siteConfig.domain}/case-studies/${project.slug}` },
@@ -180,14 +182,10 @@ export default async function CaseStudyDetailPage({ params }: Props) {
     datePublished: "2026-11-11T00:00:00.000Z",
     dateModified: "2026-11-25T00:00:00.000Z",
     author: {
-      "@type": "Organization",
-      name: "DigitalX Solutions",
-      url: siteConfig.domain,
+      "@id": `${siteConfig.domain}/#organization`,
     },
     publisher: {
-      "@type": "Organization",
-      name: "DigitalX Solutions",
-      url: siteConfig.domain,
+      "@id": `${siteConfig.domain}/#organization`,
     },
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -195,24 +193,15 @@ export default async function CaseStudyDetailPage({ params }: Props) {
     },
   };
 
-  const faqSchema = generateFAQSchema(caseStudyFaqs);
+  const faqSchema = buildFaqSchema(caseStudyFaqs);
 
   const hasLogoPermission = project.permissionToUseNameAndLogo && project.logoFile;
 
   return (
     <main className="container-shell py-16 pb-28">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={articleSchema} />
+      <JsonLd data={faqSchema} />
 
       <Link
         href="/case-studies"
@@ -498,6 +487,14 @@ export default async function CaseStudyDetailPage({ params }: Props) {
             >
               GoHighLevel Implementations →
             </Link>
+            {(project.id === "plumbing-contractor" || project.id === "hybrid-field-service-crm") && (
+              <Link
+                href="/industries/plumbers-hvac-trades"
+                className="text-xs font-semibold text-brand hover:underline"
+              >
+                Plumbers &amp; HVAC Trade Playbook →
+              </Link>
+            )}
           </div>
 
           <Link

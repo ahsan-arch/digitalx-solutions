@@ -15,38 +15,6 @@ export default function EnterpriseAIAutomationPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": `${siteConfig.domain}/#organization`,
-        "name": "DigitalX Solutions",
-        "url": siteConfig.domain,
-        "logo": `${siteConfig.domain}/icon.svg`,
-        "founder": {
-          "@type": "Person",
-          "name": factsData.leadership.founder.fullName,
-          "jobTitle": factsData.leadership.founder.jobTitle
-        },
-        "knowsAbout": [
-          "Conversational AI Voice Agents",
-          "Self-Hosted n8n Workflow Automation",
-          "GoHighLevel Architecture",
-          "HubSpot API Integration",
-          "Twilio Telephony Backends",
-          "Vapi Voice Orchestration",
-          "Deepgram Nova-2 Speech Recognition",
-          "ElevenLabs Neural Voice Synthesis"
-        ],
-        "areaServed": [
-          { "@type": "Country", "name": "Australia" },
-          { "@type": "Country", "name": "United States" }
-        ],
-        "sameAs": [
-          "https://www.linkedin.com/company/digitalx-solutions-aus/",
-          "https://x.com/digitalx_solutions",
-          "https://clutch.co/profile/digitalx-0-3",
-          "https://www.youtube.com/@DigitalX-Solutions"
-        ]
-      },
-      {
         "@type": "Service",
         "@id": `${siteConfig.domain}/solutions/enterprise-ai-automation#service`,
         "name": "Enterprise AI Voice Agents & Self-Hosted Automation",
