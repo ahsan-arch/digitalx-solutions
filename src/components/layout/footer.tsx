@@ -20,6 +20,7 @@ export function Footer() {
               >
                 DX
               </span>
+              <span className="sr-only"> </span>
               <span className="text-lg font-semibold tracking-tight text-foreground">
                 {companyProfile.name}
               </span>
