@@ -101,6 +101,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         },
       ],
     },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogUrl],
+    },
   };
 }
 
@@ -264,10 +270,9 @@ export default async function CaseStudyDetailPage({ params }: Props) {
             Executive Summary
           </h2>
           <p className="mt-2 max-w-3xl text-base leading-relaxed text-foreground/80 md:text-lg">
-            When the operator partnered with DigitalX Solutions, they faced operational friction
-            in {project.industry.toLowerCase()}: {project.problem.toLowerCase()} We deployed a tailored
-            architecture featuring {project.toolsUsed.join(", ")}, producing{" "}
-            {project.measurableResult.toLowerCase()}
+            When this {project.industry.toLowerCase()} operator partnered with DigitalX Solutions,{" "}
+            {project.problem.charAt(0).toLowerCase() + project.problem.slice(1)} Our engineering team deployed a tailored
+            architecture built on {project.toolsUsed.join(", ")}. {project.measurableResult}
           </p>
         </div>
 
@@ -305,7 +310,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
             <p className="mt-3 text-sm leading-relaxed text-foreground/75">
               {isSoftwareBuild
                 ? "Legacy desktop databases, off-the-shelf SaaS seat limits, and manual spreadsheet reconciliation force teams to re-key operational data and restrict custom reporting. Replacing manual workarounds with bespoke schemas eliminates ongoing per-seat tax."
-                : "Before implementation, prospective callers were frequently routed to voicemail during peak operational windows or after standard trading hours. In service businesses, over 80% of callers who reach voicemail hang up immediately and phone a competing provider."}
+                : "Before implementation, prospective callers were frequently routed to voicemail during peak operational windows or after standard trading hours. Most service callers who reach voicemail hang up rather than waiting for a callback and dial a competing provider."}
             </p>
             <ul className="mt-6 space-y-2.5 text-xs text-foreground/75">
               <li className="flex items-start gap-2">
@@ -373,14 +378,20 @@ export default async function CaseStudyDetailPage({ params }: Props) {
           <div className="flex items-center gap-2.5">
             <TrendingUp className="h-5 w-5 text-emerald-700" />
             <h2 className="font-display text-xl font-bold text-foreground">
-              Modeled &amp; Operational Outcomes
+              {project.isRealClient && !("roiStats" in project && project.roiStats)
+                ? "Deployment Scope & Verification Status"
+                : "Modeled & Operational Outcomes"}
             </h2>
           </div>
           <p className="mt-3 text-base font-semibold text-emerald-700">
-            {project.measurableResult}
+            {"calculationInputs" in project && project.calculationInputs
+              ? project.calculationInputs
+              : project.measurableResult}
           </p>
           <p className="mt-2 max-w-2xl text-xs leading-relaxed text-foreground/75">
-            Every workflow tracks call detail records, missed-call SMS recovery latency, and opportunity stage updates cleanly inside client-owned CRM databases. Explore our live demo or book an engineering review to model exact scope for your team.
+            {project.isRealClient && !project.permission
+              ? "Client trading name and revenue figures remain withheld pending written public release. Every workflow logs call detail records, missed-call SMS recovery latency, and opportunity stage updates directly inside client-owned CRM databases."
+              : "Every workflow tracks call detail records, missed-call SMS recovery latency, and opportunity stage updates cleanly inside client-owned CRM databases. Explore our live demo or book an engineering review to model exact scope for your team."}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link

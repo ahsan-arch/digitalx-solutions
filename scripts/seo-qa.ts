@@ -53,7 +53,6 @@ console.log("=================================================\n");
 checkMetadata("/", "AI Voice Receptionists & Custom CRMs | Live Demo (DigitalX)", "Never miss a call. 24/7 AI voice receptionists from $450/mo, <60s missed-call text-back & $0-seat custom CRMs for AU & US teams. Hear a live AI demo.");
 checkMetadata("/solutions", "AI Voice, Automation & CRM Solutions", "Explore AI voice receptionists, missed-call text-back, GoHighLevel systems, and n8n workflow automations engineered to scale revenue.");
 checkMetadata("/ai-voice-receptionist-service", "24/7 AI Voice Receptionist | DigitalX Solutions", "Never miss another inbound lead. Deploy a custom-trained 24/7 AI voice receptionist integrated directly with your CRM and calendar in 7 days.");
-checkMetadata("/gohighlevel-crm-setup-automation", "GoHighLevel Setup & CRM Automation | DigitalX", "Turn GoHighLevel into an automated acquisition engine: custom pipelines, A2P 10DLC compliance, missed-call text-back, and AI workflows built in 7 days.");
 checkMetadata("/custom-ai-workflow-automation", "Custom n8n & Make Workflow Automation | DigitalX", "Eliminate manual data entry and recurring SaaS bloat: custom self-hosted n8n and Make workflow automations, API integrations, and AI data pipelines.");
 checkMetadata("/industries", "Industry AI & Automation Solutions", "Specialized AI voice receptionists and CRM workflows for trades, healthcare, legal, real estate, and local service businesses across the US and Australia.");
 checkMetadata("/integrations", "Platform Integrations & Automation Ecosystem", "Explore enterprise integrations for GoHighLevel, n8n, HubSpot, Twilio, Cliniko, ServiceTitan, Jobber, and Google Calendar by DigitalX Solutions.");
@@ -71,7 +70,7 @@ checkMetadata("/contact", "Book a Strategy Call", "Share your growth goals with 
 checkMetadata("/insights", "AI Voice, Automation & CRM Insights | DigitalX Solutions", "Practical guides on AI voice receptionists, missed-call text-back, GoHighLevel, n8n workflows, and custom CRM economics for Australian and US service businesses.");
 checkMetadata("/try-voice-agent", seoCopy.tryVoiceAgent.title, seoCopy.tryVoiceAgent.description);
 checkMetadata("/usa", "AI Voice & Automation Agency USA", "AI voice agents, missed-call recovery & CRM automation for US service businesses across New York, LA, Chicago, Houston, Miami, Phoenix & all 50 states.");
-checkMetadata("/au", "AI Voice & Automation Australia", "AI voice agents, missed-call text-back & CRM automation for Australian service businesses across Sydney, Melbourne, Brisbane, Perth, and regional hubs.");
+checkMetadata("/au", "AI Automation Agency Australia | Voice Agents & CRM", "AI automation agency for Australian businesses: 24/7 AI voice agents from $450/mo, <60s missed-call text-back & GoHighLevel setups. AUD GST invoices.");
 checkMetadata("/legal/privacy", "Privacy Policy", "How DigitalX Solutions collects, uses, and protects personal information across our website, contact forms, and client integrations.");
 checkMetadata("/legal/terms", "Terms of Service", "Terms governing use of digitalx-solutions.com, our contact forms, and engagements with DigitalX Solutions automation services.");
 checkMetadata("/legal/cookies", "Cookie Policy", "What cookies digitalx-solutions.com uses, why we use them, and how you can control or block them in your browser.");

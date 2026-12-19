@@ -19,12 +19,12 @@ const demoFaqs = [
   {
     question: "How accurate is the voice agent with accents and background noise?",
     answer:
-      "Our underlying models use Deepgram Nova-2 speech-to-text, which handles regional accents (including broad Australian, British, and American dialects) with over 95% word accuracy. Production systems also filter acoustic ambient noise like road traffic or workshop equipment.",
+      "Production deployments use streaming neural speech recognition (Deepgram Nova-2) tuned for broad Australian, British, and North American accents, with acoustic noise suppression for jobsite, clinic, or roadside background noise. This browser preview uses Groq Whisper for turn-based transcription.",
   },
   {
     question: "Is any of my test business data stored or recorded?",
     answer:
-      "No. This browser demo runs in a temporary sandbox. Your business name, services, and voice selections are held only in browser memory and are wiped the moment you close or refresh the page.",
+      "DigitalX Solutions does not save your demo audio, transcripts, or business inputs to any database. Your business name, services, and conversation stay in browser memory and clear when you disconnect or refresh. During an active turn, audio clips and prompts are sent over HTTPS to inference processors (Groq Whisper/LLM and neural TTS) strictly to generate live replies, with an ephemeral 5-minute in-memory rate-limit counter.",
   },
   {
     question: "How does the production system differ from this browser demo?",
@@ -79,11 +79,11 @@ export default function TryVoiceAgentPage() {
           {/* Compliance & AI Disclosure Banner */}
           <div className="mt-4 rounded-lg border border-border/80 bg-surface-50 p-3.5 text-center text-xs text-foreground/75">
             <p>
-              <strong>Notice &amp; AI Disclosure:</strong> This interactive demo uses synthetic conversational speech powered by artificial intelligence models. Audio sessions may be logged for quality, safety, and latency benchmarking. Review our guide on{" "}
+              <strong>Notice &amp; AI Disclosure:</strong> This interactive browser preview uses synthetic conversational speech powered by AI models. DigitalX Solutions does not store your demo audio, transcripts, or business settings in any database—session state clears when you disconnect or refresh. During active turns, microphone clips and text prompts are forwarded over HTTPS to speech-to-text, LLM (Groq), and neural TTS processors solely to generate live responses (with an ephemeral 5-minute in-memory rate-limit counter). Review our guide on{" "}
               <Link href="/insights/ai-call-recording-laws-australia-us" className="text-brand underline hover:text-brand-deep">
                 AI call recording laws in Australia &amp; the United States
               </Link>{" "}
-              for full telephony compliance details.
+              for production telephony compliance details.
             </p>
           </div>
         </div>
@@ -153,9 +153,9 @@ export default function TryVoiceAgentPage() {
                   <td className="p-3 font-semibold text-accent">Carrier SIP Trunking (Twilio / Telnyx) with crystal-clear telephony codec</td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-medium text-ink-primary">Voice Latency</td>
-                  <td className="p-3">Noticeable delay (awkward pauses)</td>
-                  <td className="p-3 font-semibold text-emerald-700">Fast, natural conversational responses with streaming interruption</td>
+                  <td className="p-3 font-medium text-ink-primary">Voice Delivery &amp; Pacing</td>
+                  <td className="p-3">Turn-based browser HTTP preview (mic capture &rarr; transcription &rarr; reply)</td>
+                  <td className="p-3 font-semibold text-emerald-700">Full-duplex SIP streaming with fast, natural responses and barge-in</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-medium text-ink-primary">Calendar Integration</td>

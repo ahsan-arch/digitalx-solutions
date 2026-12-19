@@ -23,6 +23,7 @@ type Props = {
 export function VoicePicker({ selectedId, onSelect, onBack, onStart }: Props) {
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [premiumUnavailable, setPremiumUnavailable] = useState(false);
+  const [hasConsented, setHasConsented] = useState(false);
   const assignmentsRef = useRef<Map<string, SpeechSynthesisVoice | null>>(new Map());
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -206,6 +207,18 @@ export function VoicePicker({ selectedId, onSelect, onBack, onStart }: Props) {
         </p>
       )}
 
+      <label className="flex items-start gap-3 rounded-xl border border-border/80 bg-surface-50 p-4 text-xs leading-relaxed text-foreground/80 cursor-pointer">
+        <input
+          type="checkbox"
+          checked={hasConsented}
+          onChange={(e) => setHasConsented(e.target.checked)}
+          className="mt-0.5 h-4 w-4 shrink-0 rounded border-border accent-brand"
+        />
+        <span>
+          I understand this interactive browser preview uses synthetic AI speech and sends my microphone audio and prompts over HTTPS to third-party speech-to-text and LLM processors solely to generate real-time replies. DigitalX Solutions does not store demo audio or transcripts in any database.
+        </span>
+      </label>
+
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
         <button
           type="button"
@@ -218,7 +231,7 @@ export function VoicePicker({ selectedId, onSelect, onBack, onStart }: Props) {
         <button
           type="button"
           onClick={onStart}
-          disabled={!selectedId}
+          disabled={!selectedId || !hasConsented}
           className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-60"
         >
           Start live call

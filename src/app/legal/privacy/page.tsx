@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/seo";
+import factsData from "@/data/facts";
 
 export const metadata: Metadata = generatePageMetadata("/legal/privacy", {
   title: "Privacy Policy",
@@ -7,7 +8,7 @@ export const metadata: Metadata = generatePageMetadata("/legal/privacy", {
     "How DigitalX Solutions collects, uses, and protects personal information across our website, discovery forms, and custom enterprise client integrations.",
 });
 
-const lastUpdated = "April 2026";
+const lastUpdated = "December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -28,6 +29,7 @@ export default function PrivacyPage() {
           <ul>
             <li>Contact form submissions (name, email, phone, project details, optional file attachments).</li>
             <li>Pricing inquiry details (company, plan of interest, comments).</li>
+            <li>Interactive browser voice demo (<code>/try-voice-agent</code>): DigitalX Solutions does not store demo audio, transcripts, or business inputs in any database; session settings stay in browser memory and clear on disconnect or refresh. Active voice turns are sent over HTTPS to third-party speech-to-text, LLM (Groq), and neural TTS processors solely to generate live responses, with ephemeral 5-minute in-memory rate-limiting.</li>
             <li>Server logs (IP, user agent, requested URL) retained 30 days for security and abuse prevention.</li>
             <li>Cookies and analytics, see our Cookie Policy for details.</li>
           </ul>
@@ -56,8 +58,9 @@ export default function PrivacyPage() {
 
           <h2>Contact</h2>
           <p>
-            DigitalX Solutions — Serving Australian and US businesses. Email{" "}
-            <a href="mailto:info@digitalx-solutions.com">info@digitalx-solutions.com</a>.
+            {factsData.company.legalName} (Founded {factsData.company.yearFounded}) &mdash; remote engineering team aligned with Australian (AEDT/AWST) and US (EST/PST) business hours. Email{" "}
+            <a href={`mailto:${factsData.company.primaryEmail}`}>{factsData.company.primaryEmail}</a> or call{" "}
+            <a href={`tel:${factsData.company.phoneAU.replace(/\s+/g, "")}`}>{factsData.company.phoneAU}</a>.
           </p>
         </div>
       </article>

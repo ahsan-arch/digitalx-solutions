@@ -17,6 +17,12 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["nodemailer", "msedge-tts", "ws"],
   async redirects() {
     return [
+      // Consolidated duplicate guides & root overlapping GHL page (301 to canonical hubs)
+      { source: "/gohighlevel-crm-setup-automation", destination: "/solutions/gohighlevel-implementation", permanent: true },
+      { source: "/insights/ai-voice-agent-pricing", destination: "/insights/ai-voice-receptionist-cost", permanent: true },
+      { source: "/insights/n8n-vs-zapier", destination: "/insights/n8n-vs-zapier-vs-make", permanent: true },
+      { source: "/insights/self-hosted-n8n-vs-zapier-for-scaling-businesses", destination: "/insights/n8n-vs-zapier-vs-make", permanent: true },
+      { source: "/insights/gohighlevel-vs-hubspot-for-service-businesses", destination: "/insights/gohighlevel-vs-hubspot", permanent: true },
       // Consolidated secondary services
       { source: "/services/web-dev", destination: "/services/web-design-and-development", permanent: true },
       { source: "/services/nextjs-development", destination: "/services/web-design-and-development", permanent: true },

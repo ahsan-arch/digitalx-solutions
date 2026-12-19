@@ -14,16 +14,16 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = generatePageMetadata("/au", {
-  title: "AI Voice & Automation Australia",
+  title: "AI Automation Agency Australia | Voice Agents & CRM",
   description:
-    "AI voice agents, missed-call text-back & CRM automation for Australian service businesses across Sydney, Melbourne, Brisbane, Perth, and regional hubs.",
+    "AI automation agency for Australian businesses: 24/7 AI voice agents from $450/mo, <60s missed-call text-back & GoHighLevel setups. AUD GST invoices.",
 });
 
 const auLocalBusiness = generateLocalBusinessSchema({
   pathname: "/au",
-  name: "DigitalX Solutions — Serving Australian and US Businesses",
+  name: "DigitalX Solutions Australia",
   description:
-    "AI voice agents, Missed call text back, CRM automation, and custom CRM development serving Australian and US businesses.",
+    "AI voice agents, missed-call text-back, GoHighLevel CRM automation, and custom CRM development for Australian service businesses.",
   addressCountry: "AU",
   areaServed: [
     { type: "Country", name: "Australia" },
@@ -131,15 +131,30 @@ export default function AuPage() {
         </div>
       </section>
 
+      {/* Direct Answer Block for Generative AI Search (GEO) */}
+      <section className="container-shell mt-10">
+        <div className="rounded-xl border border-brand/25 bg-brand/5 p-6 md:p-8">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-brand-deep">
+            Australian Service Summary &bull; Done-For-You vs. DIY Bots
+          </p>
+          <h2 className="mt-2 font-display text-xl font-semibold text-ink-primary md:text-2xl">
+            What DigitalX Solutions Builds for Australian Businesses
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-ink-secondary md:text-base">
+            DigitalX Solutions is a remote AI automation and custom CRM engineering team aligned to Australian business hours (AEDT/AEST and AWST). Unlike A$79–A$99 self-serve message-taking apps that leave owners writing prompts and manually re-keying leads, our done-for-you builds integrate 24/7 AI voice receptionists, under-60-second missed-call text-back, and GoHighLevel or n8n workflows directly into ServiceM8, simPRO, ServiceTitan, Cliniko, and Xero. Managed plans start at $450/mo USD for Missed-Call Recovery, $1,200/mo USD for Launch (24/7 AI Voice up to 300 mins/mo), and $2,800/mo USD for Operate (multi-location up to 1,000 mins/mo) plus $1,500–$4,500 one-time setup, with raw Twilio AU pass-through billing and optional AUD GST tax invoices.
+          </p>
+        </div>
+      </section>
+
       <section className="container-shell mt-12 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div className="rounded-lg border border-line-subtle bg-surface-raised p-6 md:p-8">
           <h2 className="font-display text-display-sm text-ink-primary">Why Australian operators pick us</h2>
           <ul className="mt-5 space-y-3 text-body text-ink-secondary">
-            <li>• AU-localised AI voice agents, accent-tuned, ABN-aware, GST-conscious.</li>
-            <li>• AEDT / AWST / ACDT scheduling baked into every booking flow.</li>
-            <li>• Privacy Act &amp; APP-aligned data handling for healthcare and legal verticals.</li>
-            <li>• Onshore engineering, fast iteration without offshore time gaps.</li>
-            <li>• Local payment integrations (Stripe AU, GoCardless, Ezidebit).</li>
+            <li>• AU-localised AI voice agents tuned for Australian English accents, postcodes, and GST invoicing.</li>
+            <li>• AEDT / AEST / AWST scheduling baked into every calendar and dispatch booking flow.</li>
+            <li>• Privacy Act 1988 (APP) and ACMA Spam Act 2003 aligned handling for clinics and trade fleets.</li>
+            <li>• Remote engineering team aligned to Australian business hours with direct Slack and WhatsApp support.</li>
+            <li>• Local payment and accounting integrations (Stripe AU, Ezidebit, Xero).</li>
           </ul>
         </div>
         <ServiceAreaMap />
@@ -218,7 +233,7 @@ export default function AuPage() {
             <h3 className="font-display text-title-lg text-ink-primary">Automation agency Brisbane</h3>
             <p className="mt-2 text-body-sm text-ink-secondary">
               Brisbane and South East Queensland HVAC, roofing, and pool service operators depend on speed to lead.
-              Our Missed call text back recovers 30 to 50 percent of after hours callers across SEQ time zones.
+              Our missed-call text-back targets recovering 30%–50% of unanswered after-hours callers across SEQ time zones (illustrative estimate; outcomes vary by call volume and follow-up speed).
             </p>
           </article>
           <article className="rounded-lg border border-line-subtle bg-surface-raised p-6">

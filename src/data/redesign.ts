@@ -398,7 +398,7 @@ export const solutions: Solution[] = [
       answer: "Missed-call text-back is an automated telephony workflow that detects an unanswered or busy inbound phone call and instantly dispatches a personalized SMS to the caller within 60 seconds. It establishes two-way conversation before the prospect contacts a competitor, qualifying their requirements and scheduling an appointment automatically.",
     },
     outcomes: [
-      "Recover 30 to 50% of otherwise lost callers",
+      "Target recovering 30%–50% of unanswered callers (illustrative estimate)",
       "Start the conversation before the next business opens",
       "Zero ops overhead, runs silently in the background",
     ],
@@ -1496,7 +1496,7 @@ export const industries: Industry[] = [
     ],
     playbook: [
       "AI voice agent answers every call, qualifies, books the visit",
-      "Missed call text back recovers 30 to 50% of lost callers",
+      "Missed-call text-back targets 30%–50% recovery of unanswered callers (illustrative estimate)",
       "Automated quote follow ups via SMS + email",
       "GHL pipeline with job-type tagging for Meta retargeting",
     ],

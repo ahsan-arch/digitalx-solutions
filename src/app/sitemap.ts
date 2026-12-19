@@ -10,7 +10,7 @@ import { activeIndustries } from "@/data/industries";
 export default function sitemap(): MetadataRoute.Sitemap {
     // Stable release timestamp so Googlebot respects <lastmod> instead of
     // treating it as dynamic spam on every crawl request.
-    const releaseDate = new Date("2026-12-03T00:00:00.000Z");
+    const releaseDate = new Date("2026-12-19T00:00:00.000Z");
 
     const geoAlternates = { languages: geoHreflangLanguages };
 
@@ -19,7 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${siteConfig.domain}/solutions`, changeFrequency: "monthly" as const, priority: 0.9 },
         { url: `${siteConfig.domain}/solutions/enterprise-ai-automation`, changeFrequency: "weekly" as const, priority: 0.9 },
         { url: `${siteConfig.domain}/ai-voice-receptionist-service`, changeFrequency: "weekly" as const, priority: 0.9 },
-        { url: `${siteConfig.domain}/gohighlevel-crm-setup-automation`, changeFrequency: "weekly" as const, priority: 0.9 },
         { url: `${siteConfig.domain}/custom-ai-workflow-automation`, changeFrequency: "weekly" as const, priority: 0.9 },
         { url: `${siteConfig.domain}/industries`, changeFrequency: "weekly" as const, priority: 0.9 },
         { url: `${siteConfig.domain}/integrations`, changeFrequency: "weekly" as const, priority: 0.9 },

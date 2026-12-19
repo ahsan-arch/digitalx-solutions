@@ -348,7 +348,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                                 Discover how many leads you&apos;re currently losing from missed calls
                             </h3>
                             <p className="mt-3 text-base leading-relaxed text-foreground/80">
-                                Over 80% of after-hours callers hang up when they reach voicemail. Book a free 20-minute AI automation audit and we will inspect your intake workflow, calculate your uncaptured call revenue, and demonstrate how our AI receptionist answers and books clients 24/7.
+                                Most after-hours callers hang up when they reach voicemail and dial a competing provider. Book a free 20-minute AI automation audit and we will inspect your intake workflow, estimate your uncaptured call revenue, and demonstrate how our AI receptionist answers and books clients 24/7.
                             </p>
                             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
                                 <Link

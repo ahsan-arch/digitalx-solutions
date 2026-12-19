@@ -325,7 +325,7 @@ export const integrationsData: Integration[] = [
     metaDescription: "Integrate 24/7 AI voice receptionists with ServiceTitan. Automatically schedule emergency dispatches, create customer records, and triage trade jobs 24/7.",
     category: "Field Services",
     tagline: "Zero missed emergency dispatch calls for HVAC, plumbing, and electrical contractors",
-    summary: "For high-volume trade contractors running on ServiceTitan, missed calls during summer heatwaves or winter freezes represent thousands of dollars in lost installation and repair revenue. DigitalX Solutions connects conversational AI voice agents directly to the ServiceTitan API. Our voice agents answer callers within two rings, qualify their equipment make, model, and emergency urgency, and inject unassigned job tickets directly into your ServiceTitan dispatch board with complete audio recordings and transcripts.",
+    summary: "A ServiceTitan AI receptionist connects a 24/7 Twilio SIP voice agent directly to ServiceTitan REST API v2 via self-hosted n8n middleware. When a homeowner or commercial property manager calls during peak heatwaves, freezes, or after hours, the agent answers with fast, natural dialogue, validates the service address against your dispatch zone, looks up existing customer records via GET /crm/v2/customers, and creates a tagged unassigned job directly on your ServiceTitan dispatch board via POST /jpm/v2/jobs—attaching the call summary, priority flag, audio recording, and instant under-60-second homeowner SMS confirmation.",
     painPointAddressed: "Overwhelmed dispatchers during weather-driven call spikes, losing emergency after-hours calls to competitor contractors, and inaccurate job intake notes.",
     toolsUsed: ["ServiceTitan API v2", "Twilio Voice", "GoHighLevel", "n8n Integration Middleware"],
     workflowSteps: [
@@ -377,6 +377,10 @@ export const integrationsData: Integration[] = [
       {
         question: "What if the customer is outside our normal service territory?",
         answer: "The AI verifies the caller's suburb or zip code. If they fall outside your operational boundaries, the agent politely informs them of your service radius and suggests alternative assistance, avoiding wasted technician driving time."
+      },
+      {
+        question: "What does a ServiceTitan AI receptionist integration cost and how fast does it go live?",
+        answer: "DigitalX Solutions deploys single-branch ServiceTitan AI voice integrations in 5–14 days on our Launch tier ($1,200/mo USD for up to 300 voice mins/mo) or multi-location Operate tier ($2,800/mo USD for up to 1,000 voice mins/mo), plus $1,500–$4,500 one-time implementation depending on Business Unit routing and membership lookup complexity. Missed-Call Recovery SMS starts at $450/mo USD, and Twilio carrier minutes pass through at raw cost with 0% markup."
       }
     ],
     relatedSolutions: [
@@ -530,7 +534,7 @@ export const integrationsData: Integration[] = [
     ],
     relatedInsights: [
       { title: "AI Call Recording Laws in Australia and the US", href: "/insights/ai-call-recording-laws-australia-us" },
-      { title: "AI Voice Receptionist Pricing Guide", href: "/insights/ai-voice-agent-pricing" }
+      { title: "AI Voice Receptionist Pricing Guide", href: "/insights/ai-voice-receptionist-cost" }
     ]
   },
   {

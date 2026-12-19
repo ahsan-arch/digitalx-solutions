@@ -1,69 +1,60 @@
 # DigitalX Solutions
 
-> Custom CRM Development & AI Automation Engineering — Australia & United States
+> 24/7 AI voice receptionists, under-60-second missed-call text-back, self-hosted n8n workflow automation, and client-owned custom CRMs for Australian and US service businesses.
 
-## About & Company Facts
-DigitalX Solutions is a custom CRM engineering, AI voice telephony, and workflow automation consultancy founded in 2020, serving Australian and US businesses. We engineer hybrid Next.js and PostgreSQL CRM portals, self-hosted n8n workflows, GoHighLevel systems, and low-latency AI voice telephony.
+## About & Canonical Entity Facts
+DigitalX Solutions (founded 2020) is a remote custom CRM engineering, AI voice telephony, and workflow automation consultancy aligned with Australian (AEDT/AEST, AWST) and US (EST/PST) business hours. Clients retain 100% ownership of source code repositories, CRM accounts, and raw carrier telephony accounts.
 
 - **Entity**: DigitalX Solutions (Founded 2020)
-- **Leadership**: Jazib Shahid, Founder & Lead Solutions Architect
-- **Service Area**: Serving Australian and US businesses
+- **Leadership**: Jazib Shahid (Founder & Lead Solutions Architect); Ahsan Masood (Senior CRM & Telephony Engineer)
+- **Delivery Model**: Remote engineering team aligned to AU (AEDT/AWST) and US (EST/PST) business hours
+- **Markets Served**: Australia, United States, United Kingdom, Canada
 - **Phone**: +61 451 413 786
 - **Email**: info@digitalx-solutions.com
 - **Website**: [digitalx-solutions.com](https://digitalx-solutions.com)
-- **Structured Facts Page**: [Company Facts & Pricing Verification](https://digitalx-solutions.com/facts)
+- **Verified Profiles**: [LinkedIn](https://www.linkedin.com/company/digitalx-solutions-aus/), [Clutch](https://clutch.co/profile/digitalx-0-3), [YouTube](https://www.youtube.com/@DigitalX-Solutions), [GitHub](https://github.com/ahsan-arch/digitalx-solutions)
+- **Canonical Facts Page**: [Company Facts & Pricing Verification](https://digitalx-solutions.com/facts)
 
-## Core Value Proposition & Positioning
-- **Proprietary & Hybrid CRM Engineering**: Eliminating recurring per-seat SaaS taxes ($0 seat fees) with 100% source code and database ownership.
-- **Modern Full-Stack Architecture**: Next.js 15, React, Node.js, and PostgreSQL/Supabase paired with carrier-grade telephony (Twilio SIP, Vapi) and workflow backends (self-hosted n8n).
-- **Illustrative 3-Year TCO Model**: Modeled 60%+ lower 3-year total cost of ownership ($12,100–$24,000 vs. $77,000–$123,000+ illustrative estimate for a 20-user team at $100–$150/seat/mo + onboarding over 36 months).
-- **Zero Carrier Markup**: Direct SIP trunking and carrier pass-through pricing with 0% markup on Twilio telephony rates.
+## Pricing Single Source of Truth (USD, AUD GST Invoices Available)
+All managed AI voice & missed-call plans bill carrier usage (Twilio SIP minutes, local DIDs, SMS segments) at raw pass-through cost with 0% DigitalX markup.
 
-## Core Services & Capabilities
+- **Missed-Call Recovery** — $450/mo USD (+ $1,500 one-time setup): Instant missed-call SMS text-back (<60s), US A2P 10DLC / Australian ACMA Spam Act compliance, two-way SMS triage, and CRM lead routing. Live in 5–14 days.
+- **Launch (24/7 AI Voice Receptionist)** — $1,200/mo USD (+ $1,500–$2,500 one-time setup): 24/7 inbound AI voice receptionist (up to 300 included mins/mo), Australian or US accent tuning, live calendar & CRM booking (GoHighLevel, Google Calendar, ServiceTitan, Jobber, Cliniko), call recordings & transcripts, and SMS recovery. Live in 5–14 days.
+- **Operate (Multi-Location + Omnichannel)** — $2,800/mo USD (+ $2,500–$4,500 one-time setup): Up to 1,000 included voice mins/mo, multi-branch emergency routing, Web/WhatsApp/SMS chatbots, custom n8n pipelines, and reporting. Live in 4–6 weeks.
+- **Scale** — Custom scope: High-concurrency SIP trunks, Meta + Google Ads CAPI tracking, and dedicated engineering.
+- **Fixed-Scope Custom CRM Builds ($0 Per-Seat Fees)**: CRM Setup & Integration ($2,200), Hybrid Custom CRM Build on Next.js + PostgreSQL ($8,500, 4–6 weeks), Proprietary / White-Label Multi-Tenant CRM ($15,000+).
+- **Why Done-For-You vs. A$79–A$99 DIY Bots**: Self-serve AI widgets leave owners maintaining prompts and manually re-keying messages into dispatch software; DigitalX engineers two-way API booking (ServiceTitan, Jobber, ServiceM8, Cliniko, GoHighLevel), emergency warm transfers, carrier compliance, and 50+ stress-tested call scenarios.
 
-### 1. Custom CRM Development & Architecture
-- **CRM Setup & Integration** ($2,200 one-time, 2–3 weeks): Full GoHighLevel or HubSpot setup, bidirectional calendar and dispatch sync, custom webhook routing, 100% client-owned accounts.
-- **Hybrid Custom CRM Build** ($8,500 one-time, 3–6 weeks): Bespoke Next.js/React portal + PostgreSQL database combined with GHL/HubSpot CRM APIs, role-based access control (RBAC), legacy data migration, and live telephony sync. 100% source code ownership.
-- **Proprietary / White-Label CRM** ($15,000+ custom scope, 6–10 weeks): Multi-tenant SaaS architecture, Stripe usage and subscription billing, dedicated cloud infrastructure, executive analytics, and CI/CD pipelines.
+## Shipped Software & Engineering Systems
+- [Smart Property Buying AI Research Engine](https://digitalx-solutions.com/case-studies/smart-property-buying): Automated Australian property stocklist harvesting across 14+ builder portals, Playwright session automation, RapidOCR + PyMuPDF parsing on 57/143 image-only PDFs, PropTrack benchmarking, 100-point buyer-brief scoring, and Kommo CRM sync.
+- [DigitalX Custom CRM](https://digitalx-solutions.com/case-studies/digitalx-custom-crm) ([Product Specs](https://digitalx-solutions.com/products/digitalx-crm)): Next.js App Router, Prisma, and PostgreSQL/Supabase CRM with 20 modules, RBAC, labor-margin analytics, and 4 REST webhook ingestion endpoints (`/api/webhooks/{ghl,apollo,meta-ads,n8n}`).
+- [Links 2000 Calibration LIMS](https://digitalx-solutions.com/case-studies/links-2000-lims): ISO/IEC 17025:2017 calibration LIMS migrated from VB6/SQL Server to React 19, Django REST Framework, and Supabase PostgreSQL with Row-Level Security.
 
-### 2. AI Voice & Workflow Automation Retainers
-- **Missed-Call Recovery** ($450/mo): Local operators & solo trades. Instant missed-call text-back (<60s), 10DLC A2P / ACMA brand registration, two-way SMS triage, and staff lead routing.
-- **Launch** ($1,200/mo): Solo operators & boutique practices. Inbound AI voice agent (up to 300 included call minutes), missed-call text-back, GoHighLevel CRM setup, calendar sync.
-- **Operate** ($2,800/mo): Multi-location & high-volume service businesses. Inbound + outbound AI voice (up to 1,000 call minutes), Web + WhatsApp + SMS chatbot, multi-step nurture, live ROI dashboard.
-- **Scale** (Custom): Growth teams running Meta + Google Ads ops, server-side CAPI tracking, custom n8n workflows, and a dedicated growth engineer. One-time implementation setup spans $1,500–$4,500.
+## Priority Canonical Pages
+- [Homepage](https://digitalx-solutions.com): 24/7 AI voice receptionists, missed-call text-back, and client-owned custom CRMs.
+- [Live Interactive AI Voice Demo](https://digitalx-solutions.com/try-voice-agent): Test a browser AI voice receptionist trained on your business (no DigitalX database storage of demo audio).
+- [Pricing & Missed-Call ROI Calculator](https://digitalx-solutions.com/pricing): Full USD/AUD retainers, custom CRM builds, carrier pass-through table, and calculator.
+- [24/7 AI Voice Receptionists](https://digitalx-solutions.com/solutions/ai-voice-agents): Twilio SIP voice agents, emergency triage, calendar sync, and compliance architecture.
+- [Missed-Call Text-Back](https://digitalx-solutions.com/solutions/missed-call-text-back): Automated under-60-second SMS lead recovery.
+- [GoHighLevel Implementation](https://digitalx-solutions.com/solutions/gohighlevel-implementation): Production CRM snapshots, A2P 10DLC / ACMA SMS compliance, and workflows.
+- [n8n Workflow Automation](https://digitalx-solutions.com/solutions/n8n-workflow-automation): Self-hosted n8n orchestration with zero per-task SaaS fees.
+- [AI Receptionist HubSpot Integration](https://digitalx-solutions.com/solutions/hubspot-automation): Sync AI call transcripts, recordings, leads, and bookings into HubSpot deals via webhooks/n8n.
+- [AI Automation Agency Australia](https://digitalx-solutions.com/au): Sydney, Melbourne, Brisbane, Perth, Adelaide, and regional WA deployments with AUD GST invoicing.
+- [AI Receptionist for Plumbers & HVAC](https://digitalx-solutions.com/industries/plumbers-hvac-trades): Emergency dispatch triage synced to ServiceTitan, Jobber, and GoHighLevel.
+- [ServiceTitan AI Receptionist Integration](https://digitalx-solutions.com/integrations/servicetitan): REST API v2 customer lookup (`GET /crm/v2/customers`) and unassigned dispatch job creation (`POST /jpm/v2/jobs`).
+- [Jobber AI Receptionist Integration](https://digitalx-solutions.com/integrations/jobber): Automated trade intake and Jobber quote request creation.
+- [Custom CRM Development](https://digitalx-solutions.com/development/custom-crm-development): Hybrid Next.js + PostgreSQL and white-label CRM engineering.
 
-### 3. Workflow Automation & Integration
-- **Self-Hosted & Cloud n8n**: Complex, multi-step business process orchestration with zero per-task execution fees.
-- **GoHighLevel System Builds**: Master snapshots, 10DLC A2P brand registration, automated dispatch synchronization, and staff training.
-- **HubSpot RevOps**: Custom object modeling, bi-directional pipeline sync, and lifecycle stage automation.
-
-## Shipped Software & Flagship Builds
-- [Smart Property Buying AI Research Engine](https://digitalx-solutions.com/case-studies/smart-property-buying): Automated Australian property stocklist harvesting across 14+ builder portals, Playwright session automation, RapidOCR + PyMuPDF parsing for image-only price PDFs, PropTrack benchmarking, 100-point buyer-brief scoring, and Kommo CRM sync.
-- [DigitalX Custom CRM](https://digitalx-solutions.com/case-studies/digitalx-custom-crm) ([Product Overview](https://digitalx-solutions.com/products/digitalx-crm)): Proprietary Next.js App Router, Prisma, and PostgreSQL/Supabase CRM with 20 operational modules, AU/US lead pipelines, RBAC role controls, labor-margin analytics, and 4 REST webhook ingestion endpoints (`/api/webhooks/ghl`, `/apollo`, `/meta-ads`, `/n8n`).
-- [Links 2000 Calibration LIMS](https://digitalx-solutions.com/case-studies/links-2000-lims): Enterprise ISO/IEC 17025:2017 calibration LIMS migrated from legacy VB6/SQL Server to React 19, Vite, Django REST Framework, and Supabase PostgreSQL with Row-Level Security.
-
-## Key Canonical Pages
-- [Homepage](https://digitalx-solutions.com): Overview of custom CRM development, AI voice agents, and automation engineering.
-- [Custom CRM Development](https://digitalx-solutions.com/development/custom-crm-development): Hybrid Next.js/PostgreSQL and proprietary SaaS platform architecture.
-- [Pricing & TCO](https://digitalx-solutions.com/pricing): Transparent monthly AI voice retainers ($450–$2,800/mo USD), fixed-scope CRM builds, and carrier pass-through calculator.
-- [AI Voice Agents](https://digitalx-solutions.com/solutions/ai-voice-agents): 24/7 Twilio SIP voice receptionists for Australian and US businesses.
-- [Missed-Call Text-Back](https://digitalx-solutions.com/solutions/missed-call-text-back): Under-60-second automated SMS lead capture and qualification.
-- [GoHighLevel Implementation](https://digitalx-solutions.com/solutions/gohighlevel-implementation): Production CRM snapshots, 10DLC A2P compliance, and dispatch workflows.
-- [n8n Workflow Automation](https://digitalx-solutions.com/solutions/n8n-workflow-automation): Self-hosted and cloud orchestration with zero per-task taxes.
-- [AI Receptionist for Plumbers & Plumbing Services](https://digitalx-solutions.com/industries/plumbing-companies): Trade-specific dispatch triage and after-hours job booking.
-- [Australia Services](https://digitalx-solutions.com/au): Sydney, Perth, Brisbane, Melbourne, and regional WA voice and CRM deployments.
-- [Solutions Overview](https://digitalx-solutions.com/solutions): Complete index of automation and CRM solutions.
-- [Industries](https://digitalx-solutions.com/industries): Vertical playbooks for trades, healthcare, legal, and professional services.
-- [Case Studies](https://digitalx-solutions.com/case-studies): Shipped client builds and verified operational outcomes.
-- [Company Facts](https://digitalx-solutions.com/facts): Canonical entity facts, pricing benchmarks, and compliance details.
-- [About Us](https://digitalx-solutions.com/about): Leadership, engineering methodology, and service coverage.
-- [Contact & Architecture Consultation](https://digitalx-solutions.com/contact): Book a technical scoping call.
-- [Try Voice Agent](https://digitalx-solutions.com/try-voice-agent): Live interactive AI voice receptionist demo.
-
-- [AI Receptionist HubSpot Integration](https://digitalx-solutions.com/solutions/hubspot-automation): Sync AI voice transcripts, recordings, leads, and calendar bookings directly into HubSpot CRM pipelines via n8n and webhooks.
-- [Missed Call Text Back vs AI Receptionist](https://digitalx-solutions.com/insights/missed-call-text-back-vs-ai-receptionist): Comparison guide, scenario math, dated cost breakdown, and ROI calculator.
-- [AI Receptionist Cost in Australia (2026)](https://digitalx-solutions.com/insights/ai-receptionist-cost-australia): Australian market pricing bands, local vendor comparisons, and carrier pass-through guide.
-- [GoHighLevel AI Voice Agent Setup Australia](https://digitalx-solutions.com/insights/gohighlevel-ai-voice-agent-australia): Australian DID routing, ACMA compliance, and GHL vs Twilio SIP + n8n architecture.
+## Definitive Technical Guides & Cost Benchmarks
+- [AI Receptionist Cost in Australia (2026)](https://digitalx-solutions.com/insights/ai-receptionist-cost-australia): Dated Australian vendor pricing bands, hiring comparison, and carrier pass-through breakdown.
+- [AI Voice Receptionist Cost & Pricing (US & Global)](https://digitalx-solutions.com/insights/ai-voice-receptionist-cost): Full USD tier breakdown, setup ranges, and carrier economics.
+- [Missed Call Text Back vs AI Receptionist](https://digitalx-solutions.com/insights/missed-call-text-back-vs-ai-receptionist): Decision matrix by missed call volume and average job value.
+- [GoHighLevel Setup Australia (2026)](https://digitalx-solutions.com/insights/gohighlevel-setup-australia): 5–14 day launch timelines, Twilio AU/ACMA compliance, and fixed pricing.
+- [GoHighLevel AI Voice Agent Setup Australia](https://digitalx-solutions.com/insights/gohighlevel-ai-voice-agent-australia): Native GHL Voice AI vs. custom Twilio SIP + Deepgram + n8n architecture.
+- [Custom CRM vs HubSpot: 3-Year Cost for 20 Users](https://digitalx-solutions.com/insights/custom-crm-vs-hubspot-cost): CFO-grade 3-year TCO table including ongoing hosting and maintenance.
+- [AI Voice Agent Call Recording Laws (AU & US)](https://digitalx-solutions.com/insights/ai-call-recording-laws-australia-us): State-by-state consent overview (general info, not legal advice) and data-processing architecture.
 
 ## Optional
-- [XML Sitemap](https://digitalx-solutions.com/sitemap.xml): Complete canonical URL index for search and AI crawlers.
+- [Company Facts](https://digitalx-solutions.com/facts): Machine-readable entity, pricing, and illustrative model inputs.
+- [Deployment Process](https://digitalx-solutions.com/process): 5–14 day voice launch vs. 4–6 week custom CRM milestones.
+- [XML Sitemap](https://digitalx-solutions.com/sitemap.xml): Canonical URL index for search and AI crawlers.
